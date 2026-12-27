@@ -1,0 +1,739 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>ภารกิจสำรวจระบบสุริยะ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#070A22; --deep:#0C1236; --panel:rgba(14,21,62,.86); --panel2:#17205A; --line:#2E3A86;
+  --ink:#F0F3FF; --muted:#AAB4E0; --dim:#7580B4;
+  --gold:#FFC63D; --gold2:#FF9F1C; --gold-ink:#2B1500;
+  --cyan:#4FD8EE; --pink:#FF7FC8; --ok:#4BE09A; --bad:#FF7A7A;
+  --display:"Mitr","Sarabun",system-ui,sans-serif;
+  --body:"IBM Plex Sans Thai","Sarabun","Noto Sans Thai",system-ui,sans-serif;
+}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{margin:0;color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;
+  background:
+    radial-gradient(60% 50% at 15% 20%, rgba(120,50,170,.45), transparent 70%),
+    radial-gradient(50% 45% at 85% 75%, rgba(40,70,190,.45), transparent 70%),
+    radial-gradient(40% 40% at 60% 10%, rgba(190,60,150,.22), transparent 70%),
+    var(--bg);
+  background-attachment:fixed}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.screen{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding-inline:16px;padding-block:18px 40px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.25;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.gold{background:linear-gradient(180deg,#FFF0A8 10%,var(--gold) 50%,var(--gold2) 95%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #6E2E00) drop-shadow(0 0 22px rgba(255,160,50,.35))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:11px 24px;font-family:var(--display);font-weight:500;font-size:17px;border:2px solid var(--cyan);background:rgba(12,20,62,.85);box-shadow:0 0 16px -2px rgba(79,216,238,.45), inset 0 0 12px rgba(79,216,238,.12);transition:transform .15s, box-shadow .15s}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 0 24px rgba(79,216,238,.6), inset 0 0 12px rgba(79,216,238,.2)}
+.btn.primary{background:linear-gradient(180deg,#FFD35C,#FFAE2B);color:var(--gold-ink);border-color:#FFE7A0;box-shadow:0 0 24px -2px rgba(255,180,50,.6)}
+.btn.primary:hover:not(:disabled){box-shadow:0 0 32px rgba(255,180,50,.8)}
+.btn.small{padding:7px 16px;font-size:15px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;background:rgba(12,20,62,.85);border:1.5px solid var(--line);font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip strong{font-family:var(--display);font-weight:500}
+.chip.okc{border-color:rgba(75,224,154,.55)}
+.chip.okc strong{color:var(--ok)}
+.chip.gc{border-color:rgba(255,198,61,.55)}
+.chip.gc strong{color:var(--gold)}
+.tag{display:inline-block;padding:3px 14px;border-radius:999px;font-size:14px;font-weight:600;border:1.5px solid}
+.tag.g{color:var(--gold);border-color:rgba(255,198,61,.6);background:rgba(255,198,61,.08)}
+.tag.c{color:var(--cyan);border-color:rgba(79,216,238,.6);background:rgba(79,216,238,.08)}
+.box{background:var(--panel);border:1.5px solid var(--line);border-radius:18px}
+.sound{position:fixed;top:14px;right:14px;z-index:20;width:48px;height:48px;border-radius:14px;border:1.5px solid var(--line);background:rgba(12,20,62,.85);display:grid;place-items:center}
+.sound svg{width:24px;height:24px}
+
+/* MENU */
+#menu{min-height:100vh;display:grid;grid-template-rows:1fr auto;padding:0;max-width:none;overflow:hidden}
+.menu-art{position:absolute;inset:0;pointer-events:none}
+.menu-art .sun{position:absolute;left:-230px;top:50%;width:520px;transform:translateY(-55%)}
+.menu-art .earth{position:absolute;right:3%;top:10%;width:110px}
+.menu-art .saturn{position:absolute;right:-40px;bottom:14%;width:360px}
+.menu-art svg{width:100%;height:auto;display:block}
+.menu-main{position:relative;display:grid;justify-items:center;align-content:center;text-align:center;padding:64px 16px 24px;gap:6px}
+.menu-main .sub{color:var(--cyan);font-family:var(--display);font-size:18px}
+.menu-main h1{font-size:clamp(40px,7.5vw,84px)}
+.menu-main .en{font-family:var(--display);letter-spacing:.42em;color:var(--muted);font-size:clamp(12px,1.6vw,16px);margin-bottom:22px;padding-left:.42em}
+.menu-list{display:grid;gap:14px;width:min(420px,100%)}
+.menu-list .btn{width:100%;padding:13px 22px;border-radius:18px;font-size:19px;justify-content:flex-start}
+.menu-list .btn span.t{flex:1;text-align:center;padding-right:28px}
+.menu-list .btn svg{width:26px;height:26px;flex:none}
+.menu-list small{display:block;font-size:13px;opacity:.8;font-family:var(--body)}
+.menu-stats{position:relative;display:flex;flex-wrap:wrap;gap:10px;padding:0 16px 14px}
+.menu-foot{position:relative;background:rgba(6,9,30,.9);border-top:1px solid var(--line);padding:12px 16px;text-align:center;color:var(--muted);font-size:14px}
+.menu-foot b{color:var(--gold);font-weight:600}
+
+/* MAP */
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:10px;padding-right:60px}
+.bar h2{font-size:clamp(24px,3.4vw,36px)}
+.bar .r{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mapwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:22px}
+#map{display:block;width:100%;min-width:780px;height:auto}
+.orb{fill:none;stroke:#3E57B8;stroke-width:1.2;opacity:.55;transition:stroke .2s, opacity .2s, stroke-width .2s}
+.orb.hl{stroke:var(--gold);opacity:1;stroke-width:2.5}
+.pl{cursor:pointer}
+.pl .hit{fill:transparent}
+.pl .ring{fill:none;stroke:var(--cyan);stroke-width:2;opacity:0;transition:opacity .2s}
+.pl:hover .ring,.pl:focus-visible .ring{opacity:1}
+.pl:focus-visible{outline:none}
+.lbl{font-family:var(--display);font-size:14px;fill:#D5DCFF;text-anchor:middle;paint-order:stroke;stroke:#070A22;stroke-width:4px;stroke-linejoin:round}
+.pl.done .lbl{fill:var(--ok)}
+.tick{display:none}
+.pl.done .tick{display:inline}
+.flame{animation:flick .16s infinite alternate;transform-origin:-14px 0;transform-box:view-box}
+@keyframes flick{from{transform:scaleX(.7)}to{transform:scaleX(1.2)}}
+.map-foot{display:grid;grid-template-columns:auto 1fr auto;gap:14px 20px;align-items:end;margin-top:8px}
+.speed{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-family:var(--display)}
+.speed button{border:1.5px solid var(--line);background:rgba(12,20,62,.85);border-radius:14px;padding:6px 14px}
+.speed button[aria-pressed="true"]{border-color:var(--cyan);box-shadow:0 0 14px rgba(79,216,238,.5);color:#fff}
+.tip{border:2px solid var(--gold);border-radius:18px;background:rgba(10,15,48,.92);padding:12px 20px;min-width:260px;max-width:360px;justify-self:end}
+.tip h3{font-size:22px;color:var(--gold)}
+.tip .t2{color:var(--cyan);font-family:var(--display);font-size:15px}
+.tip .t3{color:var(--muted);font-size:14px}
+.note{font-size:13px;color:var(--dim);text-align:center}
+.stamps{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;align-items:center}
+.stamps .lab{font-family:var(--display);color:var(--muted);margin-right:6px}
+.stamp{width:38px;height:38px;border-radius:50%;border:1.5px dashed var(--line);display:grid;place-items:center;background:rgba(12,20,62,.6)}
+.stamp svg{width:28px;height:28px;opacity:.22;filter:grayscale(1)}
+.stamp.on{border:1.5px solid var(--gold)}
+.stamp.on svg{opacity:1;filter:none}
+
+/* DETAIL */
+.dtop{display:flex;gap:14px;align-items:center;margin-bottom:14px;padding-right:60px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;flex:1;scrollbar-width:thin}
+.tabs button{flex:none;border:1.5px solid var(--line);background:rgba(12,20,62,.85);border-radius:16px;padding:7px 14px;font-family:var(--display);font-size:15px;color:#9FE9C4}
+.tabs button.cur{background:linear-gradient(180deg,#FFD35C,#FFAE2B);color:var(--gold-ink);border-color:#FFE7A0}
+.tabs button:not(.done):not(.cur){color:var(--ink)}
+.dgrid{display:grid;grid-template-columns:.9fr 1.3fr;gap:28px;align-items:start}
+.dleft h1{font-size:clamp(40px,6vw,72px)}
+.dleft .en{font-family:var(--display);color:var(--cyan);font-size:22px;letter-spacing:.06em;text-transform:uppercase}
+.bigart{max-width:460px;margin:8px auto}
+.bigart svg{width:100%;height:auto;display:block}
+.sizebox{display:flex;gap:16px;align-items:center;padding:12px 18px}
+.sizebox svg{width:110px;height:76px;flex:none}
+.sizebox small{color:var(--muted);display:block;font-size:13px}
+.sizebox b{font-family:var(--display);font-weight:500;font-size:18px}
+.dright{display:grid;gap:14px}
+.tagrow{display:flex;flex-wrap:wrap;gap:8px}
+.desc{padding:14px 20px;font-size:17px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:center;padding:12px 14px}
+.tile svg{width:36px;height:36px;color:var(--cyan)}
+.tile small{display:block;color:var(--muted);font-size:13px;line-height:1.35}
+.tile b{font-family:var(--display);font-weight:500;font-size:17px;line-height:1.3}
+.duo{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+.fun{border-color:rgba(255,127,200,.65);padding:16px 20px;display:flex;flex-direction:column}
+.fun .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.fun h3{color:var(--pink);font-size:20px;display:flex;gap:8px;align-items:center}
+.fun p{margin:0 0 12px;flex:1}
+.fun .btn{align-self:flex-end;border-color:rgba(255,127,200,.65);box-shadow:none}
+.weigh{border-color:rgba(75,224,154,.6);padding:16px 20px}
+.weigh h3{color:var(--ok);font-size:20px}
+.weigh label{font-size:14px;color:var(--muted);display:block;margin:4px 0 6px}
+.weigh input{width:100%;accent-color:var(--gold)}
+.weigh .res{font-family:var(--display);font-size:24px;color:var(--gold);margin-top:6px}
+.weigh .res small{display:block;font-family:var(--body);font-size:13px;color:var(--muted)}
+.dnav{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin-top:18px}
+.dnav .l{justify-self:start}.dnav .r{justify-self:end}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;z-index:30;background:rgba(4,6,22,.8);backdrop-filter:blur(5px);display:grid;place-items:center;padding:16px}
+.modal{position:relative;width:100%;max-width:780px;max-height:calc(100vh - 32px);overflow:auto;background:linear-gradient(180deg,#18225E,#0F1745);border:2px solid var(--line);border-radius:24px;padding:28px;box-shadow:0 0 40px rgba(79,216,238,.2)}
+.close{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:var(--deep);font-size:20px}
+.modal h2{font-size:28px;margin-bottom:10px}
+.modal ol{padding-left:22px;margin:0 0 12px}
+.modal li{margin-bottom:8px}
+.qhead{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.qhead .who{font-family:var(--display);color:var(--cyan)}
+.qtext{font-size:clamp(20px,3vw,26px);margin:0 0 18px;font-family:var(--body);font-weight:600;line-height:1.5}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choice{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:rgba(8,12,40,.7);border-radius:16px;padding:12px 14px;font-size:17px;transition:border-color .15s, background .15s, transform .15s}
+.choice:hover:not(:disabled){border-color:var(--cyan);transform:translateY(-1px)}
+.choice .k{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--panel2);font-family:var(--display)}
+.choice:disabled{cursor:default}
+.choice.right{border-color:var(--ok);background:rgba(75,224,154,.15)}
+.choice.right .k{background:var(--ok);color:#05281A}
+.choice.wrong{border-color:var(--bad);background:rgba(255,122,122,.13)}
+.choice.wrong .k{background:var(--bad);color:#3A0A0A}
+.explain{margin-top:16px;border-radius:16px;padding:14px 18px;border:1.5px solid var(--line);background:rgba(8,12,40,.7)}
+.explain h3{font-size:21px;margin-bottom:4px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.explain.ok h3{color:var(--ok)} .explain.no h3{color:var(--bad)}
+.explain .pts{font-size:15px;color:var(--gold)}
+.explain p{margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;justify-content:flex-end}
+.center{text-align:center}
+.center .actions{justify-content:center}
+.stampbig{width:200px;height:200px;margin:0 auto 10px}
+.pop{animation:pop .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.4) rotate(-18deg);opacity:0}to{transform:none;opacity:1}}
+.namein{width:100%;box-sizing:border-box;background:var(--deep);border:2px solid var(--line);border-radius:14px;padding:12px 16px;color:var(--ink);font:inherit;font-size:18px;margin:6px 0 4px}
+.err{color:var(--bad);font-size:14px;min-height:1.4em}
+
+/* RESULT */
+.rgrid{display:grid;grid-template-columns:1fr 1.05fr;gap:28px;align-items:start}
+.rleft{text-align:center;display:grid;justify-items:center;gap:6px;padding-top:12px}
+.rleft h1{font-size:clamp(34px,5vw,54px)}
+.starsrow{display:flex;gap:14px;align-items:end;margin:6px 0}
+.starsrow svg{width:84px;height:84px}
+.starsrow svg:nth-child(2){width:104px;height:104px}
+.medal{width:170px}
+.medal svg{width:100%;height:auto;display:block}
+.tier{font-size:clamp(28px,4vw,40px);color:var(--cyan);text-shadow:0 0 18px rgba(79,216,238,.5)}
+.for{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:560px;margin-top:10px}
+.stat{border-radius:18px;padding:10px 8px;border:2px solid;background:rgba(12,20,62,.7)}
+.stat small{display:block;color:var(--muted);font-size:14px}
+.stat b{font-family:var(--display);font-size:34px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2}
+.stat.a{border-color:rgba(75,224,154,.7)} .stat.a b{color:var(--ok)}
+.stat.b{border-color:rgba(255,198,61,.7)} .stat.b b{color:var(--gold)}
+.stat.c{border-color:rgba(255,150,80,.7)} .stat.c b{color:#FF9F5A}
+.best{color:var(--muted);font-family:var(--display)}
+.rbtns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px}
+.review{border-color:rgba(255,127,200,.6);padding:18px}
+.review h2{color:var(--pink);font-size:22px;margin-bottom:12px}
+.rvlist{display:grid;gap:10px;max-height:560px;overflow:auto;padding-right:4px}
+.rv{border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;background:rgba(8,12,40,.6)}
+.rv p{margin:2px 0}
+.rv .q{font-weight:600}
+.rv .from{font-size:13px;color:var(--cyan)}
+.rv .a{color:var(--muted)} .rv .a b{color:var(--ok)}
+.rv .m{color:var(--muted);font-size:14px} .rv .m b{color:var(--bad);font-weight:500}
+.rv .why{color:var(--muted);font-size:15px}
+.allright{border:1.5px solid rgba(75,224,154,.5);border-radius:14px;padding:16px;color:var(--ok)}
+section.block{margin-top:34px}
+section.block>h2{font-size:24px;margin-bottom:14px}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.badge{padding:16px;text-align:center}
+.badge svg{width:84px;height:84px;display:block;margin:0 auto 6px}
+.badge h3{font-size:18px}
+.badge p{margin:2px 0 0;font-size:14px;color:var(--muted);line-height:1.45}
+.badge .st{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;color:var(--ok)}
+.badge.locked{opacity:.45}
+.badge.locked svg{filter:grayscale(1)}
+.badge.locked .st{color:var(--dim)}
+.grid12{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.cell{display:flex;gap:10px;align-items:center;padding:10px 12px}
+.cell svg{width:36px;height:36px;flex:none}
+.cell b{display:block;font-size:15px;font-weight:600}
+.dots{display:flex;gap:4px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--bad)}
+.dots i.y{background:var(--ok)}
+
+@media (max-width:900px){
+  .dgrid,.rgrid{grid-template-columns:1fr}
+  .bigart{max-width:260px}
+  .tiles{grid-template-columns:1fr 1fr}
+  .duo{grid-template-columns:1fr}
+  .map-foot{grid-template-columns:1fr}
+  .tip{justify-self:stretch;max-width:none}
+  .menu-art .sun{left:-300px;opacity:.7}
+  .menu-art .saturn{width:220px;right:-60px;bottom:8%;opacity:.8}
+  .menu-art .earth{width:90px;right:4%;top:4%}
+}
+@media (max-width:560px){
+  .tiles{grid-template-columns:1fr}
+  .choices{grid-template-columns:1fr}
+  .modal{padding:22px 16px}
+  .stats b{font-size:26px}
+  .dnav{grid-template-columns:1fr 1fr}
+  .dnav .mid{grid-column:1/-1;order:-1}
+  .dnav .mid .btn{width:100%}
+  .dleft h1{text-align:center}.dleft .en{text-align:center}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<canvas id="stars" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <radialGradient id="shade" cx="30%" cy="28%" r="85%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000418" stop-opacity=".65"/></radialGradient>
+  <radialGradient id="sunGlow"><stop offset=".6" stop-color="#FFB547" stop-opacity=".6"/><stop offset="1" stop-color="#FF7A1A" stop-opacity="0"/></radialGradient>
+  <radialGradient id="sunSurf" cx="45%" cy="45%" r="60%"><stop offset="0" stop-color="#FFF7C2"/><stop offset=".45" stop-color="#FFC23A"/><stop offset=".85" stop-color="#FF8A1C"/><stop offset="1" stop-color="#E4570E"/></radialGradient>
+</defs></svg>
+
+<button class="sound" id="snd" type="button" aria-label="ปิดเสียง" aria-pressed="true"></button>
+
+<!-- MENU -->
+<section id="menu" class="screen">
+  <div class="menu-art" aria-hidden="true"><div class="sun" id="mSun"></div><div class="earth" id="mEarth"></div><div class="saturn" id="mSat"></div></div>
+  <div>
+    <div class="menu-main">
+      <div class="sub">สื่อการเรียนรู้วิทยาศาสตร์ ป.4 เรื่อง ระบบสุริยะ</div>
+      <h1 class="gold">ภารกิจสำรวจระบบสุริยะ</h1>
+      <div class="en">SOLAR SYSTEM QUEST</div>
+      <div class="menu-list">
+        <button class="btn primary" id="mStart" type="button"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2c3 2 5 6 5 10l-2 4H9l-2-4c0-4 2-8 5-10z" fill="#fff" stroke="#2B1500" stroke-width="1.3"/><circle cx="12" cy="9" r="2" fill="#4FD8EE" stroke="#2B1500"/><path d="M9 16l-3 3 1-5M15 16l3 3-1-5" fill="#FF7A7A" stroke="#2B1500" stroke-width="1.2"/><path d="M10 17l2 5 2-5" fill="#FFB547"/></svg><span class="t" id="mStartT">เริ่มสำรวจอวกาศ</span></button>
+        <button class="btn" id="mResult" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="#FFC63D" stroke-width="1.8"><circle cx="12" cy="14" r="6"/><path d="M8 3l2 6M16 3l-2 6"/><path d="M12 11l1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L9 13.3l2-.3z" fill="#FFC63D"/></svg><span class="t">ผลภารกิจและเหรียญ<small id="mResultS">สำรวจครบ 12 จุดเพื่อปลดล็อก</small></span></button>
+        <button class="btn" id="mHow" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="#4FD8EE" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".6" fill="#4FD8EE"/></svg><span class="t">วิธีเล่น</span></button>
+        <button class="btn" id="mAbout" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="#4FD8EE" stroke-width="1.8"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6v14"/><path d="M5.5 9h4M5.5 12h4M14.5 9h4M14.5 12h4"/></svg><span class="t">เกี่ยวกับสื่อ</span></button>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="menu-stats"><span class="chip okc">✔ สำรวจแล้ว <strong id="mVis">0/12</strong></span><span class="chip gc">★ คะแนนสูงสุด <strong id="mBest">0</strong></span></div>
+    <div class="menu-foot"><div style="margin-bottom:2px">จัดทำโดย <b>ครูอารยา ทองนาค</b> · โรงเรียนบ้านคลองขุด · ปีการศึกษา 2569</div>สาระที่ 3 วิทยาศาสตร์โลกและอวกาศ · <b>ว 3.1 ป.4/3</b> สร้างแบบจำลององค์ประกอบของระบบสุริยะ และเปรียบเทียบคาบการโคจรของดาวเคราะห์</div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section id="mapS" class="screen" hidden>
+  <div class="bar">
+    <button class="btn small" type="button" id="mapBack">◀ เมนูหลัก</button>
+    <h2 class="gold">แผนที่ระบบสุริยะ</h2>
+    <div class="r"><span class="chip okc">✔ สำรวจแล้ว <strong id="hVis">0/12</strong></span><span class="chip gc">คะแนน <strong id="hPts">0</strong></span><button class="btn primary small" type="button" id="toResult" disabled>ดูผลภารกิจ</button></div>
+  </div>
+  <div class="mapwrap" id="mapwrap"><svg id="map" viewBox="0 0 1200 640" role="group" aria-label="แผนที่ระบบสุริยะ แตะดาวเพื่อบินไปสำรวจ"></svg></div>
+  <div class="map-foot">
+    <div class="speed" role="group" aria-label="ความเร็วการโคจร">ความเร็วการโคจร
+      <button type="button" data-sp="0">หยุด</button><button type="button" data-sp="1">ปกติ</button><button type="button" data-sp="4">เร็ว ×4</button>
+    </div>
+    <div class="note">ภาพไม่ได้ย่อตามสัดส่วนจริง · บนมือถือเลื่อนแผนที่ซ้าย-ขวาได้</div>
+    <div class="tip" id="tip" aria-live="polite"></div>
+  </div>
+  <div class="stamps" id="stamps"><span class="lab">สมุดตราประทับ</span></div>
+</section>
+
+<!-- DETAIL -->
+<section id="detS" class="screen" hidden>
+  <div class="dtop"><button class="btn small" type="button" id="detBack">◀ แผนที่</button><div class="tabs" id="tabs" role="tablist" aria-label="เลือกจุดสำรวจ"></div></div>
+  <div id="det"></div>
+</section>
+
+<!-- RESULT -->
+<section id="resS" class="screen" hidden></section>
+
+<div class="overlay" id="ov" hidden><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"></div></div>
+
+<script>
+/* =============== DATA =============== */
+const STOPS=[
+{id:'sun',name:'ดวงอาทิตย์',short:'อาทิตย์',en:'The Sun',tags:['ดาวฤกษ์','ศูนย์กลางระบบสุริยะ'],
+ desc:'ดวงอาทิตย์เป็นดาวฤกษ์ดวงเดียวในระบบสุริยะ มีแสงสว่างและความร้อนในตัวเอง ดาวเคราะห์ทั้ง 8 ดวงโคจรอยู่รอบดวงอาทิตย์',
+ tiles:[['dia','เส้นผ่านศูนย์กลาง','1,392,700 กม.'],['dist','ระยะห่างจากโลก','ประมาณ 150 ล้าน กม.'],['rot','หมุนรอบตัวเอง 1 รอบ','ประมาณ 25 วัน'],['orbit','บริวาร','ดาวเคราะห์ 8 ดวง'],['temp','อุณหภูมิพื้นผิว','ประมาณ 5,500 °C'],['clock','แสงเดินทางถึงโลก','ประมาณ 8 นาที']],
+ funs:['ต้องนำโลกประมาณ 109 ใบมาเรียงต่อกัน จึงจะยาวเท่าความกว้างของดวงอาทิตย์','ดวงอาทิตย์มีมวลประมาณ 99.8% ของมวลทั้งหมดในระบบสุริยะ ดาวเคราะห์ทุกดวงรวมกันยังเบากว่ามาก','ห้ามมองดวงอาทิตย์ด้วยตาเปล่าหรือส่องผ่านกล้องโดยตรง เพราะแสงที่แรงมากทำให้ดวงตาบาดเจ็บได้'],
+ g:28,size:109,
+ q:[{q:'ดวงอาทิตย์จัดเป็นเทหวัตถุประเภทใด',c:['ดาวฤกษ์','ดาวเคราะห์','ดาวหาง','ดาวบริวาร'],e:'ดวงอาทิตย์ผลิตพลังงานและมีแสงสว่างในตัวเอง จึงเป็นดาวฤกษ์ และเป็นดาวฤกษ์ดวงเดียวในระบบสุริยะ ส่วนดาวเคราะห์ ดาวบริวาร และดาวหางไม่มีแสงในตัวเอง'},
+    {q:'ข้อใดเป็นประโยชน์ของดวงอาทิตย์ต่อสิ่งมีชีวิตบนโลก',c:['ให้แสงและความร้อน','ทำให้โลกมีดวงจันทร์','ทำให้เกิดวงแหวนรอบโลก','ทำให้โลกไม่มีกลางคืน'],e:'พืชใช้แสงอาทิตย์สร้างอาหาร และความร้อนจากดวงอาทิตย์ทำให้เกิดวัฏจักรน้ำ ลม และสภาพอากาศที่สิ่งมีชีวิตต้องใช้'}]},
+{id:'mercury',name:'ดาวพุธ',short:'พุธ',en:'Mercury',tags:['ดาวเคราะห์หิน','ลำดับที่ 1 จากดวงอาทิตย์'],
+ desc:'ดาวพุธอยู่ใกล้ดวงอาทิตย์มากที่สุด และมีขนาดเล็กที่สุดในบรรดาดาวเคราะห์ทั้ง 8 ดวง พื้นผิวเต็มไปด้วยหลุมอุกกาบาต',
+ tiles:[['dia','เส้นผ่านศูนย์กลาง','4,879 กม.'],['dist','ระยะห่างจากดวงอาทิตย์','58 ล้าน กม.'],['rot','หมุนรอบตัวเอง 1 รอบ','ประมาณ 59 วัน'],['orbit','โคจรรอบดวงอาทิตย์ 1 รอบ','88 วัน'],['moon','ดวงจันทร์บริวาร','ไม่มี'],['temp','อุณหภูมิ','–180 ถึง 430 °C']],
+ funs:['กลางวันร้อนถึงประมาณ 430 °C แต่กลางคืนเย็นลงถึงประมาณ –180 °C เพราะแทบไม่มีบรรยากาศช่วยเก็บความร้อน','ดาวพุธโคจรรอบดวงอาทิตย์เร็วที่สุด หนึ่งปีของดาวพุธยาวเพียง 88 วัน','พื้นผิวดาวพุธเต็มไปด้วยหลุมอุกกาบาต หน้าตาคล้ายดวงจันทร์ของโลก'],
+ g:.38,size:.38,
+ q:[{q:'ดาวเคราะห์ดวงใดอยู่ใกล้ดวงอาทิตย์มากที่สุด',c:['ดาวพุธ','ดาวศุกร์','โลก','ดาวอังคาร'],e:'ดาวพุธเป็นดาวเคราะห์ลำดับที่ 1 จึงอยู่ใกล้ดวงอาทิตย์ที่สุด และโคจรรอบดวงอาทิตย์ครบรอบเร็วที่สุด คือ 88 วัน'},
+    {q:'เพราะเหตุใดดาวพุธจึงร้อนจัดตอนกลางวัน แต่หนาวจัดตอนกลางคืน',c:['แทบไม่มีบรรยากาศห่อหุ้ม','มีวงแหวนบังแสง','อยู่ไกลดวงอาทิตย์ที่สุด','มีน้ำปกคลุมพื้นผิว'],e:'บรรยากาศทำหน้าที่เหมือนผ้าห่มเก็บความร้อน ดาวพุธแทบไม่มีบรรยากาศ ความร้อนจึงหนีออกไปหมดเมื่อถึงกลางคืน'}]},
+{id:'venus',name:'ดาวศุกร์',short:'ศุกร์',en:'Venus',tags:['ดาวเคราะห์หิน','ลำดับที่ 2 จากดวงอาทิตย์'],
+ desc:'ดาวศุกร์มีขนาดใกล้เคียงกับโลก ปกคลุมด้วยเมฆหนาทึบ และเป็นดาวเคราะห์ที่ร้อนที่สุดในระบบสุริยะ',
+ tiles:[['dia','เส้นผ่านศูนย์กลาง','12,104 กม.'],['dist','ระยะห่างจากดวงอาทิตย์','108 ล้าน กม.'],['rot','หมุนรอบตัวเอง 1 รอบ','243 วัน'],['orbit','โคจรรอบดวงอาทิตย์ 1 รอบ','225 วัน'],['moon','ดวงจันทร์บริวาร','ไม่มี'],['temp','อุณหภูมิพื้นผิว','ประมาณ 465 °C']],
+ funs:['คนไทยเรียกดาวศุกร์ว่า "ดาวประกายพรึก" เมื่อเห็นตอนเช้ามืด และ "ดาวประจำเมือง" เมื่อเห็นตอนหัวค่ำ','หนึ่งวันของดาวศุกร์ (243 วัน) ยาวกว่าหนึ่งปีของดาวศุกร์ (225 วัน)','ดาวศุกร์หมุนรอบตัวเองในทิศตรงข้ามกับโลก ถ้ายืนบนดาวศุกร์จะเห็นดวงอาทิตย์ขึ้นทางทิศตะวันตก'],
+ g:.91,size:.95,
+ q:[{q:'ดาวเคราะห์ดวงใดร้อนที่สุดในระบบสุริยะ',c:['ดาวศุกร์','ดาวพุธ','ดาวอังคาร','ดาวพฤหัสบดี'],e:'ถึงดาวพุธจะอยู่ใกล้ดวงอาทิตย์กว่า แต่ดาวศุกร์มีบรรยากาศแก๊สคาร์บอนไดออกไซด์หนาแน่นกักเก็บความร้อนไว้ (ปรากฏการณ์เรือนกระจก) จึงร้อนที่สุด'},
+    {q:'"ดาวประจำเมือง" ที่มองเห็นสว่างทางทิศตะวันตกตอนหัวค่ำ คือดาวดวงใด',c:['ดาวศุกร์','ดาวเหนือ','ดาวอังคาร','ดาวเสาร์'],e:'ดาวศุกร์สะท้อนแสงอาทิตย์ได้ดีมาก จึงเป็นวัตถุที่สว่างที่สุดบนท้องฟ้ายามค่ำรองจากดวงจันทร์ มองเห็นได้ตอนหัวค่ำหรือเช้ามืด'}]},
+{id:'earth',name:'โลก',short:'โลก',en:'Earth',tags:['ดาวเคราะห์หิน','ลำดับที่ 3 จากดวงอาทิตย์'],
+ desc:'โลกคือบ้านของเรา เป็นดาวเคราะห์ดวงเดียวที่รู้ว่ามีสิ่งมีชีวิต เพราะมีน้ำที่เป็นของเหลว มีอากาศ และอยู่ห่างดวงอาทิตย์ในระยะที่พอเหมาะ',
+ tiles:[['dia','เส้นผ่านศูนย์กลาง','12,756 กม.'],['dist','ระยะห่างจากดวงอาทิตย์','150 ล้าน กม.'],['rot','หมุนรอบตัวเอง 1 รอบ','ประมาณ 24 ชั่วโมง'],['orbit','โคจรรอบดวงอาทิตย์ 1 รอบ','ประมาณ 365 วัน'],['moon','ดวงจันทร์บริวาร','1 ดวง'],['temp','อุณหภูมิเฉลี่ย','ประมาณ 15 °C']],
+ funs:['น้ำปกคลุมพื้นผิวโลกประมาณ 71% ถ้ามองจากอวกาศ โลกจึงเป็นสีฟ้า ได้ชื่อเล่นว่า "ดาวเคราะห์สีน้ำเงิน"','โลกเป็นดาวเคราะห์ดวงเดียวที่เรารู้ว่ามีสิ่งมีชีวิตอาศัยอยู่','บรรยากาศของโลกช่วยกรองรังสีอันตรายจากดวงอาทิตย์ และเผาไหม้อุกกาบาตขนาดเล็กจนเกิดเป็น "ดาวตก"'],
+ g:1,size:1,
+ q:[{q:'การที่โลกหมุนรอบตัวเองทำให้เกิดปรากฏการณ์ใด',c:['กลางวันและกลางคืน','ข้างขึ้นข้างแรม','ดาวหาง','วงแหวนรอบโลก'],e:'ด้านของโลกที่หันเข้าหาดวงอาทิตย์เป็นกลางวัน ด้านที่หันออกเป็นกลางคืน โลกหมุนครบ 1 รอบใช้เวลาประมาณ 24 ชั่วโมง'},
+    {q:'ข้อใดทำให้โลกเหมาะกับการดำรงชีวิต',c:['มีน้ำที่เป็นของเหลวและมีอากาศ','อยู่ใกล้ดวงอาทิตย์ที่สุด','มีวงแหวนป้องกันอุกกาบาต','ไม่มีบรรยากาศห่อหุ้ม'],e:'โลกอยู่ห่างดวงอาทิตย์ในระยะพอเหมาะ ไม่ร้อนหรือหนาวเกินไป น้ำจึงเป็นของเหลวได้ และมีบรรยากาศที่มีแก๊สออกซิเจนให้สิ่งมีชีวิตหายใจ'}]},
+{id:'moon',name:'ดวงจันทร์',short:'ดวงจันทร์',en:'The Moon',tags:['ดาวบริวาร','บริวารของโลก'],
+ desc:'ดวงจันทร์เป็นดาวบริวารที่โคจรรอบโลก ไม่มีแสงในตัวเอง เราเห็นดวงจันทร์สว่างเพราะแสงอาทิตย์ตกกระทบแล้วสะท้อนมายังตาเรา',
+ tiles:[['dia','เส้นผ่านศูนย์กลาง','3,475 กม.'],['dist','ระยะห่างจากโลก','ประมาณ 384,400 กม.'],['rot','หมุนรอบตัวเอง 1 รอบ','ประมาณ 27 วัน'],['orbit','โคจรรอบโลก 1 รอบ','ประมาณ 27 วัน'],['moon','ข้างขึ้นข้างแรมครบรอบ','ประมาณ 29.5 วัน'],['temp','อุณหภูมิ','–170 ถึง 120 °C']],
+ funs:['ดวงจันทร์ไม่มีลมและฝน รอยเท้านักบินอวกาศที่เหยียบไว้ตั้งแต่ปี พ.ศ. 2512 จึงน่าจะยังอยู่จนถึงทุกวันนี้','ดวงจันทร์หมุนรอบตัวเองและโคจรรอบโลกใช้เวลาเท่ากัน เราจึงเห็นดวงจันทร์ด้านเดียวเสมอ','ดวงจันทร์ขึ้นทางทิศตะวันออกและตกทางทิศตะวันตก และขึ้นช้ากว่าวันก่อนประมาณวันละ 50 นาที'],
+ g:.17,size:.27,
+ q:[{q:'เรามองเห็นดวงจันทร์สว่างบนท้องฟ้าได้เพราะเหตุใด',c:['ดวงจันทร์สะท้อนแสงจากดวงอาทิตย์','ดวงจันทร์มีแสงในตัวเอง','ดวงจันทร์สะท้อนแสงไฟจากเมือง','บนดวงจันทร์มีภูเขาไฟลุกไหม้'],e:'ดวงจันทร์ไม่มีแสงในตัวเอง ด้านที่ได้รับแสงอาทิตย์จะสว่าง เมื่อเราเห็นด้านสว่างมากหรือน้อยต่างกันในแต่ละวัน จึงเกิดข้างขึ้นข้างแรม'},
+    {q:'คืนที่มองเห็นดวงจันทร์สว่างเต็มดวงเรียกว่าอะไร',c:['ขึ้น 15 ค่ำ','แรม 15 ค่ำ','ขึ้น 8 ค่ำ','แรม 8 ค่ำ'],e:'วันขึ้น 15 ค่ำ ด้านสว่างของดวงจันทร์หันเข้าหาโลกทั้งหมด จึงเห็นเต็มดวง ส่วนวันแรม 15 ค่ำ (หรือแรม 14 ค่ำ) ด้านมืดหันเข้าหาโลก จึงมองไม่เห็นดวงจันทร์'}]},
+{id:'mars',name:'ดาวอังคาร',short:'อังคาร',en:'Mars',tags:['ดาวเคราะห์หิน','ลำดับที่ 4 จากดวงอาทิตย์'],
+ desc:'ดาวอังคารได้ชื่อว่า "ดาวเคราะห์สีแดง" มีหุบเหว ภูเขาไฟ และน้ำแข็งที่ขั้วดาว มนุษย์ส่งยานหุ่นยนต์ไปลงจอดสำรวจแล้วหลายลำ',
+ tiles:[['dia','เส้นผ่านศูนย์กลาง','6,792 กม.'],['dist','ระยะห่างจากดวงอาทิตย์','228 ล้าน กม.'],['rot','หมุนรอบตัวเอง 1 รอบ','ประมาณ 24.6 ชั่วโมง'],['orbit','โคจรรอบดวงอาทิตย์ 1 รอบ','687 วัน'],['moon','ดวงจันทร์บริวาร','2 ดวง'],['temp','อุณหภูมิเฉลี่ย','ประมาณ –65 °C']],
+ funs:['ภูเขาไฟโอลิมปัสมอนส์บนดาวอังคารสูงประมาณ 22 กิโลเมตร สูงกว่ายอดเขาเอเวอเรสต์ประมาณ 2.5 เท่า','หนึ่งวันบนดาวอังคารยาวใกล้เคียงกับโลก คือประมาณ 24 ชั่วโมง 37 นาที','ดวงจันทร์ 2 ดวงของดาวอังคารชื่อ โฟบอส และ ดีมอส มีรูปร่างไม่กลม คล้ายก้อนหิน'],
+ g:.38,size:.53,
+ q:[{q:'ทำไมเราจึงเห็นดาวอังคารเป็นสีแดง',c:['พื้นผิวมีสนิมเหล็ก (เหล็กออกไซด์)','ดาวอังคารร้อนจนลุกเป็นไฟ','มีต้นไม้สีแดงปกคลุม','สะท้อนแสงสีแดงจากดาวศุกร์'],e:'ดินและฝุ่นบนดาวอังคารมีสารประกอบของเหล็กที่เป็นสนิม (เหล็กออกไซด์) ซึ่งมีสีแดงส้ม เหมือนสนิมที่เกิดบนตะปูเหล็ก'},
+    {q:'ดาวอังคารมีดวงจันทร์บริวารกี่ดวง',c:['2 ดวง','ไม่มี','1 ดวง','4 ดวง'],e:'ดาวอังคารมีดวงจันทร์บริวาร 2 ดวง คือ โฟบอส และ ดีมอส'}]},
+{id:'belt',name:'แถบดาวเคราะห์น้อย',short:'ดาวเคราะห์น้อย',en:'Asteroid Belt',tags:['กลุ่มหินและโลหะ','ระหว่างดาวอังคารกับดาวพฤหัสบดี'],
+ desc:'บริเวณที่มีดาวเคราะห์น้อยจำนวนมากโคจรรอบดวงอาทิตย์ อยู่ระหว่างวงโคจรของดาวอังคารกับดาวพฤหัสบดี ใช้เป็นเส้นแบ่งดาวเคราะห์ชั้นในกับดาวเคราะห์ชั้นนอก',
+ tiles:[['rock','จำนวน','มากกว่า 1 ล้านก้อน'],['dist','ระยะห่างจากดวงอาทิตย์','ประมาณ 330–480 ล้าน กม.'],['dia','ก้อนใหญ่ที่สุด','ซีรีส กว้างประมาณ 940 กม.'],['orbit','โคจรรอบดวงอาทิตย์ 1 รอบ','ประมาณ 3–6 ปี'],['star','ความสำคัญ','แบ่งดาวเคราะห์ชั้นใน–ชั้นนอก'],['rock','ส่วนประกอบ','หิน โลหะ และน้ำแข็ง']],
+ funs:['แม้จะมีดาวเคราะห์น้อยจำนวนมาก แต่แต่ละก้อนอยู่ห่างกันมาก ยานอวกาศที่บินผ่านจึงไม่ชนเลย','ถ้านำดาวเคราะห์น้อยทั้งหมดมารวมกัน จะยังมีมวลน้อยกว่าดวงจันทร์ของโลกมาก','ซีรีสเป็นก้อนที่ใหญ่ที่สุดในแถบนี้ และถูกจัดเป็นดาวเคราะห์แคระ'],
+ g:null,size:null,
+ q:[{q:'แถบดาวเคราะห์น้อยอยู่ระหว่างวงโคจรของดาวเคราะห์คู่ใด',c:['ดาวอังคารกับดาวพฤหัสบดี','โลกกับดาวอังคาร','ดาวพฤหัสบดีกับดาวเสาร์','ดาวยูเรนัสกับดาวเนปจูน'],e:'แถบดาวเคราะห์น้อยอยู่ถัดจากดาวอังคาร (ลำดับที่ 4) และก่อนถึงดาวพฤหัสบดี (ลำดับที่ 5)'},
+    {q:'ข้อใดเป็นดาวเคราะห์ชั้นในทั้งหมด',c:['ดาวพุธ ดาวศุกร์ โลก ดาวอังคาร','ดาวพฤหัสบดี ดาวเสาร์ ดาวยูเรนัส ดาวเนปจูน','โลก ดาวอังคาร ดาวพฤหัสบดี ดาวเสาร์','ดาวพุธ โลก ดาวเสาร์ ดาวเนปจูน'],e:'ดาวเคราะห์ชั้นในอยู่ระหว่างดวงอาทิตย์กับแถบดาวเคราะห์น้อย มี 4 ดวง คือ ดาวพุธ ดาวศุกร์ โลก และดาวอังคาร ทั้งหมดเป็นดาวเคราะห์หิน'}]},
+{id:'jupiter',name:'ดาวพฤหัสบดี',short:'พฤหัสฯ',en:'Jupiter',tags:['ดาวเคราะห์แก๊สยักษ์','ลำดับที่ 5 จากดวงอาทิตย์'],
+ desc:'ดาวพฤหัสบดีใหญ่ที่สุดในระบบสุริยะ ประกอบด้วยแก๊สเป็นส่วนใหญ่ ไม่มีพื้นผิวแข็งให้ยืน มีแถบเมฆเป็นริ้วสวยงามและพายุยักษ์',
+ tiles:[['dia','เส้นผ่านศูนย์กลาง','142,984 กม.'],['dist','ระยะห่างจากดวงอาทิตย์','778 ล้าน กม.'],['rot','หมุนรอบตัวเอง 1 รอบ','ประมาณ 10 ชั่วโมง'],['orbit','โคจรรอบดวงอาทิตย์ 1 รอบ','ประมาณ 12 ปี'],['moon','ดวงจันทร์บริวาร','มากกว่า 90 ดวง'],['temp','อุณหภูมิยอดเมฆ','ประมาณ –110 °C']],
+ funs:['"จุดแดงใหญ่" คือพายุหมุนขนาดยักษ์ที่ใหญ่กว่าโลกทั้งใบ และพัดต่อเนื่องมาหลายร้อยปีแล้ว','ดาวพฤหัสบดีหมุนรอบตัวเองเร็วที่สุด หนึ่งวันยาวแค่ประมาณ 10 ชั่วโมง','แกนีมีด ดวงจันทร์ของดาวพฤหัสบดี เป็นดวงจันทร์ที่ใหญ่ที่สุดในระบบสุริยะ ใหญ่กว่าดาวพุธเสียอีก'],
+ g:2.5,size:11.2,
+ q:[{q:'ดาวเคราะห์ดวงใดมีขนาดใหญ่ที่สุดในระบบสุริยะ',c:['ดาวพฤหัสบดี','ดาวเสาร์','โลก','ดาวเนปจูน'],e:'ดาวพฤหัสบดีใหญ่ที่สุด กว้างกว่าโลกประมาณ 11 เท่า ถ้านำโลกมาใส่ในดาวพฤหัสบดีจะใส่ได้มากกว่า 1,000 ใบ'},
+    {q:'"จุดแดงใหญ่" บนดาวพฤหัสบดีคืออะไร',c:['พายุขนาดยักษ์','ภูเขาไฟ','ทะเลสาบสีแดง','เงาของดวงจันทร์'],e:'จุดแดงใหญ่เป็นพายุหมุนในชั้นบรรยากาศของดาวพฤหัสบดี มีขนาดใหญ่กว่าโลก และยังไม่สงบลงเป็นเวลาหลายร้อยปี'}]},
+{id:'saturn',name:'ดาวเสาร์',short:'เสาร์',en:'Saturn',tags:['ดาวเคราะห์แก๊สยักษ์','ลำดับที่ 6 จากดวงอาทิตย์'],
+ desc:'ดาวเสาร์โดดเด่นด้วยวงแหวนขนาดใหญ่ที่สวยงาม วงแหวนประกอบด้วยก้อนน้ำแข็ง ฝุ่น และหินจำนวนมหาศาล ตั้งแต่ขนาดเม็ดทรายจนถึงขนาดบ้าน',
+ tiles:[['dia','เส้นผ่านศูนย์กลาง','120,536 กม.'],['dist','ระยะห่างจากดวงอาทิตย์','1,434 ล้าน กม.'],['rot','หมุนรอบตัวเอง 1 รอบ','ประมาณ 10.7 ชั่วโมง'],['orbit','โคจรรอบดวงอาทิตย์ 1 รอบ','ประมาณ 29 ปี'],['moon','ดวงจันทร์บริวาร','มากกว่า 200 ดวง'],['temp','อุณหภูมิยอดเมฆ','ประมาณ –140 °C']],
+ funs:['ดาวเสาร์มีความหนาแน่นน้อยกว่าน้ำ ถ้ามีอ่างน้ำที่ใหญ่พอ ดาวเสาร์จะลอยน้ำได้','ดาวเสาร์มีดวงจันทร์บริวารมากที่สุดในระบบสุริยะ มากกว่า 200 ดวง','ไททัน ดวงจันทร์ที่ใหญ่ที่สุดของดาวเสาร์ มีบรรยากาศหนาและมีทะเลสาบที่เป็นของเหลวมีเทน'],
+ g:1.07,size:9.4,
+ q:[{q:'วงแหวนของดาวเสาร์ประกอบด้วยอะไร',c:['ก้อนน้ำแข็ง ฝุ่น และหิน','แผ่นโลหะแข็งแผ่นเดียว','แสงไฟจากดาวเสาร์','เมฆฝน'],e:'วงแหวนของดาวเสาร์เกิดจากก้อนน้ำแข็ง ฝุ่น และหินจำนวนมหาศาลที่โคจรรอบดาวเสาร์'},
+    {q:'ดาวเสาร์จัดเป็นดาวเคราะห์ประเภทใด',c:['ดาวเคราะห์แก๊สยักษ์','ดาวเคราะห์หิน','ดาวฤกษ์','ดาวเคราะห์แคระ'],e:'ดาวเคราะห์ชั้นนอก คือ ดาวพฤหัสบดี ดาวเสาร์ ดาวยูเรนัส และดาวเนปจูน มีขนาดใหญ่และประกอบด้วยแก๊สเป็นส่วนใหญ่ ต่างจากดาวเคราะห์ชั้นในที่เป็นหิน'}]},
+{id:'uranus',name:'ดาวยูเรนัส',short:'ยูเรนัส',en:'Uranus',tags:['ดาวเคราะห์น้ำแข็งยักษ์','ลำดับที่ 7 จากดวงอาทิตย์'],
+ desc:'ดาวยูเรนัสมีสีฟ้าอมเขียวจากแก๊สมีเทน และหมุนรอบตัวเองแบบตะแคงข้างเหมือนลูกบอลกลิ้งไปตามวงโคจร',
+ tiles:[['dia','เส้นผ่านศูนย์กลาง','51,118 กม.'],['dist','ระยะห่างจากดวงอาทิตย์','2,871 ล้าน กม.'],['rot','หมุนรอบตัวเอง 1 รอบ','ประมาณ 17 ชั่วโมง'],['orbit','โคจรรอบดวงอาทิตย์ 1 รอบ','ประมาณ 84 ปี'],['moon','ดวงจันทร์บริวาร','มากกว่า 25 ดวง'],['temp','อุณหภูมิ','ประมาณ –195 °C']],
+ funs:['ดาวยูเรนัสเป็นดาวเคราะห์ดวงแรกที่ค้นพบด้วยกล้องโทรทรรศน์ เมื่อปี พ.ศ. 2324','เพราะหมุนตะแคง ขั้วดาวแต่ละด้านจึงได้รับแสงอาทิตย์ต่อเนื่องประมาณ 42 ปี แล้วมืดอีก 42 ปี','ดาวยูเรนัสมีวงแหวนบาง ๆ ประมาณ 13 วง แต่มองเห็นได้ยากมาก'],
+ g:.89,size:4.0,
+ q:[{q:'ลักษณะเด่นของดาวยูเรนัสคือข้อใด',c:['หมุนรอบตัวเองแบบตะแคงข้าง','มีพื้นผิวสีแดง','อยู่ใกล้ดวงอาทิตย์ที่สุด','ไม่มีบรรยากาศ'],e:'แกนหมุนของดาวยูเรนัสเอียงเกือบนอนราบ ดาวจึงหมุนเหมือนลูกบอลกลิ้งไปตามวงโคจร ต่างจากดาวเคราะห์ดวงอื่น'},
+    {q:'ดาวยูเรนัสใช้เวลาโคจรรอบดวงอาทิตย์ประมาณ 84 ปี แต่โลกใช้เพียง 1 ปี ข้อใดอธิบายได้ถูกต้อง',c:['ดาวยูเรนัสอยู่ไกลดวงอาทิตย์กว่า วงโคจรจึงยาวกว่า','ดาวเคราะห์ที่ใหญ่กว่าจะโคจรช้ากว่าเสมอ','ดาวยูเรนัสหมุนตะแคง จึงโคจรช้า','ดาวยูเรนัสไม่มีดวงจันทร์บริวาร'],e:'ยิ่งดาวเคราะห์อยู่ไกลดวงอาทิตย์ วงโคจรยิ่งยาวและเคลื่อนที่ช้าลง คาบการโคจรจึงนานขึ้น เช่น ดาวพุธ 88 วัน โลก 1 ปี ดาวพฤหัสบดี 12 ปี ดาวยูเรนัส 84 ปี ดาวเนปจูน 165 ปี'}]},
+{id:'neptune',name:'ดาวเนปจูน',short:'เนปจูน',en:'Neptune',tags:['ดาวเคราะห์น้ำแข็งยักษ์','ลำดับที่ 8 จากดวงอาทิตย์'],
+ desc:'ดาวเนปจูนอยู่ไกลดวงอาทิตย์ที่สุด มีสีน้ำเงินเข้ม อากาศหนาวเย็นมาก และมีลมพัดแรงที่สุดในระบบสุริยะ',
+ tiles:[['dia','เส้นผ่านศูนย์กลาง','49,528 กม.'],['dist','ระยะห่างจากดวงอาทิตย์','4,495 ล้าน กม.'],['rot','หมุนรอบตัวเอง 1 รอบ','ประมาณ 16 ชั่วโมง'],['orbit','โคจรรอบดวงอาทิตย์ 1 รอบ','ประมาณ 165 ปี'],['moon','ดวงจันทร์บริวาร','16 ดวง'],['temp','อุณหภูมิ','ประมาณ –200 °C']],
+ funs:['นักวิทยาศาสตร์ค้นพบดาวเนปจูนด้วยการคำนวณทางคณิตศาสตร์ก่อน แล้วจึงส่องกล้องไปเจอตรงตำแหน่งที่คำนวณไว้','ลมบนดาวเนปจูนพัดเร็วกว่า 2,000 กิโลเมตรต่อชั่วโมง แรงที่สุดในระบบสุริยะ','ค้นพบเมื่อปี พ.ศ. 2389 และเพิ่งโคจรรอบดวงอาทิตย์ครบ 1 รอบหลังค้นพบเมื่อปี พ.ศ. 2554'],
+ g:1.14,size:3.9,
+ q:[{q:'ดาวเคราะห์ดวงใดอยู่ไกลดวงอาทิตย์มากที่สุด',c:['ดาวเนปจูน','ดาวยูเรนัส','ดาวพลูโต','ดาวเสาร์'],e:'ดาวเนปจูนเป็นดาวเคราะห์ลำดับที่ 8 อยู่ไกลที่สุด ส่วนดาวพลูโตเคยนับเป็นดาวเคราะห์ แต่ตั้งแต่ปี พ.ศ. 2549 ถูกจัดเป็นดาวเคราะห์แคระ'},
+    {q:'ข้อใดเรียงลำดับดาวเคราะห์จากใกล้ไปไกลดวงอาทิตย์ได้ถูกต้อง',c:['ดาวเสาร์ → ดาวยูเรนัส → ดาวเนปจูน','ดาวยูเรนัส → ดาวเสาร์ → ดาวเนปจูน','ดาวเนปจูน → ดาวยูเรนัส → ดาวเสาร์','ดาวเสาร์ → ดาวเนปจูน → ดาวยูเรนัส'],e:'ลำดับดาวเคราะห์ทั้ง 8 จากใกล้ไปไกล คือ พุธ ศุกร์ โลก อังคาร พฤหัสบดี เสาร์ ยูเรนัส เนปจูน'}]},
+{id:'comet',name:'ดาวหาง',short:'ดาวหาง',en:'Comet',tags:['ก้อนน้ำแข็งปนฝุ่น','โคจรรอบดวงอาทิตย์'],
+ desc:'ดาวหางเป็นก้อนน้ำแข็งผสมฝุ่นและหินที่โคจรรอบดวงอาทิตย์ เมื่อเคลื่อนเข้าใกล้ดวงอาทิตย์ น้ำแข็งจะระเหิดเป็นแก๊สพาฝุ่นออกมาเป็นหางยาวสว่าง',
+ tiles:[['dia','ขนาดส่วนหัว (นิวเคลียส)','ส่วนใหญ่กว้างไม่กี่กิโลเมตร'],['tail','ความยาวหาง','ได้ถึงหลายล้าน กม.'],['orbit','ดาวหางฮัลเลย์โคจร 1 รอบ','ประมาณ 76 ปี'],['clock','ฮัลเลย์มาเยือนครั้งหน้า','พ.ศ. 2604'],['rock','ส่วนประกอบ','น้ำแข็ง ฝุ่น และหิน'],['star','ทิศของหาง','ชี้ออกจากดวงอาทิตย์เสมอ']],
+ funs:['ดาวหางหลายดวงมาจากบริเวณไกลโพ้นหลังดาวเนปจูนที่เรียกว่า "แถบไคเปอร์" ซึ่งเป็นที่อยู่ของดาวพลูโตด้วย','ดาวหางฮัลเลย์มาให้เห็นครั้งล่าสุดเมื่อปี พ.ศ. 2529','ฝนดาวตกบางชุดเกิดจากโลกโคจรผ่านเศษฝุ่นที่ดาวหางทิ้งไว้'],
+ g:null,size:null,
+ q:[{q:'หางของดาวหางชี้ไปทางใดเสมอ',c:['ทิศทางออกจากดวงอาทิตย์','ทิศทางเข้าหาดวงอาทิตย์','ทิศทางเข้าหาโลก','ทิศเหนือ'],e:'แสงและลมสุริยะจากดวงอาทิตย์ผลักแก๊สและฝุ่นของดาวหางออกไป หางจึงชี้ออกจากดวงอาทิตย์เสมอ ลองสังเกตดาวหางบนแผนที่ดูสิ'},
+    {q:'ดาวหางจะเกิดหางยาวสว่างเมื่อใด',c:['เมื่อเคลื่อนเข้าใกล้ดวงอาทิตย์','เมื่ออยู่ไกลดวงอาทิตย์มาก','เมื่อชนกับดาวเคราะห์','เกิดหางตลอดเวลาเท่ากัน'],e:'เมื่อเข้าใกล้ดวงอาทิตย์ ความร้อนทำให้น้ำแข็งของดาวหางระเหิดเป็นแก๊สพาฝุ่นฟุ้งออกมาเป็นหางยาว เมื่ออยู่ไกลดวงอาทิตย์จะเป็นเพียงก้อนน้ำแข็งเย็น ๆ ไม่มีหาง'}]}
+];
+const TOTAL_Q=STOPS.reduce((n,s)=>n+s.q.length,0);
+const byId=Object.fromEntries(STOPS.map(s=>[s.id,s]));
+
+/* =============== ART =============== */
+const COL={mercury:['#E2DDD6','#A39B92','#5B554F'],venus:['#FFF1CF','#E9BE73','#A9742F'],earth:['#A8DDFF','#2F7FD8','#133B7C'],moon:['#F4F3EF','#C4C3BD','#7B7A73'],mars:['#FFB894','#D65B2C','#7B2B13'],jupiter:['#F6E3C8','#DDB58A','#9A6A45'],saturn:['#FBEBC0','#E6CB8A','#A7884A'],uranus:['#DDFCFB','#86D8DC','#3C8F9D'],neptune:['#B3CBFF','#4169E1','#1B2C85']};
+function rng(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
+function rock(x,y,s,R,fill){let p='';for(let i=0;i<7;i++){const a=i/7*Math.PI*2,rr=s*(.7+R()*.45);p+=(i?'L':'M')+(x+Math.cos(a)*rr).toFixed(3)+','+(y+Math.sin(a)*rr).toFixed(3)}return `<path d="${p}Z" fill="${fill}"/>`}
+let artN=0;
+function art(id){
+  const P='a'+(artN++);
+  if(id==='belt'){const R=rng(11);let s='';const f=['#B7A895','#8E806F','#C9BCA8','#6F665C'];for(let i=0;i<16;i++){s+=rock((R()*2-1)*1.15,(R()*2-1)*.8,.07+R()*.24,R,f[i%4])}return s}
+  if(id==='comet')return `<defs><linearGradient id="t${P}" x1="0" x2="1"><stop offset="0" stop-color="#D6F8FF" stop-opacity=".95"/><stop offset="1" stop-color="#5CC8FF" stop-opacity="0"/></linearGradient><radialGradient id="n${P}"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#C9F3FF"/><stop offset="1" stop-color="#6FD0FF" stop-opacity="0"/></radialGradient></defs><path d="M-.75,-.14 L1.05,-.62 L1.05,.5 L-.75,.14Z" fill="url(#t${P})" opacity=".85"/><path d="M-.75,-.05 L1.05,.05 L1.05,.28Z" fill="url(#t${P})" opacity=".7"/><circle cx="-.75" r=".36" fill="url(#n${P})"/><circle cx="-.75" r=".12" fill="#fff"/>`;
+  if(id==='sun'){const R=rng(3);let sp='';for(let i=0;i<26;i++){const a=R()*6.28,d=R()*.85;sp+=`<ellipse cx="${(Math.cos(a)*d).toFixed(2)}" cy="${(Math.sin(a)*d).toFixed(2)}" rx="${(.08+R()*.14).toFixed(2)}" ry="${(.05+R()*.08).toFixed(2)}" transform="rotate(${Math.round(R()*180)} ${(Math.cos(a)*d).toFixed(2)} ${(Math.sin(a)*d).toFixed(2)})" fill="${R()>.5?'#FF7A14':'#FFE27A'}" opacity=".45"/>`}
+    return `<circle r="1.5" fill="url(#sunGlow)"/><circle r="1" fill="url(#sunSurf)"/>${sp}`}
+  const c=COL[id];
+  let s=`<defs><radialGradient id="g${P}" cx="38%" cy="35%" r="72%"><stop offset="0" stop-color="${c[0]}"/><stop offset=".55" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient><clipPath id="c${P}"><circle r="1"/></clipPath></defs>`;
+  let back='',front='',x='';
+  switch(id){
+    case 'mercury':x='<circle cx="-.3" cy="-.2" r=".18" fill="#000" opacity=".15"/><circle cx=".35" cy=".25" r=".22" fill="#000" opacity=".13"/><circle cx=".1" cy="-.55" r=".1" fill="#000" opacity=".15"/><circle cx="-.45" cy=".45" r=".12" fill="#000" opacity=".12"/>';break;
+    case 'venus':x='<path d="M-1,-.35 Q0,-.15 1,-.4 L1,-.25 Q0,0 -1,-.2Z" fill="#FFF4D6" opacity=".35"/><path d="M-1,.25 Q0,.45 1,.2 L1,.35 Q0,.6 -1,.4Z" fill="#B98233" opacity=".3"/>';break;
+    case 'earth':x='<path d="M-.62,-.42 C-.35,-.72 .05,-.6 .02,-.3 C0,-.05 -.3,.05 -.35,.3 C-.4,.5 -.7,.35 -.75,.05 C-.8,-.15 -.72,-.3 -.62,-.42Z" fill="#48A868"/><path d="M.25,.1 C.45,-.05 .75,.05 .72,.35 C.7,.6 .45,.72 .3,.55 C.2,.42 .12,.25 .25,.1Z" fill="#5BB86F"/><ellipse cy="-.9" rx=".6" ry=".18" fill="#fff" opacity=".9"/><path d="M-.9,.05 Q-.4,-.05 .1,.1" stroke="#fff" stroke-width=".08" fill="none" opacity=".7"/><path d="M.1,-.2 Q.5,-.3 .85,-.15" stroke="#fff" stroke-width=".07" fill="none" opacity=".6"/>';break;
+    case 'moon':x='<circle cx="-.35" cy="-.25" r=".22" fill="#6E6D67" opacity=".35"/><circle cx=".3" cy=".3" r=".28" fill="#6E6D67" opacity=".3"/><circle cx=".35" cy="-.45" r=".1" fill="#6E6D67" opacity=".35"/><circle cx="-.3" cy=".5" r=".12" fill="#6E6D67" opacity=".3"/>';break;
+    case 'mars':x='<ellipse cy="-.95" rx=".45" ry=".16" fill="#FFF3EC"/><path d="M-.8,.05 Q-.3,-.15 .2,.05 Q.5,.15 .9,0 L.9,.2 Q.4,.35 -.1,.22 Q-.5,.12 -.8,.25Z" fill="#8E3517" opacity=".45"/><circle cx="-.35" cy="-.4" r=".12" fill="#8E3517" opacity=".35"/>';break;
+    case 'jupiter':x='<rect x="-1" y="-.72" width="2" height=".14" fill="#B98559" opacity=".8"/><rect x="-1" y="-.4" width="2" height=".2" fill="#F8EAD4" opacity=".7"/><rect x="-1" y="-.12" width="2" height=".16" fill="#A8703F" opacity=".75"/><rect x="-1" y=".16" width="2" height=".12" fill="#F5E4CA" opacity=".7"/><rect x="-1" y=".42" width="2" height=".16" fill="#B98559" opacity=".7"/><ellipse cx=".32" cy=".36" rx=".24" ry=".12" fill="#C4513A"/><ellipse cx=".32" cy=".36" rx=".14" ry=".06" fill="#E0785C"/>';break;
+    case 'saturn':
+      back='<g transform="rotate(-16)"><ellipse rx="2.05" ry=".5" fill="none" stroke="#D8C28A" stroke-width=".22" opacity=".85"/><ellipse rx="1.62" ry=".39" fill="none" stroke="#B89F66" stroke-width=".12" opacity=".85"/></g>';
+      front='<g transform="rotate(-16)"><path d="M-2.05,0 A2.05,.5 0 0 0 2.05,0" fill="none" stroke="#EAD8A6" stroke-width=".22"/><path d="M-1.62,0 A1.62,.39 0 0 0 1.62,0" fill="none" stroke="#C9B075" stroke-width=".12"/></g>';
+      x='<rect x="-1" y="-.5" width="2" height=".15" fill="#CDAE68" opacity=".6"/><rect x="-1" y="-.1" width="2" height=".12" fill="#FFF3D2" opacity=".5"/><rect x="-1" y=".3" width="2" height=".18" fill="#CDAE68" opacity=".55"/>';break;
+    case 'uranus':
+      back='<ellipse rx=".32" ry="1.6" transform="rotate(10)" fill="none" stroke="#C6F1F2" stroke-width=".05" opacity=".55"/>';
+      front='<path d="M0,-1.6 A.32,1.6 0 0 1 0,1.6" transform="rotate(10)" fill="none" stroke="#C6F1F2" stroke-width=".05" opacity=".7"/>';
+      x='<rect x="-1" y="-.1" width="2" height=".22" fill="#B8F1F1" opacity=".25"/>';break;
+    case 'neptune':x='<ellipse cx="-.25" cy=".2" rx=".22" ry=".12" fill="#15206A" opacity=".75"/><path d="M-.1,.42 Q.2,.36 .5,.44" stroke="#EAF2FF" stroke-width=".06" fill="none" opacity=".75"/><path d="M-.7,-.35 Q-.2,-.45 .4,-.3" stroke="#8FB0FF" stroke-width=".08" fill="none" opacity=".5"/>';break;
+  }
+  return s+back+`<circle r="1" fill="url(#g${P})"/><g clip-path="url(#c${P})">${x}</g><circle r="1" fill="url(#shade)"/>`+front;
+}
+const artSVG=(id,vb='-2.2 -2.2 4.4 4.4')=>`<svg viewBox="${vb}" aria-hidden="true">${art(id)}</svg>`;
+const miniVB=id=>id==='saturn'?'-2.2 -2.2 4.4 4.4':(id==='sun'?'-1.1 -1.1 2.2 2.2':'-1.5 -1.5 3 3');
+function shipMarkup(){return `<path class="flame" d="M-14,-4 L-28,0 L-14,4Z" fill="#FFB547"/><path d="M-10,-7 L-17,-15 L-3,-7Z" fill="#FF7A7A"/><path d="M-10,7 L-17,15 L-3,7Z" fill="#FF7A7A"/><path d="M-14,-7 L8,-7 Q22,0 8,7 L-14,7Z" fill="#EEF2FF"/><circle cx="4" r="3.6" fill="#4FD8EE" stroke="#131C45" stroke-width="1.2"/>`}
+const ICON={
+ dia:'<circle cx="12" cy="12" r="9"/><path d="M5 12h14M8 9l-3 3 3 3M16 9l3 3-3 3"/>',
+ dist:'<circle cx="5" cy="12" r="3" fill="currentColor"/><path d="M9 12h8" stroke-dasharray="2 2.2"/><circle cx="20" cy="12" r="1.8" fill="currentColor"/>',
+ rot:'<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M18.5 2.5v4h-4"/><circle cx="12" cy="12" r="2" fill="currentColor"/>',
+ orbit:'<ellipse cx="12" cy="12" rx="10" ry="5"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><circle cx="21.5" cy="11" r="1.6" fill="currentColor"/>',
+ moon:'<path d="M15 3a9 9 0 1 0 6 12A7 7 0 0 1 15 3z" fill="#FFC63D" stroke="#FFC63D"/>',
+ temp:'<path d="M10 4a2 2 0 0 1 4 0v10a4 4 0 1 1-4 0z"/><path d="M12 10v6" stroke="#FF7A7A" stroke-width="3"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ rock:'<path d="M4 14l3-7 6-2 6 4 1 6-5 4H8z"/><path d="M9 11l2 2M14 10l1 2"/>',
+ star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+ tail:'<circle cx="6" cy="18" r="2.6" fill="currentColor"/><path d="M8.5 16L20 4M9.5 18.5L21 9M5.5 15L14 3.5"/>'
+};
+const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
+
+/* =============== STATE / UTIL =============== */
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let S;function fresh(){return{name:'',res:{},log:[],pts:0,combo:0,bestCombo:0,streak:0,bestStreak:0}}
+S=fresh();
+const correct=()=>S.log.filter(l=>l.ok).length;
+const visitedN=()=>Object.keys(S.res).length;
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function getBest(){try{return +(localStorage.getItem('sq-best')||0)}catch(e){return 0}}
+function setBest(v){try{if(v>getBest())localStorage.setItem('sq-best',v)}catch(e){}}
+
+/* =============== SOUND =============== */
+let AC=null,soundOn=true;
+function tone(fs,dur=.14,type='triangle',gap=.09,vol=.12){if(!soundOn)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;fs.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;const s=t+i*gap;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(vol,s+.01);g.gain.exponentialRampToValueAtTime(.001,s+dur);o.connect(g).connect(AC.destination);o.start(s);o.stop(s+dur+.03)})}catch(e){}}
+const sfx={click:()=>tone([700],.06),ok:()=>tone([660,880,1320],.2),bad:()=>tone([240,190],.25,'square',.13,.05),fly:()=>{if(!soundOn)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type='sawtooth';o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(420,t+.8);g.gain.setValueAtTime(.04,t);g.gain.exponentialRampToValueAtTime(.001,t+.9);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.95)}catch(e){}},stamp:()=>tone([523,784],.18,'triangle',.1),win:()=>tone([523,659,784,1047,1319],.35,'triangle',.13)};
+function drawSnd(){$('#snd').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="#F0F3FF" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#F0F3FF"/>${soundOn?'<path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>':'<path d="M16 9l5 6M21 9l-5 6"/>'}</svg>`;$('#snd').setAttribute('aria-label',soundOn?'ปิดเสียง':'เปิดเสียง');$('#snd').setAttribute('aria-pressed',soundOn)}
+$('#snd').onclick=()=>{soundOn=!soundOn;drawSnd();sfx.click()};drawSnd();
+
+/* =============== STARFIELD =============== */
+(function(){const cv=$('#stars'),cx=cv.getContext('2d');let st=[];
+ function size(){const d=devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;const R=rng(99);st=Array.from({length:Math.round(innerWidth*innerHeight/4200)},()=>({x:R()*cv.width,y:R()*cv.height,r:(R()*1.3+.3)*d,p:R()*6.28,s:.5+R()*1.5}))}
+ function draw(t){cx.clearRect(0,0,cv.width,cv.height);for(const s of st){cx.globalAlpha=reduce?.7:.4+.5*Math.abs(Math.sin(t/1400*s.s+s.p));cx.fillStyle='#E4EAFF';cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.28);cx.fill()}if(!reduce)requestAnimationFrame(draw)}
+ addEventListener('resize',()=>{size();if(reduce)draw(0)});size();requestAnimationFrame(draw)})();
+
+/* =============== SCREENS =============== */
+const SCREENS=['menu','mapS','detS','resS'];
+function show(id){SCREENS.forEach(s=>$('#'+s).hidden=s!==id);scrollTo({top:0});mapOn=id==='mapS';if(id==='menu')refreshMenu()}
+function refreshMenu(){$('#mVis').textContent=visitedN()+'/12';$('#mBest').textContent=getBest().toLocaleString();const done=visitedN()===STOPS.length;$('#mResult').disabled=!done;$('#mResultS').textContent=done?'ภารกิจครบแล้ว กดเพื่อดูเหรียญ':'สำรวจครบ 12 จุดเพื่อปลดล็อก';$('#mStartT').textContent=visitedN()>0&&!done?'สำรวจต่อ':'เริ่มสำรวจอวกาศ'}
+$('#mSun').innerHTML=artSVG('sun','-1.5 -1.5 3 3');$('#mEarth').innerHTML=artSVG('earth','-1.1 -1.1 2.2 2.2');$('#mSat').innerHTML=artSVG('saturn','-2.2 -1.4 4.4 2.8');
+
+/* =============== MAP =============== */
+const C={x:600,y:322},K=.47;
+const ORB={mercury:{a:112,p:8,o:.6,r:5},venus:{a:152,p:14,o:2.3,r:8},earth:{a:198,p:22,o:4.1,r:9},mars:{a:244,p:34,o:1.0,r:6.5},jupiter:{a:372,p:70,o:5.1,r:22},saturn:{a:442,p:110,o:1.2,r:17},uranus:{a:508,p:170,o:3.0,r:12},neptune:{a:564,p:240,o:5.8,r:12}};
+const BELT=305,COMET={a:330,e:.75,rot:-18*Math.PI/180,p:95,o:2.6};
+let T=0,speed=reduce?0:1,mapOn=false,flight=null,dock='earth',hover=null;
+function cometXY(){let M=COMET.o+2*Math.PI*T/COMET.p,E=M;for(let i=0;i<8;i++)E=M+COMET.e*Math.sin(E);const b=COMET.a*Math.sqrt(1-COMET.e**2);const px=COMET.a*(Math.cos(E)-COMET.e),py=b*Math.sin(E);const x=px*Math.cos(COMET.rot)-py*Math.sin(COMET.rot),y=px*Math.sin(COMET.rot)+py*Math.cos(COMET.rot);return{x:C.x+x,y:C.y+y*K}}
+function pos(id){
+  if(id==='sun')return{x:C.x,y:C.y,r:44};
+  if(id==='belt')return{x:C.x+BELT*Math.cos(1.9),y:C.y+BELT*K*Math.sin(1.9),r:10};
+  if(id==='comet'){const p=cometXY();p.r=8;return p}
+  if(id==='moon'){const e=pos('earth'),f=2*Math.PI*T/4;return{x:e.x+22*Math.cos(f),y:e.y+11*Math.sin(f),r:3.5}}
+  const o=ORB[id],th=o.o+2*Math.PI*T/o.p;return{x:C.x+o.a*Math.cos(th),y:C.y+o.a*K*Math.sin(th),r:o.r};
+}
+function buildMap(){
+  let h='';
+  for(const k in ORB)h+=`<ellipse class="orb" id="orb-${k}" cx="${C.x}" cy="${C.y}" rx="${ORB[k].a}" ry="${(ORB[k].a*K).toFixed(1)}"/>`;
+  h+=`<ellipse class="orb" id="orb-belt" cx="${C.x}" cy="${C.y}" rx="${BELT}" ry="${(BELT*K).toFixed(1)}" style="stroke-dasharray:2 8"/>`;
+  let cp='';for(let i=0;i<=120;i++){const E=i/120*Math.PI*2,b=COMET.a*Math.sqrt(1-COMET.e**2),px=COMET.a*(Math.cos(E)-COMET.e),py=b*Math.sin(E);const x=px*Math.cos(COMET.rot)-py*Math.sin(COMET.rot),y=px*Math.sin(COMET.rot)+py*Math.cos(COMET.rot);cp+=(i?'L':'M')+(C.x+x).toFixed(1)+','+(C.y+y*K).toFixed(1)}
+  h+=`<path class="orb" id="orb-comet" d="${cp}Z" style="stroke:#5CC8FF;stroke-dasharray:4 6"/>`;
+  const R=rng(5);let belt='';for(let i=0;i<320;i++){const a=R()*6.283,rr=BELT-22+R()*44;belt+=`<circle cx="${(C.x+rr*Math.cos(a)).toFixed(1)}" cy="${(C.y+rr*K*Math.sin(a)).toFixed(1)}" r="${(.6+R()*1.5).toFixed(1)}" fill="#B9AE9E" opacity="${(.3+R()*.5).toFixed(2)}"/>`}
+  h+=`<g aria-hidden="true">${belt}</g>`;
+  for(const s of STOPS){
+    const p=pos(s.id);let body,sc=p.r;
+    if(s.id==='comet')body=`<g class="cbody"><g transform="scale(22) translate(.75,0)">${art('comet')}</g></g>`;
+    else if(s.id==='belt')body=`<g transform="scale(14)">${art('belt')}</g>`;
+    else body=`<g transform="scale(${sc})">${art(s.id)}</g>`;
+    const hr=s.id==='saturn'?30:Math.max(p.r+8,s.id==='moon'?9:15);
+    const ly=s.id==='sun'?6:s.id==='moon'?-8:(s.id==='saturn'?p.r+22:p.r+17);
+    const fs=s.id==='moon'?' style="font-size:11px"':(s.id==='sun'?' style="fill:#5A2200;stroke:none;font-size:16px"':'');
+    h+=`<g class="pl" id="pl-${s.id}" data-id="${s.id}" tabindex="0" role="button" aria-label="${s.name}">${body}<circle class="ring" r="${hr}"/><circle class="hit" r="${hr}"/><text class="lbl" y="${ly}"${fs}>${s.name}<tspan class="tick" fill="#4BE09A"> ✔</tspan></text></g>`;
+  }
+  h+=`<g id="ship" aria-hidden="true"><g id="shipRot">${shipMarkup()}</g></g>`;
+  $('#map').innerHTML=h;
+  $('#map').querySelectorAll('.pl').forEach(g=>{
+    const id=g.dataset.id;
+    g.addEventListener('click',()=>go(id));
+    g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(id)}});
+    g.addEventListener('pointerenter',()=>setHover(id));g.addEventListener('focus',()=>setHover(id));
+    g.addEventListener('pointerleave',()=>setHover(null));g.addEventListener('blur',()=>setHover(null));
+  });
+  let st='<span class="lab">สมุดตราประทับ</span>';for(const s of STOPS)st+=`<div class="stamp" data-id="${s.id}" title="${s.name}">${artSVG(s.id,miniVB(s.id))}</div>`;
+  $('#stamps').innerHTML=st;
+  setHover(null);placeAll();
+}
+function setHover(id){
+  hover=id;document.querySelectorAll('.orb.hl').forEach(e=>e.classList.remove('hl'));
+  if(id&&$('#orb-'+id))$('#orb-'+id).classList.add('hl');
+  if(id==='moon')$('#orb-earth').classList.add('hl');
+  const s=id&&byId[id];
+  $('#tip').innerHTML=s?`<h3>${s.name} <span style="font-size:17px">(${s.en.replace('The ','')})</span></h3><div class="t2">${s.tags[0]} ${S.res[id]?'· ✔ สำรวจแล้ว':''}</div><div class="t3">คลิกเพื่อบินไปสำรวจ</div>`
+   :`<h3>เลือกจุดหมาย</h3><div class="t2">สำรวจแล้ว ${visitedN()} จาก 12 จุด</div><div class="t3">แตะดาวบนแผนที่ ยานจะบินพาไปสำรวจ</div>`;
+}
+function placeAll(){
+  for(const s of STOPS){const p=pos(s.id),g=$('#pl-'+s.id);if(!g)continue;
+    if(s.id==='comet'){const a=Math.atan2(p.y-C.y,p.x-C.x)*180/Math.PI,d=Math.hypot(p.x-C.x,(p.y-C.y)/K),ts=Math.max(.35,Math.min(1.5,2-d/260));g.setAttribute('transform',`translate(${p.x.toFixed(1)},${p.y.toFixed(1)})`);g.querySelector('.cbody').setAttribute('transform',`rotate(${a.toFixed(1)}) scale(${ts.toFixed(2)},1)`)}
+    else g.setAttribute('transform',`translate(${p.x.toFixed(1)},${p.y.toFixed(1)})`)}
+}
+function shipDock(id){const p=pos(id);return{x:p.x,y:p.y-p.r-16}}
+let lastT=performance.now();
+function loop(now){
+  const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
+  if(mapOn){
+    if(!flight)T+=dt*speed;
+    placeAll();
+    const ship=$('#ship');
+    if(ship){
+      if(flight){let k=Math.min(1,(now-flight.t0)/flight.dur);const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+        const x=flight.a.x+(flight.b.x-flight.a.x)*e,y=flight.a.y+(flight.b.y-flight.a.y)*e;
+        ship.setAttribute('transform',`translate(${x.toFixed(1)},${y.toFixed(1)})`);$('#shipRot').setAttribute('transform',`rotate(${flight.ang.toFixed(1)})`);
+        if(k>=1){const id=flight.id;flight=null;dock=id;setTimeout(()=>openDetail(id),160)}}
+      else{const d=shipDock(dock);ship.setAttribute('transform',`translate(${d.x.toFixed(1)},${d.y.toFixed(1)}) scale(.9)`);$('#shipRot').setAttribute('transform','rotate(0)')}
+    }
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+function go(id){
+  if(flight)return;
+  const a=shipDock(dock),b=shipDock(id),d=Math.hypot(b.x-a.x,b.y-a.y);
+  const wrap=$('#mapwrap'),sc=$('#map').clientWidth/1200;
+  if(wrap.scrollWidth>wrap.clientWidth)wrap.scrollTo({left:b.x*sc-wrap.clientWidth/2,behavior:reduce?'auto':'smooth'});
+  if(reduce||d<4){dock=id;openDetail(id);return}
+  sfx.fly();
+  flight={id,a,b,t0:performance.now(),dur:Math.min(1500,420+d*1.6),ang:Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI};
+}
+document.querySelectorAll('.speed button').forEach(b=>b.onclick=()=>{speed=+b.dataset.sp;sfx.click();syncSpeed()});
+function syncSpeed(){document.querySelectorAll('.speed button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.sp===speed))}
+syncSpeed();
+function refreshHUD(){
+  $('#hVis').textContent=visitedN()+'/12';$('#hPts').textContent=S.pts.toLocaleString();
+  for(const s of STOPS){const d=!!S.res[s.id];const g=$('#pl-'+s.id);if(g)g.classList.toggle('done',d);const st=$(`.stamp[data-id="${s.id}"]`);if(st)st.classList.toggle('on',d)}
+  $('#toResult').disabled=visitedN()<STOPS.length;
+  setHover(hover);
+}
+
+/* =============== DETAIL =============== */
+let curId=null,funI=0;
+function openDetail(id){
+  curId=id;funI=0;const s=byId[id],i=STOPS.indexOf(s),done=S.res[id];
+  $('#tabs').innerHTML=STOPS.map(t=>`<button type="button" role="tab" aria-selected="${t.id===id}" class="${t.id===id?'cur':''} ${S.res[t.id]?'done':''}" data-id="${t.id}">${t.short}</button>`).join('');
+  $('#tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{sfx.click();openDetail(b.dataset.id)});
+  const prev=STOPS[i-1],next=STOPS[i+1];
+  const size=s.size==null?'':sizeBox(s);
+  const weigh=s.g==null?`<div class="box weigh"><h3>ตำแหน่งในระบบสุริยะ</h3><p style="margin:6px 0 0;color:var(--muted)">${s.id==='belt'?'อยู่ถัดจากดาวอังคาร ก่อนถึงดาวพฤหัสบดี เป็นเส้นแบ่งระหว่างดาวเคราะห์ชั้นใน (พุธ ศุกร์ โลก อังคาร) กับดาวเคราะห์ชั้นนอก (พฤหัสบดี เสาร์ ยูเรนัส เนปจูน)':'วงโคจรเป็นวงรียาวมาก บางช่วงเข้ามาใกล้ดวงอาทิตย์ บางช่วงออกไปไกลกว่าดาวเนปจูน ดูเส้นทางสีฟ้าบนแผนที่ แล้วสังเกตว่าหางชี้ไปทางไหน'}</p></div>`
+   :`<div class="box weigh"><h3>⚖ ชั่งน้ำหนักบนดาว</h3><label for="wkg">ถ้าบนโลกเราหนัก <b id="wv">35</b> กก. (ลากแถบ)</label><input type="range" id="wkg" min="15" max="80" value="35"><div class="res" id="wres"></div></div>`;
+  $('#det').innerHTML=`<div class="dgrid">
+    <div class="dleft">
+      <h1 class="gold">${s.name}</h1><div class="en">${s.en}</div>
+      <div class="bigart">${artSVG(s.id,s.id==='saturn'?'-2.3 -1.8 4.6 3.6':(s.id==='sun'?'-1.5 -1.5 3 3':(s.id==='comet'||s.id==='belt'?'-1.4 -1.1 2.8 2.2':'-1.25 -1.25 2.5 2.5')))}</div>
+      ${size}
+    </div>
+    <div class="dright">
+      <div class="tagrow"><span class="tag g">${s.tags[0]}</span><span class="tag c">${s.tags[1]}</span></div>
+      <div class="box desc">${s.desc}</div>
+      <div class="tiles">${s.tiles.map(t=>`<div class="box tile">${icon(t[0])}<div><small>${t[1]}</small><b>${t[2]}</b></div></div>`).join('')}</div>
+      <div class="duo">
+        <div class="box fun"><div class="h"><h3>★ รู้หรือไม่?</h3><span id="funN" style="font-family:var(--display)"></span></div><p id="funT"></p><button class="btn small" type="button" id="funNext">ข้อต่อไป ▶</button></div>
+        ${weigh}
+      </div>
+    </div>
+  </div>
+  <div class="dnav">
+    <div class="l">${prev?`<button class="btn small" type="button" id="dPrev">◀ ${prev.name}</button>`:''}</div>
+    <div class="mid">${done?`<span class="chip okc">✔ ทำแบบทดสอบแล้ว ได้ <strong>${done.filter(Boolean).length}/${s.q.length}</strong></span>`:`<button class="btn primary" type="button" id="dQuiz">ทำแบบทดสอบ ${s.q.length} ข้อ · รับตราประทับ</button>`}</div>
+    <div class="r">${next?`<button class="btn small" type="button" id="dNext">${next.name} ▶</button>`:''}</div>
+  </div>`;
+  const showFun=()=>{$('#funT').textContent=s.funs[funI];$('#funN').textContent=(funI+1)+'/'+s.funs.length};showFun();
+  $('#funNext').onclick=()=>{sfx.click();funI=(funI+1)%s.funs.length;showFun()};
+  if(s.g!=null){const w=$('#wkg'),u=()=>{const v=+w.value,r=v*s.g;$('#wv').textContent=v;$('#wres').innerHTML=`บน${s.name} ≈ ${r<10?r.toFixed(1):Math.round(r).toLocaleString()} กก.<small>แรงโน้มถ่วงประมาณ ${s.g} เท่าของโลก${s.id==='sun'?' (ถ้ายืนได้จริง ซึ่งทำไม่ได้เพราะร้อนมาก)':''}${s.id==='jupiter'||s.id==='saturn'||s.id==='uranus'||s.id==='neptune'?' (วัดที่ระดับยอดเมฆ เพราะไม่มีพื้นให้ยืน)':''}</small>`};w.oninput=u;u()}
+  if(prev)$('#dPrev').onclick=()=>{sfx.click();openDetail(prev.id)};
+  if(next)$('#dNext').onclick=()=>{sfx.click();openDetail(next.id)};
+  if(!done)$('#dQuiz').onclick=()=>startQuiz(id);
+  $('#tabs').querySelector('.cur').scrollIntoView({block:'nearest',inline:'center'});
+  show('detS');
+}
+function sizeBox(s){
+  const big=Math.max(s.size,1),pd=64*(s.size/big),ed=64*(1/big);
+  const pc=s.id==='sun'?'#FFC23A':(COL[s.id]?COL[s.id][1]:'#ccc');
+  const txt=s.size>1?`ใหญ่กว่าโลกประมาณ ${s.size} เท่า`:s.size===1?'นี่คือขนาดของโลก':`เล็กกว่าโลก กว้างประมาณ ${s.size} เท่าของโลก`;
+  return `<div class="box sizebox"><svg viewBox="0 0 110 76"><circle cx="${14}" cy="38" r="${Math.max(1.2,ed/2).toFixed(2)}" fill="#4F8FE6"/><circle cx="${s.size>=1?72:60}" cy="38" r="${Math.max(1.2,pd/2).toFixed(2)}" fill="${pc}"/></svg><div><small>เทียบขนาดกับโลก (จุดสีฟ้าด้านซ้าย)</small><b>${txt}</b></div></div>`;
+}
+$('#detBack').onclick=()=>{sfx.click();show('mapS');refreshHUD()};
+
+/* =============== MODAL / QUIZ =============== */
+const ov=$('#ov'),modal=$('#modal');let lastFocus=null,modalClosable=true;
+function openModal(html,closable=true){lastFocus=document.activeElement;modalClosable=closable;modal.innerHTML=(closable?'<button class="close" type="button" aria-label="ปิด" id="mX">✕</button>':'')+html;ov.hidden=false;modal.scrollTop=0;if(closable)$('#mX').onclick=closeModal;const f=modal.querySelector('input,.btn,.choice');if(f)f.focus()}
+function closeModal(){ov.hidden=true;if(lastFocus&&lastFocus.focus&&document.contains(lastFocus))lastFocus.focus()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden&&modalClosable)closeModal()});
+ov.addEventListener('click',e=>{if(e.target===ov&&modalClosable)closeModal()});
+const KEYS=['ก','ข','ค','ง'];
+let Q=null;
+function startQuiz(id){Q={id,qi:0,got:[]};renderQ()}
+function renderQ(){
+  const s=byId[Q.id],q=s.q[Q.qi];const order=shuffle(q.c.map((t,i)=>({t,ok:i===0})));
+  openModal(`<div class="qhead"><span class="who">แบบทดสอบ · ${s.name}</span><span class="chip">ข้อ <strong>${Q.qi+1}/${s.q.length}</strong></span><span class="chip gc">คะแนน <strong>${S.pts.toLocaleString()}</strong></span></div>
+   <h2 id="mTitle" class="qtext">${esc(q.q)}</h2>
+   <div class="choices">${order.map((o,i)=>`<button class="choice" type="button" data-i="${i}"><span class="k">${KEYS[i]}</span><span>${esc(o.t)}</span></button>`).join('')}</div><div id="exp"></div>`,false);
+  const btns=[...modal.querySelectorAll('.choice')];
+  btns.forEach(b=>b.onclick=()=>{
+    const o=order[+b.dataset.i];btns.forEach((x,i)=>{x.disabled=true;if(order[i].ok)x.classList.add('right')});
+    if(!o.ok)b.classList.add('wrong');
+    let gain=0;
+    if(o.ok){S.combo++;S.bestCombo=Math.max(S.bestCombo,S.combo);gain=100+Math.min(100,20*(S.combo-1));S.pts+=gain;sfx.ok()}else{S.combo=0;sfx.bad()}
+    Q.got.push(o.ok);S.log.push({stop:s.id,qi:Q.qi,ok:o.ok,chosen:o.t});
+    const last=Q.qi===s.q.length-1;
+    $('#exp').innerHTML=`<div class="explain ${o.ok?'ok':'no'}"><h3>${o.ok?'ถูกต้อง!':'ยังไม่ถูก'}${o.ok?`<span class="pts">+${gain} คะแนน${S.combo>1?` · คอมโบ ×${S.combo}`:''}</span>`:''}</h3>${o.ok?'':`<p style="margin-bottom:6px">คำตอบที่ถูกคือ <b style="color:var(--ok)">${esc(q.c[0])}</b></p>`}<p>${esc(q.e)}</p></div>
+     <div class="actions"><button class="btn primary" type="button" id="qNext">${last?'รับตราประทับ':'ข้อต่อไป ▶'}</button></div>`;
+    const nx=$('#qNext');nx.focus({preventScroll:true});$('#exp').scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});
+    nx.onclick=()=>{if(last){S.res[s.id]=Q.got.slice();setBest(S.pts);renderStamp()}else{Q.qi++;renderQ()}};
+  });
+}
+function renderStamp(){
+  const s=byId[Q.id],g=S.res[s.id].filter(Boolean).length,all=visitedN()===STOPS.length;sfx.stamp();
+  const msg=g===s.q.length?'ตอบถูกครบทุกข้อ เยี่ยมมาก!':(g>0?'ดีมาก! อ่านคำอธิบายแล้วจะเก่งขึ้นอีก':'ไม่เป็นไร นักบินอวกาศเรียนรู้จากทุกภารกิจ');
+  openModal(`<div class="center"><div class="stampbig pop">${stampSVG(s)}</div><div style="color:var(--cyan);font-family:var(--display)">ได้รับตราประทับ</div><h2 id="mTitle">${s.name}</h2>
+    <p style="color:var(--muted);margin:0">ได้ ${g}/${s.q.length} ข้อ · ${msg}<br>สำรวจแล้ว ${visitedN()} จาก ${STOPS.length} จุด</p>
+    <div class="actions">${all?`<button class="btn primary" type="button" id="sRes">ภารกิจครบแล้ว! ดูผลภารกิจ</button>`:`<button class="btn primary" type="button" id="sMap">กลับสู่แผนที่ · ไปจุดต่อไป</button><button class="btn" type="button" id="sStay">อ่านข้อมูลต่อ</button>`}</div></div>`,false);
+  if(all){$('#sRes').onclick=()=>{closeModal();showResult()}}
+  else{$('#sMap').onclick=()=>{closeModal();show('mapS');refreshHUD()};$('#sStay').onclick=()=>{closeModal();openDetail(s.id)}}
+}
+function stampSVG(s){return `<svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="arc${s.id}" d="M30,100 A70,70 0 0 1 170,100"/></defs><circle cx="100" cy="100" r="94" fill="#1A2566" stroke="#FFC63D" stroke-width="4" stroke-dasharray="6 5"/><circle cx="100" cy="100" r="80" fill="none" stroke="#FFC63D" stroke-width="1.5"/><text font-family="Mitr, sans-serif" font-size="14" fill="#FFC63D" letter-spacing="3"><textPath href="#arc${s.id}" startOffset="50%" text-anchor="middle">SOLAR SYSTEM QUEST</textPath></text><g transform="translate(100,108) scale(${s.id==='saturn'?20:s.id==='sun'?30:(s.id==='belt'||s.id==='comet'?32:32)})">${art(s.id)}</g><text x="100" y="172" text-anchor="middle" font-family="Mitr, sans-serif" font-size="16" fill="#F0F3FF">${s.name}</text></svg>`}
+
+/* =============== RESULT =============== */
+const TIERS=[
+ {min:.9,stars:3,key:'gold',medal:'ทอง',title:'ผู้บัญชาการระบบสุริยะ',range:'90–100%',msg:'ยอดเยี่ยมที่สุด! เธอรู้จักระบบสุริยะอย่างลึกซึ้ง พร้อมนำทีมออกสำรวจอวกาศแล้ว',c:['#FFE9A8','#F2B233','#9C600A']},
+ {min:.75,stars:2,key:'silver',medal:'เงิน',title:'นักบินอวกาศชั้นยอด',range:'75–89%',msg:'เก่งมาก! เข้าใจเรื่องระบบสุริยะเกือบทั้งหมด ทบทวนข้อที่พลาดอีกนิดจะได้ระดับสูงสุด',c:['#F6F8FF','#BAC4D8','#66728C']},
+ {min:.5,stars:1,key:'bronze',medal:'ทองแดง',title:'นักสำรวจดวงดาว',range:'50–74%',msg:'ดีมาก! เก็บความรู้ได้มากแล้ว ทบทวนข้อที่ตอบผิด แล้วออกสำรวจอีกรอบนะ',c:['#FFD2AE','#D9844A','#84441A']},
+ {min:0,stars:0,key:'cadet',medal:'นักบินฝึกหัด',title:'นักบินฝึกหัด',range:'ต่ำกว่า 50%',msg:'เริ่มต้นได้ดี! นักบินอวกาศทุกคนเริ่มจากการฝึก ทบทวนคำอธิบาย แล้วลองออกสำรวจใหม่อีกครั้ง',c:['#C9F6F7','#4FD8EE','#1D7580']}];
+function starSVG(on){return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6l13 27 30 4-22 21 5 30-26-14-26 14 5-30L7 37l30-4z" fill="${on?'#FFC63D':'#3A3F7A'}" opacity="${on?1:.6}" stroke="${on?'#FFF0A8':'none'}" stroke-width="2" stroke-linejoin="round"/></svg>`}
+function medalSVG(t){const star=(r1,r2)=>{let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?r2:r1;p+=(i?'L':'M')+(100+r*Math.cos(a)).toFixed(1)+','+(128+r*Math.sin(a)).toFixed(1)}return p+'Z'};
+ return `<svg viewBox="0 0 200 230" aria-hidden="true"><defs><radialGradient id="md${t.key}" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="${t.c[0]}"/><stop offset=".55" stop-color="${t.c[1]}"/><stop offset="1" stop-color="${t.c[2]}"/></radialGradient></defs><path d="M62,0 L92,0 L108,62 L80,70Z" fill="#FF7FC8"/><path d="M138,0 L108,0 L92,62 L120,70Z" fill="#4FD8EE"/><circle cx="100" cy="128" r="84" fill="url(#md${t.key})"/><circle cx="100" cy="128" r="70" fill="none" stroke="${t.c[2]}" stroke-width="3" opacity=".55"/><circle cx="100" cy="128" r="70" fill="none" stroke="${t.c[0]}" stroke-width="1.5" stroke-dasharray="2 5"/><path d="${star(46,20)}" fill="${t.c[0]}" stroke="${t.c[2]}" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="128" r="84" fill="url(#shade)" opacity=".5"/></svg>`}
+function badgeSVG(id,color){return `<svg viewBox="-2.4 -2.4 4.8 4.8" aria-hidden="true"><path d="M0,-2.25 L1.95,-1.12 L1.95,1.12 L0,2.25 L-1.95,1.12 L-1.95,-1.12Z" fill="#1A2566" stroke="${color}" stroke-width=".14"/><g transform="scale(${id==='saturn'?.62:id==='sun'?1.05:1.05})">${art(id)}</g></svg>`}
+function showResult(){
+  const n=correct(),pct=n/TOTAL_Q,t=TIERS.find(x=>pct>=x.min);setBest(S.pts);sfx.win();
+  const ok=ids=>ids.every(i=>S.res[i]&&S.res[i].every(Boolean));
+  const B=[
+   {n:'สำรวจครบทุกจุด',d:'เดินทางครบทั้ง 12 จุดในระบบสุริยะ',a:'comet',c:'#5CC8FF',g:visitedN()===STOPS.length},
+   {n:'เซียนดวงจันทร์',d:'ตอบคำถามเรื่องดวงจันทร์ถูกครบ',a:'moon',c:'#E5E4DE',g:ok(['moon'])},
+   {n:'ผู้รู้ดาวเคราะห์หิน',d:'ตอบถูกครบ: พุธ ศุกร์ โลก อังคาร',a:'mars',c:'#FF9A6B',g:ok(['mercury','venus','earth','mars'])},
+   {n:'ผู้พิชิตดาวเคราะห์ยักษ์',d:'ตอบถูกครบ: พฤหัสบดี เสาร์ ยูเรนัส เนปจูน',a:'saturn',c:'#E6CB8A',g:ok(['jupiter','saturn','uranus','neptune'])},
+   {n:'คอมโบไฟแรง',d:'ตอบถูกติดต่อกัน 8 ข้อขึ้นไป (ทำได้ ×'+S.bestCombo+')',a:'sun',c:'#FFB547',g:S.bestCombo>=8}];
+  const wrong=S.log.filter(l=>!l.ok);
+  const date=new Date().toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'});
+  $('#resS').innerHTML=`<div class="rgrid">
+   <div class="rleft">
+     <h1 class="gold">ผลภารกิจ</h1>
+     <div class="starsrow">${[0,1,2].map(i=>starSVG(i<t.stars)).join('')}</div>
+     <div class="medal pop">${medalSVG(t)}</div>
+     <div class="tier">${t.title}</div>
+     <div class="for">เหรียญ${t.key==='cadet'?'':'ระดับ'}${t.medal} · มอบให้ <b style="color:var(--ink)">${esc(S.name)}</b> · ${date}</div>
+     <p style="margin:6px 0 0;max-width:34em">${t.msg}</p>
+     <div class="stats"><div class="stat a"><small>ตอบถูก</small><b>${n}/${TOTAL_Q}</b></div><div class="stat b"><small>คะแนน</small><b>${S.pts.toLocaleString()}</b></div><div class="stat c"><small>คอมโบสูงสุด</small><b>×${S.bestCombo}</b></div></div>
+     <div class="best">คะแนนสูงสุดในเครื่องนี้: ${getBest().toLocaleString()} · เกณฑ์: ${TIERS.map(x=>x.title+' '+x.range).join(' | ')}</div>
+     <div class="rbtns"><button class="btn primary" type="button" id="rAgain">ทำใหม่อีกครั้ง</button><button class="btn" type="button" id="rReview">ทบทวนบทเรียน</button><button class="btn" type="button" id="rMenu">เมนูหลัก</button></div>
+   </div>
+   <div class="box review"><h2>📖 ทบทวนข้อที่ตอบผิด (${wrong.length} ข้อ)</h2>
+     ${wrong.length?`<div class="rvlist">${wrong.map(l=>{const q=byId[l.stop].q[l.qi];return `<div class="rv"><p class="from">${byId[l.stop].name}</p><p class="q">${esc(q.q)}</p><p class="m">คำตอบของเธอ: <b>${esc(l.chosen)}</b></p><p class="a">คำตอบ: <b>${esc(q.c[0])}</b></p><p class="why">${esc(q.e)}</p></div>`}).join('')}</div>`:`<div class="allright">ตอบถูกทุกข้อ ไม่มีข้อที่ต้องทบทวน สุดยอดมาก!</div>`}
+   </div></div>
+   <section class="block"><h2 class="gold" style="font-size:28px">เหรียญพิเศษ (${B.filter(b=>b.g).length}/${B.length})</h2>
+     <div class="badges">${B.map(b=>`<div class="box badge ${b.g?'':'locked'}">${badgeSVG(b.a,b.c)}<h3>${b.n}</h3><p>${b.d}</p><span class="st">${b.g?'✔ ได้รับแล้ว':'ยังไม่ได้รับ'}</span></div>`).join('')}</div></section>
+   <section class="block"><h2 class="gold" style="font-size:28px">สมุดตราประทับ</h2>
+     <div class="grid12">${STOPS.map(s=>{const r=S.res[s.id]||[];return `<div class="box cell">${artSVG(s.id,miniVB(s.id))}<div><b>${s.name}</b><div class="dots">${r.map(v=>`<i class="${v?'y':''}"></i>`).join('')}</div></div></div>`}).join('')}</div></section>`;
+  show('resS');
+  $('#rAgain').onclick=()=>{const nm=S.name;S=fresh();S.name=nm;dock='earth';T=0;buildMap();refreshHUD();show('mapS')};
+  $('#rReview').onclick=()=>openDetail('sun');
+  $('#rMenu').onclick=()=>show('menu');
+}
+
+/* =============== MENU ACTIONS =============== */
+function begin(){if(!S.name){askName();return}if(!$('#pl-sun'))buildMap();refreshHUD();show('mapS')}
+function askName(){
+  openModal(`<h2 id="mTitle">ลงทะเบียนนักบินอวกาศ</h2><p style="color:var(--muted);margin:0 0 8px">ชื่อนี้จะปรากฏบนเหรียญเมื่อจบภารกิจ</p>
+   <form id="nf"><label for="nm" style="font-size:14px;color:var(--muted)">ชื่อ-นามสกุล หรือชื่อเล่น (และเลขที่ ถ้าครูกำหนด)</label><input id="nm" class="namein" maxlength="50" autocomplete="off" placeholder="เช่น ด.ญ.ใจดี รักเรียน เลขที่ 12"><div class="err" id="ne"></div><div class="actions"><button class="btn primary" type="submit">🚀 ออกเดินทาง</button></div></form>`);
+  $('#nf').onsubmit=e=>{e.preventDefault();const v=$('#nm').value.trim();if(!v){$('#ne').textContent='กรุณาพิมพ์ชื่อก่อนออกเดินทาง';$('#nm').focus();return}S.name=v;sfx.ok();closeModal();begin()};
+}
+$('#mStart').onclick=()=>{sfx.click();begin()};
+$('#mResult').onclick=()=>{sfx.click();showResult()};
+$('#mHow').onclick=()=>{sfx.click();openModal(`<h2 id="mTitle">วิธีเล่น</h2><ol>
+ <li><b>ลงทะเบียน</b> พิมพ์ชื่อนักบินอวกาศ</li>
+ <li><b>เลือกจุดหมาย</b> บนแผนที่ระบบสุริยะ แตะดาวที่ต้องการ ยานอวกาศจะบินพาไป ปรับความเร็วการโคจรได้ (หยุด / ปกติ / เร็ว ×4)</li>
+ <li><b>สำรวจข้อมูล</b> อ่านข้อมูลสำคัญ กด "รู้หรือไม่?" ดูเรื่องน่ารู้ ลองชั่งน้ำหนักตัวบนดาวดวงนั้น</li>
+ <li><b>ทำแบบทดสอบ</b> จุดละ 2 ข้อ ทุกข้อมีคำอธิบาย ตอบถูกได้ 100 คะแนน ตอบถูกติดกันได้โบนัสคอมโบ</li>
+ <li><b>เก็บตราประทับ</b> ให้ครบ 12 จุด แล้วดูผลภารกิจ รับดาว เหรียญตามระดับ และเหรียญพิเศษ</li></ol>
+ <p style="color:var(--muted);margin:0">ระดับเหรียญ: ${TIERS.map(x=>`${x.title} (${x.range})`).join(' · ')}</p>
+ <div class="actions"><button class="btn primary" type="button" onclick="closeModal()">เข้าใจแล้ว</button></div>`)};
+$('#mAbout').onclick=()=>{sfx.click();openModal(`<h2 id="mTitle">เกี่ยวกับสื่อ</h2>
+ <p><b>ผู้จัดทำ</b> ครูอารยา ทองนาค · โรงเรียนบ้านคลองขุด · ปีการศึกษา 2569</p>
+ <p><b>รายวิชา</b> วิทยาศาสตร์ ชั้นประถมศึกษาปีที่ 4 · สาระที่ 3 วิทยาศาสตร์โลกและอวกาศ</p>
+ <p><b>ตัวชี้วัด ว 3.1 ป.4/3</b> สร้างแบบจำลองที่อธิบายองค์ประกอบของระบบสุริยะ และอธิบายเปรียบเทียบคาบการโคจรของดาวเคราะห์ต่าง ๆ จากแบบจำลอง<br><b>เชื่อมโยง ว 3.1 ป.4/1–4/2</b> การขึ้น-ตกและรูปร่างปรากฏของดวงจันทร์</p>
+ <p><b>เนื้อหา</b> ดวงอาทิตย์ ดาวเคราะห์ 8 ดวง ดวงจันทร์ แถบดาวเคราะห์น้อย และดาวหาง รวม 12 จุดสำรวจ แบบทดสอบ 24 ข้อพร้อมคำอธิบาย</p>
+ <p style="color:var(--muted)">ข้อมูลตัวเลขเป็นค่าโดยประมาณ อ้างอิงข้อมูลดาวเคราะห์ของ NASA · ภาพในแผนที่ไม่ได้ย่อตามสัดส่วนจริง · จำนวนดวงจันทร์บริวารอาจเพิ่มขึ้นเมื่อมีการค้นพบใหม่</p>
+ <div class="actions"><button class="btn primary" type="button" onclick="closeModal()">ปิด</button></div>`)};
+$('#mapBack').onclick=()=>{sfx.click();show('menu')};
+$('#toResult').onclick=()=>{sfx.click();showResult()};
+refreshMenu();
+</script>
+
+</body></html>
