@@ -174,6 +174,14 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .savebox{width:100%;border:3px dashed var(--edge);border-radius:16px;padding:14px;display:grid;gap:8px;text-align:left;background:var(--surface-2)}
 .savebox.ok{border-style:solid;border-color:var(--good);background:var(--good-bg)}
 .savebox h4{margin:0;font-size:17px}
+.restart{text-align:center;margin-top:30px}
+dialog.ask-reset{width:min(440px,calc(100vw - 32px));box-sizing:border-box;border:3px solid var(--edge);border-radius:20px;background:var(--surface);color:var(--ink);padding:22px}
+dialog.ask-reset::backdrop{background:rgba(20,24,50,.6)}
+.ask-reset h3{margin:0 0 8px;font-size:22px}
+.ask-reset p{margin:0 0 14px}
+.ask-reset label{display:flex;gap:10px;align-items:center;padding:12px;margin-bottom:14px;border:3px dashed var(--edge);border-radius:14px;cursor:pointer}
+.ask-reset input{width:24px;height:24px;flex:none}
+.ask-reset .btn:disabled{opacity:.45;cursor:not-allowed}
 .slip{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:15px}
 .slip dt{color:var(--muted)}.slip dd{margin:0;font-weight:600}
 .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all;background:var(--surface);border:2px solid var(--edge);border-radius:10px;padding:8px 10px;user-select:all}
@@ -448,7 +456,7 @@ const UNITS = [
 ["a glass of","อะ แกลส ออฟ","1 แก้ว","🥤","May I have *a glass of* milk?","ขอนมหนึ่งแก้วได้ไหม"],
 ["a cup of","อะ คัพ ออฟ","1 ถ้วย","☕","I want *a cup of* coffee.","ฉันต้องการกาแฟหนึ่งถ้วย"],
 ["a bowl of","อะ โบวล์ ออฟ","1 ชาม","🍚","I want *a bowl of* rice.","ฉันต้องการข้าวหนึ่งชาม"],
-["a box of","อะ บ็อกซ์ ออฟ","1 กล่อง","📦","Mother buys *a box of* cereal.","แม่ซื้อซีเรียลหนึ่งกล่อง"],
+["a box of","อะ บ็อกซ์ ออฟ","1 กล่อง (ซีเรียล/ขนม)","📦","Mother buys *a box of* cereal.","แม่ซื้อซีเรียลหนึ่งกล่อง"],
 ["a carton of","อะ คาร์-เทิน ออฟ","1 กล่อง (นม/น้ำผลไม้)","🧃","May I have *a carton of* milk?","ขอนมหนึ่งกล่องได้ไหม"],
 ["a can of","อะ แคน ออฟ","1 กระป๋อง","🥫","I want *a can of* soda.","ฉันต้องการน้ำอัดลมหนึ่งกระป๋อง"],
 ["a piece of","อะ พีซ ออฟ","1 ชิ้น","🍰","May I have *a piece of* cake?","ขอเค้กหนึ่งชิ้นได้ไหม"],
@@ -681,8 +689,27 @@ function renderHome(){
   <div class="sem">📘 ด่านไวยากรณ์</div><div class="levels">${GRAMMAR.map(g=>`<button class="chunk level" style="--c:${g.c}" data-u="${g.id}">
       <span class="num">ไวยากรณ์ ${g.n}</span><span class="icon">${g.icon}</span>
       <h3 class="en">${esc(g.en)}</h3><div class="th">${g.th}</div>
-      <div class="meta"><span class="en">${esc(g.unit)} · ${g.qs.length} ข้อ</span>${starsHTML(store.stars[g.id]||0)}</div></button>`).join("")}</div>`;
+      <div class="meta"><span class="en">${esc(g.unit)} · ${g.qs.length} ข้อ</span>${starsHTML(store.stars[g.id]||0)}</div></button>`).join("")}</div>
+  ${hasProgress()?`<div class="restart"><button class="btn" id="restart">🔄 เริ่มใหม่ หรือเปลี่ยนคนเล่น</button></div>`:""}`;
+  const rs=document.getElementById("restart");if(rs)rs.onclick=askReset;
   app.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{sfx.click();const id=b.dataset.u;go("unit",id,id==="all"?"quiz":id[0]==="g"?"rules":"cards")});
+}
+
+// ---------- start over (shared devices) ----------
+function hasProgress(){return totalStars()>0||Object.keys(store.known).length>0||!!store.player.name}
+function askReset(){
+  const d=document.createElement("dialog");d.className="ask-reset";d.setAttribute("aria-labelledby","reset-h");
+  d.innerHTML=`<h3 id="reset-h">เริ่มใหม่ตั้งแต่ต้นไหม</h3>
+   <p>${store.player.name?`คนเล่นตอนนี้คือ <b>${esc(store.player.name)}</b><br>`:""}ดาว ${totalStars()} ดวง คำที่จำได้ และชื่อคนเล่นในเครื่องนี้จะหายไป และเอาคืนไม่ได้ ถ้าต้องส่งคะแนนให้ครู ให้ส่งรหัสก่อนนะ</p>
+   <label><input type="checkbox" id="reset-ok"> <span>เข้าใจแล้ว ลบดาวในเครื่องนี้ได้</span></label>
+   <div class="row-btns"><button class="btn primary" id="reset-no">ไม่ลบ เล่นต่อ</button><button class="btn" id="reset-yes" disabled>ลบแล้วเริ่มใหม่</button></div>`;
+  document.body.append(d);
+  const yes=d.querySelector("#reset-yes");
+  d.querySelector("#reset-ok").onchange=e=>{yes.disabled=!e.target.checked};
+  d.querySelector("#reset-no").onclick=()=>d.close();
+  yes.onclick=()=>{store.stars={};store.known={};store.player={name:"",cls:"",no:""};save();S.quiz=null;d.close();go("home");toast("เริ่มใหม่แล้ว พร้อมเล่น!")};
+  d.onclose=()=>d.remove();
+  d.showModal();d.querySelector("#reset-no").focus();
 }
 
 // ---------- unit shell ----------
@@ -736,6 +763,8 @@ function move(d){const n=S.unit.words.length;S.idx=(S.idx+d+n)%n;S.flipped=false
 function autoSay(){if(store.auto)speak(curWord().say)}
 
 // ---------- quiz ----------
+// คำที่แปลใกล้กันมาก ไม่ให้เป็นตัวเลือกในข้อเดียวกัน
+const ALIKE=["a box of","a carton of"];
 const TYPES={
   listen:{ask:"🎧 ฟังแล้วเลือกคำที่ได้ยิน",key:w=>w.w,en:true},
   en2th:{ask:"🤔 คำนี้แปลว่าอะไร?",key:w=>w.m,en:false},
@@ -752,7 +781,7 @@ function buildQuiz(u){
   const n=u.id==="all"?15:10,picks=shuffle(u.words.slice()).slice(0,n);
   const types=shuffle(Array.from({length:picks.length},(_,i)=>["listen","en2th","th2en","blank"][i%4]));
   return picks.map((w,i)=>{const t=types[i],key=TYPES[t].key,pool=byId(w.unit).words,seen=new Set([key(w)]),opts=[w];
-    for(const x of shuffle(pool.slice())){if(opts.length>=4)break;const k=key(x);if(!seen.has(k)){seen.add(k);opts.push(x)}}
+    for(const x of shuffle(pool.slice())){if(opts.length>=4)break;if(x!==w&&ALIKE.includes(x.w)&&opts.some(o=>ALIKE.includes(o.w)))continue;const k=key(x);if(!seen.has(k)){seen.add(k);opts.push(x)}}
     return {w,t,opts:shuffle(opts)}});
 }
 function renderQuiz(){
