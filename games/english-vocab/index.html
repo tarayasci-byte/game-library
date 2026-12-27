@@ -1,0 +1,988 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>ผจญภัยคำศัพท์ ป.4</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a sticker-book board game — chunky outlined tiles on a sky ground, one level map, one play table */
+:root{
+  --bg:#e6f2ff; --dots:#cfe3fb; --surface:#ffffff; --surface-2:#f3f8ff;
+  --ink:#1c2340; --muted:#56607f; --edge:#1c2340; --shadow:#1c2340;
+  --good:#16a34a; --good-bg:#dcfce7; --bad:#dc2626; --bad-bg:#fee2e2; --gold:#f5b301;
+  --f-display:'Fredoka','Mali',system-ui,sans-serif;
+  --f-body:'Mali','Fredoka',system-ui,sans-serif;
+  --r:18px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121733; --dots:#1b2246; --surface:#1e2650; --surface-2:#262f5e;
+  --ink:#f1f3ff; --muted:#aab3d9; --edge:#56619e; --shadow:#070a1c;
+  --good:#4ade80; --good-bg:#14532d; --bad:#f87171; --bad-bg:#5c1717; --gold:#fcd34d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121733; --dots:#1b2246; --surface:#1e2650; --surface-2:#262f5e;
+  --ink:#f1f3ff; --muted:#aab3d9; --edge:#56619e; --shadow:#070a1c;
+  --good:#4ade80; --good-bg:#14532d; --bad:#f87171; --bad-bg:#5c1717; --gold:#fcd34d; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);background-image:radial-gradient(var(--dots) 2px,transparent 2.5px);background-size:26px 26px;color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 48px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.en{font-family:var(--f-display)}
+.chunk{background:var(--surface);border:3px solid var(--edge);border-radius:var(--r);box-shadow:4px 5px 0 var(--shadow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:3px solid var(--edge);border-radius:14px;background:var(--surface);box-shadow:3px 4px 0 var(--shadow);padding:10px 16px;font-weight:600;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translate(3px,4px);box-shadow:0 0 0 var(--shadow)}
+.btn.primary{background:var(--c,#ff8a3d);color:#1c2340}
+.btn.round{width:46px;height:46px;padding:0;border-radius:50%;font-size:20px}
+.btn[aria-pressed="true"]{background:var(--gold);color:#1c2340}
+
+/* header */
+.top{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:700;font-size:20px;background:none;border:0;padding:0}
+.brand .logo{width:42px;height:42px;border-radius:12px;background:#ff8a3d;border:3px solid var(--edge);display:grid;place-items:center;font-size:22px;box-shadow:2px 3px 0 var(--shadow)}
+.tools{display:flex;gap:8px;align-items:center}
+.starpill{display:flex;align-items:center;gap:6px;font-family:var(--f-display);font-weight:700;padding:7px 14px;border:3px solid var(--edge);border-radius:999px;background:var(--surface);box-shadow:2px 3px 0 var(--shadow);font-variant-numeric:tabular-nums}
+.starpill .s{color:var(--gold);font-size:20px;line-height:1}
+
+/* home */
+.hero{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;padding:22px 24px;margin-bottom:22px;background:#ffd84d;color:#1c2340}
+.hero h1{margin:0;font-size:clamp(30px,6vw,48px);line-height:1.1;text-wrap:balance}
+.hero p{margin:6px 0 0;font-size:17px;max-width:46ch}
+.hero .kicker{font-family:var(--f-display);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:13px;margin:0 0 4px}
+.hero .mascot{font-size:72px;line-height:1;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}
+.sem{font-family:var(--f-display);font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:22px 4px 10px}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.level{text-align:left;display:flex;flex-direction:column;gap:8px;padding:16px;position:relative;transition:transform .12s}
+.level:hover{transform:translateY(-3px) rotate(-.6deg)}
+.level .icon{width:58px;height:58px;border-radius:16px;background:var(--c);border:3px solid var(--edge);display:grid;place-items:center;font-size:30px}
+.level .num{position:absolute;top:14px;right:14px;font-family:var(--f-display);font-weight:700;font-size:13px;background:var(--surface-2);border:2px solid var(--edge);border-radius:999px;padding:1px 10px}
+.level h3{margin:2px 0 0;font-family:var(--f-display);font-size:20px;line-height:1.2}
+.level .th{color:var(--muted);font-size:14px;margin-top:-4px}
+.level .meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+.stars{color:var(--gold);letter-spacing:2px;font-size:18px}
+.stars .off{color:var(--dots);-webkit-text-stroke:1px var(--edge)}
+.meter{height:8px;border-radius:99px;background:var(--surface-2);border:2px solid var(--edge);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--c)}
+.boss{display:flex;align-items:center;gap:16px;width:100%;margin-top:22px;padding:18px 20px;text-align:left;background:#2b2560;color:#fff}
+.boss .icon{font-size:44px}
+.boss h3{margin:0;font-family:var(--f-display);font-size:22px}
+.boss p{margin:2px 0 0;opacity:.85;font-size:14px}
+.boss .stars{margin-left:auto}
+
+/* unit view */
+.ubar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.ubar h2{margin:0;font-family:var(--f-display);font-size:24px;line-height:1.2}
+.ubar .th{color:var(--muted);font-size:14px}
+.tabs{display:flex;gap:6px;margin-left:auto;background:var(--surface);border:3px solid var(--edge);border-radius:16px;padding:4px;box-shadow:3px 4px 0 var(--shadow)}
+.tabs button{border:0;background:none;border-radius:10px;padding:8px 14px;font-weight:600}
+.tabs button[aria-selected="true"]{background:var(--c);color:#1c2340}
+
+/* flashcard */
+.deck{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:16px}
+.card{width:min(100%,460px);height:360px;perspective:1200px;cursor:pointer;border:0;background:none;padding:0;text-align:center}
+.card .inner{position:relative;width:100%;height:100%;transition:transform .5s cubic-bezier(.3,1.4,.5,1);transform-style:preserve-3d}
+.card.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px}
+.front{background:var(--surface)}
+.front .emo{font-size:96px;line-height:1.1}
+.front .word{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,7vw,40px);line-height:1.15;text-wrap:balance}
+.front .hint{font-size:13px;color:var(--muted)}
+.back{transform:rotateY(180deg);background:var(--c);color:#1c2340;justify-content:flex-start;padding-top:26px}
+.back .word{font-family:var(--f-display);font-weight:700;font-size:28px;line-height:1.1}
+.back .read{font-size:18px;background:rgba(255,255,255,.6);border-radius:999px;padding:2px 14px}
+.back .mean{font-size:26px;font-weight:700;line-height:1.25}
+.sent{margin-top:auto;width:100%;background:#fff;border:3px solid #1c2340;border-radius:14px;padding:10px 12px;text-align:left;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+.sent .e{font-family:var(--f-display);font-size:17px;font-weight:500;color:#1c2340}
+.sent .t{font-size:14px;color:#3d4566;grid-column:1}
+.sent mark{background:#ffd84d;color:#1c2340;border-radius:5px;padding:0 3px}
+.sent .say{grid-row:1/3;grid-column:2}
+.say{width:44px;height:44px;border-radius:50%;border:3px solid #1c2340;background:#ffd84d;font-size:19px;display:grid;place-items:center;box-shadow:2px 3px 0 #1c2340;color:#1c2340;flex:none}
+.say:active{transform:translate(2px,3px);box-shadow:none}
+.say.big{width:64px;height:64px;font-size:28px}
+.nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.count{font-family:var(--f-display);font-weight:600;min-width:72px;text-align:center;font-variant-numeric:tabular-nums}
+.btn.known[aria-pressed="true"]{background:var(--good-bg);color:var(--ink)}
+.opts-row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:14px;color:var(--muted)}
+.opts-row label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.opts-row input{width:18px;height:18px;accent-color:#ff8a3d}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:820px}
+.chip{border:2px solid var(--edge);background:var(--surface);border-radius:999px;padding:4px 12px;font-family:var(--f-display);font-size:14px}
+.chip.on{background:var(--c);color:#1c2340}
+.chip.k::after{content:" ✓";color:var(--good);font-weight:700}
+
+/* quiz */
+.qwrap{max-width:640px;margin:0 auto;display:grid;gap:16px}
+.qhead{display:grid;gap:8px}
+.bar{height:16px;border:3px solid var(--edge);border-radius:99px;background:var(--surface);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c);transition:width .35s}
+.qstats{display:flex;justify-content:space-between;font-family:var(--f-display);font-weight:600;font-variant-numeric:tabular-nums}
+.combo{color:#ea580c;transition:transform .2s}
+.combo.pop{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.4)}}
+.qcard{padding:22px;text-align:center;display:grid;gap:10px;justify-items:center}
+.qcard .ask{font-size:15px;color:var(--muted);font-weight:600}
+.qcard .emo{font-size:74px;line-height:1}
+.qcard .big{font-family:var(--f-display);font-weight:700;font-size:clamp(26px,6vw,36px);line-height:1.2}
+.qcard .thbig{font-size:clamp(24px,5.5vw,32px);font-weight:700;line-height:1.3}
+.qcard .sentq{font-family:var(--f-display);font-size:clamp(20px,4.6vw,26px);font-weight:500;line-height:1.4}
+.qcard .sentq .blank{display:inline-block;min-width:90px;border-bottom:4px dashed var(--c);margin:0 4px}
+.qcard .thhint{font-size:15px;color:var(--muted)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{display:flex;align-items:center;gap:10px;text-align:left;padding:14px;font-size:18px;font-weight:600;min-height:64px;border:3px solid var(--edge);border-radius:16px;background:var(--surface);box-shadow:3px 4px 0 var(--shadow);transition:transform .08s}
+.opt .k{flex:none;width:30px;height:30px;border-radius:9px;background:var(--surface-2);border:2px solid var(--edge);display:grid;place-items:center;font-family:var(--f-display);font-size:15px}
+.opt.enword{font-family:var(--f-display)}
+.opt:not(:disabled):hover{transform:translateY(-2px)}
+.opt.right{background:var(--good-bg);border-color:var(--good)}
+.opt.right .k{background:var(--good);color:#fff;border-color:var(--good)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad);animation:shake .4s}
+.opt:disabled{cursor:default}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.fb{min-height:70px;display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;padding:12px 16px;border-radius:16px;border:3px solid transparent}
+.fb.ok{background:var(--good-bg);border-color:var(--good)}
+.fb.no{background:var(--bad-bg);border-color:var(--bad)}
+.fb .msg{font-weight:700;font-size:18px}
+.fb .sub{font-size:14px;color:var(--ink);opacity:.85;font-weight:500}
+.intro{text-align:center;padding:28px 22px;display:grid;gap:12px;justify-items:center}
+.intro .emo{font-size:80px;line-height:1}
+.intro h3{margin:0;font-family:var(--f-display);font-size:26px}
+.intro ul{text-align:left;margin:0;padding-left:20px;color:var(--muted)}
+.result{text-align:center;padding:26px 22px;display:grid;gap:10px;justify-items:center}
+.result .bigstars{font-size:58px;letter-spacing:6px;line-height:1}
+.result .bigstars span{display:inline-block;animation:starin .5s backwards}
+.result .bigstars span:nth-child(2){animation-delay:.25s}
+.result .bigstars span:nth-child(3){animation-delay:.5s}
+@keyframes starin{0%{transform:scale(0) rotate(-90deg)}80%{transform:scale(1.25)}}
+.result h3{margin:0;font-family:var(--f-display);font-size:28px}
+.result .score{font-family:var(--f-display);font-size:18px;font-variant-numeric:tabular-nums}
+.review{width:100%;display:grid;gap:8px;text-align:left;margin-top:6px}
+.review .row{display:flex;align-items:center;gap:10px;background:var(--surface-2);border:2px solid var(--edge);border-radius:12px;padding:8px 10px}
+.review .row .w{font-family:var(--f-display);font-weight:600}
+.review .row .m{color:var(--muted);font-size:14px}
+.row-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-size:14px;z-index:50;max-width:calc(100% - 32px)}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
+/* player form */
+.who{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;width:100%;text-align:left}
+.who label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--muted)}
+.field{font:inherit;font-size:17px;color:var(--ink);background:var(--surface-2);border:3px solid var(--edge);border-radius:12px;padding:8px 10px;width:100%;min-width:0}
+.field:focus{outline:3px solid var(--gold);outline-offset:1px}
+.note{margin:0;font-size:14px;color:var(--muted)}
+.player{font-size:14px;color:var(--muted);font-weight:600}
+/* save / report */
+.savebox{width:100%;border:3px dashed var(--edge);border-radius:16px;padding:14px;display:grid;gap:8px;text-align:left;background:var(--surface-2)}
+.savebox.ok{border-style:solid;border-color:var(--good);background:var(--good-bg)}
+.savebox h4{margin:0;font-size:17px}
+.slip{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:15px}
+.slip dt{color:var(--muted)}.slip dd{margin:0;font-weight:600}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all;background:var(--surface);border:2px solid var(--edge);border-radius:10px;padding:8px 10px;user-select:all}
+/* teacher */
+.t-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.t-sum .chunk{padding:12px 16px}
+.t-sum b{display:block;font-family:var(--f-display);font-size:28px;font-variant-numeric:tabular-nums;line-height:1.2}
+.t-sum span{font-size:13px;color:var(--muted)}
+.t-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:12px}
+.t-bar label{display:grid;gap:3px;font-size:13px;font-weight:600;color:var(--muted)}
+.t-bar .field{font-size:15px;padding:6px 8px;width:auto}
+.t-panel{padding:14px;margin-bottom:16px}
+.t-panel h3{margin:0 0 10px;font-family:var(--f-display);font-size:19px}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.t{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+table.t th,table.t td{border-bottom:2px solid var(--surface-2);padding:7px 8px;text-align:left;white-space:nowrap}
+table.t th{font-size:13px;color:var(--muted);position:sticky;top:0;background:var(--surface)}
+table.t td.num,table.t th.num{text-align:center}
+.pct{display:inline-block;min-width:46px;text-align:center;border-radius:8px;padding:1px 6px;font-weight:700}
+.p3{background:var(--good-bg);color:var(--ink)}.p2{background:#fff1c2;color:#1c2340}.p1{background:#ffe1cc;color:#1c2340}.p0{background:var(--bad-bg);color:var(--ink)}
+.empty{color:var(--muted);padding:18px 4px;text-align:center}
+.tag{font-size:12px;border:2px solid var(--edge);border-radius:999px;padding:0 8px;color:var(--muted)}
+.del{border:2px solid var(--edge);background:var(--surface);border-radius:8px;padding:2px 8px;font-size:13px}
+.del.arm{background:var(--bad);color:#fff;border-color:var(--bad)}
+.wordrank{display:flex;flex-wrap:wrap;gap:8px}
+.wordrank span{border:2px solid var(--edge);border-radius:999px;padding:3px 12px;font-family:var(--f-display);font-size:14px;background:var(--surface-2)}
+.wordrank b{color:var(--bad);margin-left:4px}
+.opts.one{grid-template-columns:1fr}
+.rules{padding:20px;display:grid;gap:12px}
+.rules h3{margin:0;font-family:var(--f-display);font-size:22px}
+.rule{display:grid;gap:6px;padding:12px 14px;border:2px solid var(--edge);border-radius:14px;background:var(--surface-2)}
+.rule .rf{font-weight:600;font-size:17px}
+.rule .rx{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:16px;color:var(--muted)}
+.rule .rx .say{width:38px;height:38px;font-size:16px}
+textarea.field{min-height:90px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+@media (max-width:560px){
+  .who{grid-template-columns:1fr 1fr}.who label:first-child{grid-column:1/-1}
+  .hero{grid-template-columns:1fr}.hero .mascot{display:none}
+  .opts{grid-template-columns:1fr}
+  .tabs{margin-left:0;width:100%}.tabs button{flex:1}
+  .card{height:390px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<canvas id="fx"></canvas>
+<div class="wrap">
+  <header class="top">
+    <button class="brand" id="home-btn" aria-label="กลับหน้าแรก"><span class="logo">🗺️</span><span>Word Quest <span style="color:var(--muted);font-weight:600">ป.4</span></span></button>
+    <div class="tools">
+      <button class="btn" id="teacher-btn" hidden>📊 คะแนนนักเรียน</button>
+      <span class="starpill" title="ดาวที่เก็บได้"><span class="s">★</span><span id="total-stars">0</span></span>
+      <button class="btn round" id="slow-btn" aria-pressed="false" title="อ่านช้า">🐢</button>
+      <button class="btn round" id="sfx-btn" aria-pressed="true" title="เสียงเอฟเฟกต์">🔔</button>
+    </div>
+  </header>
+  <main id="app"></main>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+// [word, คำอ่าน, คำแปล, emoji, sentence (*target*), แปลประโยค]
+const UNITS = [
+{id:"u1",n:1,sem:1,en:"I can do it",th:"ความสามารถและงานบ้าน",icon:"💪",c:"#ff9a4d",w:[
+["can / can't","แคน / แคนท์","สามารถ / ไม่สามารถ","👍","A snake *can't* jump.","งูกระโดดไม่ได้"],
+["make the bed","เมค เดอะ เบ็ด","ปูที่นอน","🛏️","I can *make the bed*.","ฉันปูที่นอนได้"],
+["wash the dishes","วอช เดอะ ดิช-ชิส","ล้างจาน","🍽️","My father can *wash the dishes*.","พ่อของฉันล้างจานได้"],
+["water the plants","วอ-เทอร์ เดอะ แพลนท์ส","รดน้ำต้นไม้","🪴","I *water the plants* every day.","ฉันรดน้ำต้นไม้ทุกวัน"],
+["mop the floor","ม็อพ เดอะ ฟลอร์","ถูพื้น","🧹","He can *mop the floor*.","เขาถูพื้นได้"],
+["ride a bike","ไรด์ อะ ไบค์","ขี่จักรยาน","🚲","Bob can *ride a bike*.","บ็อบขี่จักรยานได้"],
+["play cards","เพลย์ คาร์ดส","เล่นไพ่","🃏","Lisa can *play cards*.","ลิซ่าเล่นไพ่ได้"],
+["fly","ฟลาย","บิน","🕊️","Birds can *fly*.","นกบินได้"],
+["swim","สวิม","ว่ายน้ำ","🏊","I can *swim*.","ฉันว่ายน้ำได้"],
+["jump","จัมพ์","กระโดด","🦘","A rabbit can *jump*.","กระต่ายกระโดดได้"],
+["run","รัน","วิ่ง","🏃","My cat can *run* fast.","แมวของฉันวิ่งได้เร็ว"],
+["walk","วอล์ค","เดิน","🚶","I *walk* to school.","ฉันเดินไปโรงเรียน"],
+["sing","ซิง","ร้องเพลง","🎤","She can *sing* a song.","เธอร้องเพลงได้"],
+["talk","ทอล์ค","พูดคุย","🗣️","A robot can *talk*.","หุ่นยนต์พูดได้"],
+["read","รีด","อ่าน","📖","I can *read* a book.","ฉันอ่านหนังสือได้"],
+["cook","คุก","ทำอาหาร","🍳","My mother can *cook*.","แม่ของฉันทำอาหารได้"],
+["use","ยูส","ใช้","🖱️","Can I *use* your computer?","ฉันขอใช้คอมพิวเตอร์ของคุณได้ไหม"],
+["borrow","บอ-โรว์","ยืม","🤝","Can I *borrow* your book?","ฉันขอยืมหนังสือของคุณได้ไหม"],
+["open","โอ-เพิน","เปิด","📂","Can I *open* the window?","ฉันขอเปิดหน้าต่างได้ไหม"],
+["close","โคลส","ปิด","🔒","Please *close* the door.","กรุณาปิดประตู"],
+["window","วิน-โดว์","หน้าต่าง","🪟","Open the *window*, please.","กรุณาเปิดหน้าต่าง"],
+["door","ดอร์","ประตู","🚪","Can I close the *door*?","ฉันขอปิดประตูได้ไหม"],
+["computer","คอม-พิว-เทอร์","คอมพิวเตอร์","💻","He can use the *computer*.","เขาใช้คอมพิวเตอร์ได้"]]},
+{id:"u2",n:2,sem:1,en:"I have long hair",th:"ร่างกายและประสาทสัมผัส",icon:"🧒",c:"#ff7aa2",w:[
+["hair","แฮร์","ผม","💇","I comb my *hair*.","ฉันหวีผม"],
+["eye","อาย","ตา","👁️","I see with my *eyes*.","ฉันมองเห็นด้วยตา"],
+["ear","เอียร์","หู","👂","I hear with my *ears*.","ฉันได้ยินด้วยหู"],
+["nose","โนส","จมูก","👃","I smell with my *nose*.","ฉันดมกลิ่นด้วยจมูก"],
+["mouth","เมาธ์","ปาก","👄","I eat with my *mouth*.","ฉันกินด้วยปาก"],
+["neck","เน็ค","คอ","🦒","A giraffe has a long *neck*.","ยีราฟมีคอยาว"],
+["arm","อาร์ม","แขน","💪","I have two *arms*.","ฉันมีแขนสองข้าง"],
+["hand","แฮนด์","มือ","✋","Clap your *hands*.","ปรบมือ"],
+["finger","ฟิง-เกอร์","นิ้วมือ","☝️","I have ten *fingers*.","ฉันมีนิ้วมือสิบนิ้ว"],
+["leg","เล็ก","ขา","🦵","I walk with my *legs*.","ฉันเดินด้วยขา"],
+["foot / feet","ฟุต / ฟีท","เท้า (1 ข้าง / 2 ข้าง)","🦶","Touch your *foot*.","แตะเท้าของเธอ"],
+["toe","โท","นิ้วเท้า","👣","I have ten *toes*.","ฉันมีนิ้วเท้าสิบนิ้ว"],
+["see","ซี","มองเห็น","👀","I *see* a bird with my eyes.","ฉันเห็นนกด้วยตา"],
+["hear","เฮียร์","ได้ยิน","🎧","I *hear* music with my ears.","ฉันได้ยินเสียงเพลงด้วยหู"],
+["smell","สเมล","ดมกลิ่น","🌸","I *smell* flowers with my nose.","ฉันดมกลิ่นดอกไม้ด้วยจมูก"],
+["eat","อีท","กิน","🍕","I *eat* pizza with my mouth.","ฉันกินพิซซ่าด้วยปาก"],
+["touch","ทัช","แตะ, สัมผัส","👆","*Touch* your nose.","แตะจมูกของเธอ"],
+["clap","แคล็พ","ปรบมือ","👏","*Clap* your hands.","ปรบมือ"],
+["point to","พอยท์ ทู","ชี้ไปที่","👉","*Point to* your ears.","ชี้ไปที่หูของเธอ"],
+["long","ลอง","ยาว","📏","A giraffe has a *long* neck.","ยีราฟมีคอยาว"],
+["short","ชอร์ท","สั้น","🤏","He has *short* hair.","เขามีผมสั้น"],
+["big","บิ๊ก","ใหญ่","🐘","An elephant has *big* ears.","ช้างมีหูใหญ่"],
+["small","สมอล","เล็ก","🐭","A mouse has *small* eyes.","หนูมีตาเล็ก"]]},
+{id:"u3",n:3,sem:1,en:"Weather and Seasons",th:"สภาพอากาศและฤดูกาล",icon:"🌦️",c:"#5ab4ff",w:[
+["weather","เว-เธอร์","สภาพอากาศ","🌤️","What is the *weather* like today?","วันนี้อากาศเป็นอย่างไร"],
+["season","ซี-เซิน","ฤดูกาล","🗓️","What is your favorite *season*?","ฤดูที่เธอชอบคือฤดูอะไร"],
+["sunny","ซัน-นี่","แดดจ้า","☀️","It is *sunny* today.","วันนี้แดดจ้า"],
+["cloudy","คลาว-ดี้","มีเมฆมาก","☁️","It is *cloudy* today.","วันนี้มีเมฆมาก"],
+["rainy","เรน-นี่","ฝนตก","🌧️","It is *rainy*. Take an umbrella.","ฝนตก เอาร่มไปด้วยนะ"],
+["windy","วิน-ดี้","ลมแรง","🌬️","It is *windy*. I fly a kite.","ลมแรง ฉันเล่นว่าว"],
+["snowy","สโน-วี่","หิมะตก","🌨️","It is *snowy* in winter.","หิมะตกในฤดูหนาว"],
+["hot","ฮ็อท","ร้อน","🥵","It is *hot* in summer.","อากาศร้อนในฤดูร้อน"],
+["warm","วอร์ม","อบอุ่น","🌡️","It is *warm* in spring.","อากาศอบอุ่นในฤดูใบไม้ผลิ"],
+["cool","คูล","เย็นสบาย","🍃","It is *cool* in fall.","อากาศเย็นสบายในฤดูใบไม้ร่วง"],
+["cold","โคลด์","หนาว","🥶","It is *cold* in winter.","อากาศหนาวในฤดูหนาว"],
+["wet","เว็ท","เปียก, ชื้น","💦","It is rainy and *wet*.","ฝนตกและเปียกชื้น"],
+["spring","สปริง","ฤดูใบไม้ผลิ","🌸","Flowers are colorful in *spring*.","ดอกไม้มีสีสันในฤดูใบไม้ผลิ"],
+["summer","ซัม-เมอร์","ฤดูร้อน","🌞","I go to the beach in *summer*.","ฉันไปชายหาดในฤดูร้อน"],
+["fall","ฟอล","ฤดูใบไม้ร่วง","🍂","The leaves are red and brown in *fall*.","ใบไม้เป็นสีแดงและน้ำตาลในฤดูใบไม้ร่วง"],
+["winter","วิน-เทอร์","ฤดูหนาว","❄️","The trees have no leaves in *winter*.","ต้นไม้ไม่มีใบในฤดูหนาว"],
+["umbrella","อัม-เบรล-ล่า","ร่ม","☂️","I use an *umbrella* on rainy days.","ฉันใช้ร่มในวันที่ฝนตก"],
+["fly a kite","ฟลาย อะ ไคท์","เล่นว่าว","🪁","I like to *fly a kite*.","ฉันชอบเล่นว่าว"],
+["go to the beach","โก ทู เดอะ บีช","ไปชายหาด","🏖️","I like to *go to the beach*.","ฉันชอบไปชายหาด"],
+["plant flowers","แพลนท์ ฟลาว-เวอร์ส","ปลูกดอกไม้","🌻","I *plant flowers* in spring.","ฉันปลูกดอกไม้ในฤดูใบไม้ผลิ"],
+["make a snowman","เมค อะ สโน-แมน","ปั้นตุ๊กตาหิมะ","⛄","We *make a snowman* in winter.","เราปั้นตุ๊กตาหิมะในฤดูหนาว"],
+["ice-skate","ไอซ์-สเกท","เล่นสเก็ตน้ำแข็ง","⛸️","I *ice-skate* in winter.","ฉันเล่นสเก็ตน้ำแข็งในฤดูหนาว"],
+["play hide and seek","เพลย์ ไฮด์ แอนด์ ซีค","เล่นซ่อนหา","🙈","Let's *play hide and seek*.","มาเล่นซ่อนหากันเถอะ"]]},
+{id:"u4",n:4,sem:1,en:"Clothes",th:"เสื้อผ้าและเครื่องแต่งกาย",icon:"👕",c:"#b394ff",w:[
+["wear","แวร์","สวมใส่","🎽","I *wear* a uniform to school.","ฉันใส่ชุดนักเรียนไปโรงเรียน"],
+["T-shirt","ที-เชิ้ร์ต","เสื้อยืด","👕","He is wearing a blue *T-shirt*.","เขาใส่เสื้อยืดสีฟ้า"],
+["blouse","เบลาส์","เสื้อเบลาส์ (เสื้อผู้หญิง)","👚","She is wearing a pink *blouse*.","เธอใส่เสื้อเบลาส์สีชมพู"],
+["dress","เดรส","ชุดกระโปรง","👗","She is wearing a blue *dress*.","เธอใส่ชุดกระโปรงสีน้ำเงิน"],
+["skirt","สเกิร์ต","กระโปรง","🎀","She is wearing a red *skirt*.","เธอใส่กระโปรงสีแดง"],
+["pants","แพนท์ส","กางเกงขายาว","👖","He is wearing brown *pants*.","เขาใส่กางเกงขายาวสีน้ำตาล"],
+["shorts","ชอร์ทส","กางเกงขาสั้น","🩳","He is wearing green *shorts*.","เขาใส่กางเกงขาสั้นสีเขียว"],
+["jacket","แจ็ค-เก็ท","เสื้อแจ็คเก็ต","🧥","It is cool. I wear a *jacket*.","อากาศเย็น ฉันใส่เสื้อแจ็คเก็ต"],
+["sweater","สเว็ท-เทอร์","เสื้อไหมพรมกันหนาว","🧶","It is cold. I wear a *sweater*.","อากาศหนาว ฉันใส่เสื้อไหมพรม"],
+["vest","เว็สท์","เสื้อกั๊ก","🦺","He is wearing a black *vest*.","เขาใส่เสื้อกั๊กสีดำ"],
+["raincoat","เรน-โคท","เสื้อกันฝน","☔","It is rainy. I wear a *raincoat*.","ฝนตก ฉันใส่เสื้อกันฝน"],
+["swimsuit","สวิม-ซูท","ชุดว่ายน้ำ","🩱","I wear a *swimsuit* at the beach.","ฉันใส่ชุดว่ายน้ำที่ชายหาด"],
+["shoes","ชูส์","รองเท้า","👟","I wear school *shoes*.","ฉันใส่รองเท้านักเรียน"],
+["socks","ซ็อคส์","ถุงเท้า","🧦","I wear white *socks*.","ฉันใส่ถุงเท้าสีขาว"],
+["boots","บูทส์","รองเท้าบู๊ต","🥾","She is wearing red *boots*.","เธอใส่รองเท้าบู๊ตสีแดง"],
+["hat","แฮ็ท","หมวก","👒","I wear a straw *hat* in summer.","ฉันใส่หมวกฟางในฤดูร้อน"],
+["scarf","สคาร์ฟ","ผ้าพันคอ","🧣","He is wearing a red *scarf*.","เขาพันผ้าพันคอสีแดง"],
+["mittens","มิท-เทินส์","ถุงมือ (แบบไม่แยกนิ้ว)","🧤","I wear *mittens* in winter.","ฉันใส่ถุงมือในฤดูหนาว"],
+["sunglasses","ซัน-แกลส-ซิส","แว่นกันแดด","🕶️","She is wearing black *sunglasses*.","เธอใส่แว่นกันแดดสีดำ"],
+["size","ไซซ์","ขนาด","📐","What *size* would you like?","คุณต้องการขนาดไหน"],
+["small / medium / large","สมอล / มี-เดียม / ลาร์จ","เล็ก / กลาง / ใหญ่","🏷️","*Medium*, please.","ขอขนาดกลางค่ะ/ครับ"]]},
+{id:"u5",n:5,sem:2,en:"Daily Activities",th:"กิจวัตรประจำวัน วิชาเรียน และเวลา",icon:"⏰",c:"#3ccf8e",w:[
+["get up","เก็ท อัพ","ตื่นนอน","⏰","I *get up* at six o'clock.","ฉันตื่นนอนตอนหกโมง"],
+["brush the teeth","บรัช เดอะ ทีธ","แปรงฟัน","🪥","I *brush the teeth* every morning.","ฉันแปรงฟันทุกเช้า"],
+["take a bath","เทค อะ บาธ","อาบน้ำ","🛁","I *take a bath* at six-thirty.","ฉันอาบน้ำตอนหกโมงครึ่ง"],
+["get dressed","เก็ท เดรสท์","แต่งตัว","👔","I *get dressed* for school.","ฉันแต่งตัวไปโรงเรียน"],
+["have breakfast","แฮฟ เบรค-ฟัสท์","กินอาหารเช้า","🥞","I *have breakfast* at seven o'clock.","ฉันกินอาหารเช้าตอนเจ็ดโมง"],
+["have lunch","แฮฟ ลันช์","กินอาหารกลางวัน","🍱","I *have lunch* at twelve o'clock.","ฉันกินอาหารกลางวันตอนเที่ยง"],
+["have dinner","แฮฟ ดิน-เนอร์","กินอาหารเย็น","🍲","I *have dinner* with my family.","ฉันกินอาหารเย็นกับครอบครัว"],
+["go to school","โก ทู สคูล","ไปโรงเรียน","🎒","I *go to school* at seven-thirty.","ฉันไปโรงเรียนตอนเจ็ดโมงครึ่ง"],
+["study","สตั-ดี้","เรียน","✏️","I *study* English at nine o'clock.","ฉันเรียนภาษาอังกฤษตอนเก้าโมง"],
+["go home","โก โฮม","กลับบ้าน","🏠","I *go home* at four o'clock.","ฉันกลับบ้านตอนสี่โมงเย็น"],
+["Thai","ไท","วิชาภาษาไทย","🇹🇭","I study *Thai* on Monday.","ฉันเรียนวิชาภาษาไทยวันจันทร์"],
+["Math","แม็ธ","วิชาคณิตศาสตร์","➕","I like *Math*.","ฉันชอบวิชาคณิตศาสตร์"],
+["Science","ไซ-เอินซ์","วิชาวิทยาศาสตร์","🔬","Do they study *Science*?","พวกเขาเรียนวิชาวิทยาศาสตร์ไหม"],
+["English","อิง-กลิช","วิชาภาษาอังกฤษ","🔤","Does she study *English*?","เธอเรียนวิชาภาษาอังกฤษไหม"],
+["Social studies","โซ-เชียล สตั-ดี้ส์","วิชาสังคมศึกษา","🌏","I study *Social studies* after lunch.","ฉันเรียนสังคมศึกษาหลังอาหารกลางวัน"],
+["Physical education","ฟิส-ซิ-เคิล เอ็ด-ดู-เค-ชั่น","วิชาพลศึกษา","⚽","We play football in *Physical education*.","เราเล่นฟุตบอลในวิชาพลศึกษา"],
+["Art","อาร์ท","วิชาศิลปะ","🎨","I draw pictures in *Art*.","ฉันวาดภาพในวิชาศิลปะ"],
+["Music","มิว-สิค","วิชาดนตรี","🎵","I sing songs in *Music*.","ฉันร้องเพลงในวิชาดนตรี"],
+["What time is it?","วอท ไทม์ อิส อิท","ตอนนี้กี่โมง","🕐","*What time is it?* It's eight o'clock.","ตอนนี้กี่โมง แปดโมง"],
+["o'clock","โอ-คล็อค","นาฬิกา (เวลาตรง)","🕗","It's nine *o'clock*.","ตอนนี้เก้าโมงตรง"],
+["fifteen","ฟิฟ-ทีน","สิบห้า (15)","🕒","It's two-*fifteen*.","ตอนนี้สองนาฬิกาสิบห้านาที"],
+["thirty","เธอร์-ตี้","สามสิบ (30)","🕟","It's four-*thirty*.","ตอนนี้สี่โมงครึ่ง"],
+["forty-five","ฟอร์-ตี้ ไฟว์","สี่สิบห้า (45)","🕘","It's eight-*forty-five*.","ตอนนี้แปดนาฬิกาสี่สิบห้านาที"]]},
+{id:"u6",n:6,sem:2,en:"Visiting the farm",th:"สัตว์และกิจกรรมในฟาร์ม",icon:"🐮",c:"#f5c33b",w:[
+["farm","ฟาร์ม","ฟาร์ม","🚜","We visit the *farm*.","เราไปเที่ยวฟาร์ม"],
+["hen","เฮ็น","แม่ไก่","🐔","John is feeding the *hens*.","จอห์นกำลังให้อาหารแม่ไก่"],
+["chick","ชิค","ลูกไก่","🐤","Is that a *chick*?","นั่นคือลูกไก่ใช่ไหม"],
+["duck","ดัค","เป็ด","🦆","These are *ducks*.","เหล่านี้คือเป็ด"],
+["pig","พิก","หมู","🐷","Is this a *pig*? Yes, it is.","นี่คือหมูใช่ไหม ใช่"],
+["cow","คาว","วัว","🐄","Lily is milking the *cow*.","ลิลลี่กำลังรีดนมวัว"],
+["goat","โกท","แพะ","🐐","Are these *goats*?","เหล่านี้คือแพะใช่ไหม"],
+["sheep","ชีพ","แกะ","🐑","Cake is feeding the *sheep*.","เค้กกำลังให้อาหารแกะ"],
+["horse","ฮอร์ส","ม้า","🐴","Mike is riding a *horse*.","ไมค์กำลังขี่ม้า"],
+["ostrich","ออส-ทริช","นกกระจอกเทศ","🪶","An *ostrich* is a big bird.","นกกระจอกเทศเป็นนกตัวใหญ่"],
+["bird","เบิร์ด","นก","🐦","Are these *birds*?","เหล่านี้คือนกใช่ไหม"],
+["rabbit","แรบ-บิท","กระต่าย","🐰","Is this a *rabbit*?","นี่คือกระต่ายใช่ไหม"],
+["tiger","ไท-เกอร์","เสือ","🐯","A *tiger* is a wild animal.","เสือเป็นสัตว์ป่า"],
+["lion","ไล-เอิน","สิงโต","🦁","That is a *lion*.","นั่นคือสิงโต"],
+["elephant","เอล-ลิ-เฟินท์","ช้าง","🐘","Is that an *elephant*?","นั่นคือช้างใช่ไหม"],
+["monkey","มัง-กี้","ลิง","🐒","Those are *monkeys*.","เหล่านั้นคือลิง"],
+["bear","แบร์","หมี","🐻","Are those *bears*?","เหล่านั้นคือหมีใช่ไหม"],
+["zebra","ซี-บร้า","ม้าลาย","🦓","A *zebra* is black and white.","ม้าลายมีสีดำและขาว"],
+["snake","สเนค","งู","🐍","A *snake* can't jump.","งูกระโดดไม่ได้"],
+["crocodile","คร็อค-โค-ไดล์","จระเข้","🐊","A *crocodile* can swim.","จระเข้ว่ายน้ำได้"],
+["peacock","พี-ค็อค","นกยูง","🦚","A *peacock* is beautiful.","นกยูงสวยงาม"],
+["feed","ฟีด","ให้อาหาร","🌾","We *feed* the hens every morning.","เราให้อาหารแม่ไก่ทุกเช้า"],
+["milk (the cow)","มิลค์","รีดนม (วัว)","🪣","I *milk* the cows.","ฉันรีดนมวัว"],
+["collect the eggs","คอ-เล็คท์ ดิ เอ็กส์","เก็บไข่","🧺","I *collect the eggs* from the hens.","ฉันเก็บไข่จากแม่ไก่"],
+["brush","บรัช","แปรง (ขนสัตว์)","🖌️","I *brush* the horse.","ฉันแปรงขนม้า"],
+["this / that","ดิส / แด็ท","นี่ / นั่น","📍","*This* is a duck.","นี่คือเป็ด"],
+["these / those","ดีส / โดส","เหล่านี้ / เหล่านั้น","👐","*Those* are horses.","เหล่านั้นคือม้า"]]},
+{id:"u7",n:7,sem:2,en:"People around me",th:"อาชีพและสถานที่ทำงาน",icon:"👩‍⚕️",c:"#2fd0bd",w:[
+["work","เวิร์ค","ทำงาน","💼","Where do you *work*?","คุณทำงานที่ไหน"],
+["doctor","ด็อก-เทอร์","หมอ","🩺","A *doctor* helps sick people.","หมอช่วยเหลือคนป่วย"],
+["nurse","เนิร์ส","พยาบาล","👩‍⚕️","I want to be a *nurse*.","ฉันอยากเป็นพยาบาล"],
+["teacher","ที-เชอร์","ครู","👩‍🏫","My mother is a *teacher*.","แม่ของฉันเป็นครู"],
+["farmer","ฟาร์-เมอร์","ชาวนา, เกษตรกร","👨‍🌾","She is a *farmer*.","เธอเป็นเกษตรกร"],
+["policeman","โพ-ลีส-แมน","ตำรวจ","👮","A *policeman* catches the robber.","ตำรวจจับขโมย"],
+["fire fighter","ไฟร์ ไฟ-เทอร์","นักดับเพลิง","👨‍🚒","He is a *fire fighter*.","เขาเป็นนักดับเพลิง"],
+["postman","โพสท์-แมน","บุรุษไปรษณีย์","📮","A *postman* sends the letters.","บุรุษไปรษณีย์ส่งจดหมาย"],
+["baker","เบ-เคอร์","คนทำขนมปัง","🥐","A *baker* bakes cookies.","คนทำขนมปังอบคุกกี้"],
+["cook","คุก","พ่อครัว, แม่ครัว","👨‍🍳","A *cook* makes fried rice.","พ่อครัวทำข้าวผัด"],
+["barber","บาร์-เบอร์","ช่างตัดผมชาย","💈","A *barber* cuts hair.","ช่างตัดผมตัดผม"],
+["florist","ฟลอ-ริสท์","คนขายดอกไม้","💐","A *florist* sells flowers.","คนขายดอกไม้ขายดอกไม้"],
+["singer","ซิง-เงอร์","นักร้อง","🎙️","A *singer* sings a song.","นักร้องร้องเพลง"],
+["fisherman","ฟิช-เชอร์-แมน","ชาวประมง","🎣","A *fisherman* catches fish.","ชาวประมงจับปลา"],
+["taxi driver","แท็ก-ซี่ ไดร-เวอร์","คนขับแท็กซี่","🚕","A *taxi driver* drives a car.","คนขับแท็กซี่ขับรถ"],
+["secretary","เซ็ค-เครอะ-ทะ-รี่","เลขานุการ","🗂️","Is she a *secretary*?","เธอเป็นเลขานุการใช่ไหม"],
+["school","สคูล","โรงเรียน","🏫","A teacher works in a *school*.","ครูทำงานที่โรงเรียน"],
+["hospital","ฮอส-พิ-เทิล","โรงพยาบาล","🏥","A nurse works in a *hospital*.","พยาบาลทำงานที่โรงพยาบาล"],
+["police station","โพ-ลีส สเต-ชั่น","สถานีตำรวจ","🚓","A policeman works in a *police station*.","ตำรวจทำงานที่สถานีตำรวจ"],
+["fire station","ไฟร์ สเต-ชั่น","สถานีดับเพลิง","🚒","He works in a *fire station*.","เขาทำงานที่สถานีดับเพลิง"],
+["post office","โพสท์ ออฟ-ฟิศ","ที่ทำการไปรษณีย์","🏤","A postman works in a *post office*.","บุรุษไปรษณีย์ทำงานที่ไปรษณีย์"],
+["bakery","เบ-เคอ-รี่","ร้านขนมปัง","🧁","A baker works in a *bakery*.","คนทำขนมปังทำงานที่ร้านขนมปัง"],
+["restaurant","เรส-เทอ-รองท์","ร้านอาหาร","🍴","A cook works in a *restaurant*.","พ่อครัวทำงานที่ร้านอาหาร"],
+["flower shop","ฟลาว-เวอร์ ช็อพ","ร้านดอกไม้","🌷","A florist works in a *flower shop*.","คนขายดอกไม้ทำงานที่ร้านดอกไม้"],
+["barber shop","บาร์-เบอร์ ช็อพ","ร้านตัดผม","✂️","A barber works in a *barber shop*.","ช่างตัดผมทำงานที่ร้านตัดผม"],
+["office","ออฟ-ฟิศ","สำนักงาน","🏢","My father works in an *office*.","พ่อของฉันทำงานที่สำนักงาน"],
+["bus stop","บัส สต็อพ","ป้ายรถเมล์","🚏","I wait at the *bus stop*.","ฉันรอที่ป้ายรถเมล์"],
+["sea","ซี","ทะเล","🌊","A fisherman works at the *sea*.","ชาวประมงทำงานที่ทะเล"]]},
+{id:"u8",n:8,sem:2,en:"How much are they?",th:"ผลไม้ อาหาร และคำบอกปริมาณ",icon:"🛒",c:"#ff6b6b",w:[
+["How much …?","ฮาว มัช","ราคาเท่าไร / ปริมาณเท่าไร","💰","*How much* is a piece of cake?","เค้กหนึ่งชิ้นราคาเท่าไร"],
+["How many …?","ฮาว เม-นี่","จำนวนกี่ชิ้น/กี่อัน","🔢","*How many* apples are there?","มีแอปเปิลกี่ลูก"],
+["baht","บาท","บาท (เงินไทย)","🪙","It is eighty *baht*.","ราคาแปดสิบบาท"],
+["apple","แอ๊พ-เพิ่ล","แอปเปิล","🍎","How much are *apples*?","แอปเปิลราคาเท่าไร"],
+["orange","ออ-เรนจ์","ส้ม","🍊","I want an *orange*.","ฉันต้องการส้มหนึ่งผล"],
+["mango","แมง-โก","มะม่วง","🥭","I like *mango* with sticky rice.","ฉันชอบข้าวเหนียวมะม่วง"],
+["papaya","พะ-พา-ย่า","มะละกอ","🍈","I eat *papaya* salad.","ฉันกินส้มตำมะละกอ"],
+["watermelon","วอ-เทอร์-เมล-เลิน","แตงโม","🍉","I want a piece of *watermelon*.","ฉันต้องการแตงโมหนึ่งชิ้น"],
+["grapes","เกรพส์","องุ่น","🍇","*Grapes* are purple.","องุ่นมีสีม่วง"],
+["strawberry","สตรอ-เบอร์-รี่","สตรอว์เบอร์รี","🍓","I like *strawberry* ice cream.","ฉันชอบไอศกรีมสตรอว์เบอร์รี"],
+["durian","ดู-เรียน","ทุเรียน","👑","*Durian* is the king of fruits.","ทุเรียนคือราชาแห่งผลไม้"],
+["mangosteen","แมง-โก-สตีน","มังคุด","🫐","*Mangosteen* is the queen of fruits.","มังคุดคือราชินีแห่งผลไม้"],
+["rambutan","แรม-บู-ทัน","เงาะ","🍒","How many *rambutans* are there?","มีเงาะกี่ผล"],
+["longan","ลอง-เกิน","ลำไย","🟤","I buy a kilo of *longans*.","ฉันซื้อลำไยหนึ่งกิโลกรัม"],
+["rose apple","โรส แอ๊พ-เพิ่ล","ชมพู่","🔔","I want three *rose apples*.","ฉันต้องการชมพู่สามผล"],
+["bread","เบรด","ขนมปัง","🍞","I eat *bread* for breakfast.","ฉันกินขนมปังเป็นอาหารเช้า"],
+["milk","มิลค์","นม","🥛","I drink *milk* every day.","ฉันดื่มนมทุกวัน"],
+["egg","เอ็ก","ไข่","🥚","I want two *eggs*.","ฉันต้องการไข่สองฟอง"],
+["cheese","ชีส","เนยแข็ง","🧀","I want a pack of *cheese*.","ฉันต้องการชีสหนึ่งแพ็ค"],
+["noodles","นู-เดิ้ลส์","ก๋วยเตี๋ยว, บะหมี่","🍜","May I have a bowl of *noodles*?","ขอก๋วยเตี๋ยวหนึ่งชามได้ไหม"],
+["soup","ซุพ","ซุป","🥣","I want a bowl of *soup*.","ฉันต้องการซุปหนึ่งชาม"],
+["salad","แซล-เลิด","สลัด","🥗","May I have a *salad*?","ขอสลัดได้ไหม"],
+["sandwich","แซนด์-วิช","แซนด์วิช","🥪","A *sandwich* is 69 baht.","แซนด์วิชราคา 69 บาท"],
+["cereal","ซี-เรียล","ซีเรียล","🌽","I want a box of *cereal*.","ฉันต้องการซีเรียลหนึ่งกล่อง"],
+["yoghurt","โย-เกิร์ต","โยเกิร์ต","🥄","I want a cup of *yoghurt*.","ฉันต้องการโยเกิร์ตหนึ่งถ้วย"],
+["cookies","คุก-กี้ส์","คุกกี้","🍪","How much are *cookies*?","คุกกี้ราคาเท่าไร"],
+["ice cream","ไอซ์ ครีม","ไอศกรีม","🍦","I want a box of *ice cream*.","ฉันต้องการไอศกรีมหนึ่งกล่อง"],
+["fried chicken","ฟรายด์ ชิค-เค่น","ไก่ทอด","🍗","I like *fried chicken*.","ฉันชอบไก่ทอด"],
+["water","วอ-เทอร์","น้ำ","💧","May I have a glass of *water*?","ขอน้ำหนึ่งแก้วได้ไหม"],
+["orange juice","ออ-เรนจ์ จูซ","น้ำส้ม","🍹","I want a carton of *orange juice*.","ฉันต้องการน้ำส้มหนึ่งกล่อง"],
+["tea","ที","ชา","🍵","May I have a cup of *tea*?","ขอชาหนึ่งถ้วยได้ไหม"],
+["a bottle of","อะ บ็อท-เทิล ออฟ","1 ขวด","🧴","I want *a bottle of* water.","ฉันต้องการน้ำหนึ่งขวด"],
+["a glass of","อะ แกลส ออฟ","1 แก้ว","🥤","May I have *a glass of* milk?","ขอนมหนึ่งแก้วได้ไหม"],
+["a cup of","อะ คัพ ออฟ","1 ถ้วย","☕","I want *a cup of* coffee.","ฉันต้องการกาแฟหนึ่งถ้วย"],
+["a bowl of","อะ โบวล์ ออฟ","1 ชาม","🍚","I want *a bowl of* rice.","ฉันต้องการข้าวหนึ่งชาม"],
+["a box of","อะ บ็อกซ์ ออฟ","1 กล่อง","📦","Mother buys *a box of* cereal.","แม่ซื้อซีเรียลหนึ่งกล่อง"],
+["a carton of","อะ คาร์-เทิน ออฟ","1 กล่อง (นม/น้ำผลไม้)","🧃","May I have *a carton of* milk?","ขอนมหนึ่งกล่องได้ไหม"],
+["a can of","อะ แคน ออฟ","1 กระป๋อง","🥫","I want *a can of* soda.","ฉันต้องการน้ำอัดลมหนึ่งกระป๋อง"],
+["a piece of","อะ พีซ ออฟ","1 ชิ้น","🍰","May I have *a piece of* cake?","ขอเค้กหนึ่งชิ้นได้ไหม"],
+["a loaf of","อะ โลฟ ออฟ","1 ก้อน/แถว (ขนมปัง)","🥖","I want *a loaf of* bread.","ฉันต้องการขนมปังหนึ่งแถว"],
+["a pack of","อะ แพ็ค ออฟ","1 ห่อ, 1 แพ็ค","🛍️","I want *a pack of* chips.","ฉันต้องการมันฝรั่งทอดหนึ่งห่อ"],
+["a dozen","อะ ดัซ-เซิน","1 โหล (12 ชิ้น)","🥚","I want *a dozen* eggs.","ฉันต้องการไข่หนึ่งโหล"],
+["a kilo","อะ กิ-โล","1 กิโลกรัม","⚖️","Durians are 200 baht *a kilo*.","ทุเรียนราคากิโลกรัมละ 200 บาท"]]}
+];
+
+// grammar levels: r = [rule, example]; q = [sentence with ___ ("" = pick the correct sentence), options (correct first), Thai meaning, why]
+const GRAMMAR = [
+{id:"g1",n:1,en:"can / can't",th:"บอกความสามารถ · ขออนุญาต",icon:"💪",c:"#ff9a4d",unit:"I can do it",
+ r:[["Subject + can + V1","She can ride a bike."],["Subject + can't + V1","A snake can't jump."],["Can + Subject + V1? → Yes, S can. / No, S can't.","Can Peter fly? No, he can't."],["What can + Subject + do?","What can he do? He can cook."],["Can I + V1 ...? (ขออนุญาต / ขอของ)","Can I have a cookie? Yes, here you are."]],
+ q:[["A fish ___ swim.",["can","can't"],"ปลาว่ายน้ำได้","ปลาว่ายน้ำได้ จึงใช้ can"],
+ ["A snake ___ jump.",["can't","can"],"งูกระโดดไม่ได้","งูกระโดดไม่ได้ จึงใช้ can't"],
+ ["She can ___ a song.",["sing","sings","singing"],"เธอร้องเพลงได้","หลัง can ใช้กริยาช่องที่ 1 ไม่เติม s"],
+ ["He can ___ a bike.",["ride","rides","riding"],"เขาขี่จักรยานได้","หลัง can ใช้กริยาช่องที่ 1"],
+ ["___ you swim? — Yes, I can.",["Can","Do","Are"],"เธอว่ายน้ำได้ไหม ได้","ถามความสามารถขึ้นต้นด้วย Can"],
+ ["Can he cook? — No, he ___.",["can't","isn't","don't"],"เขาทำอาหารได้ไหม ไม่ได้","ตอบสั้นด้วย can / can't"],
+ ["Can they play cards? — Yes, they ___.",["can","are","do"],"พวกเขาเล่นไพ่ได้ไหม ได้","ถามด้วย Can ตอบด้วย can"],
+ ["What can she ___? — She can cook.",["do","does","doing"],"เธอทำอะไรได้บ้าง","What can + ประธาน + do?"],
+ ["Can I ___ your computer? — Yes, sure.",["use","uses","using"],"ฉันขอใช้คอมพิวเตอร์ของคุณได้ไหม","Can I + กริยาช่องที่ 1"],
+ ["Can I ___ a cookie? — Yes, here you are.",["have","has","having"],"ขอคุกกี้หนึ่งชิ้นได้ไหม","ขอสิ่งของใช้ Can I have ...?"],
+ ["",["She can swim.","She can swims.","She cans swim."],"เธอว่ายน้ำได้","can ไม่เติม s และกริยาหลัง can ไม่เติม s"],
+ ["",["Can you open the door?","Can you opens the door?","You can open the door?"],"เธอเปิดประตูได้ไหม","คำถามเรียงเป็น Can + ประธาน + V1"]]},
+{id:"g2",n:2,en:"have / has",th:"บรรยายร่างกาย · พหูพจน์ · คำสั่ง",icon:"🧒",c:"#ff7aa2",unit:"I have long hair",
+ r:[["I, You, We, They + have","I have big blue eyes."],["He, She, It + has","She has long black hair."],["S + don't / doesn't have","He doesn't have hair."],["ขนาด + สี + คำนาม","short brown hair, big blue eyes"],["พหูพจน์ + s (foot → feet)","two hands, two feet"],["คำสั่ง: V1 + your + อวัยวะ","Clap your hands."]],
+ q:[["I ___ long hair.",["have","has"],"ฉันมีผมยาว","ประธาน I ใช้ have"],
+ ["She ___ big eyes.",["has","have"],"เธอมีตาโต","ประธาน She ใช้ has"],
+ ["They ___ small ears.",["have","has"],"พวกเขามีหูเล็ก","ประธาน They ใช้ have"],
+ ["My cat ___ a long tail.",["has","have"],"แมวของฉันมีหางยาว","สัตว์ 1 ตัว (It) ใช้ has"],
+ ["He ___ have hair.",["doesn't","don't","isn't"],"เขาไม่มีผม","He ใช้ doesn't have"],
+ ["I have two ___.",["feet","foots","foot"],"ฉันมีเท้าสองข้าง","foot พหูพจน์คือ feet"],
+ ["I have ten ___.",["fingers","finger","fingeres"],"ฉันมีนิ้วมือสิบนิ้ว","พหูพจน์ทั่วไปเติม s"],
+ ["This is ___ eye.",["an","a"],"นี่คือตา","คำที่ขึ้นต้นด้วยเสียงสระใช้ an"],
+ ["I hear with my ___.",["ears","eyes","nose"],"ฉันได้ยินด้วยหู","ได้ยินด้วยหู (ears)"],
+ ["I smell with my ___.",["nose","mouth","hands"],"ฉันดมกลิ่นด้วยจมูก","ดมกลิ่นด้วยจมูก (nose)"],
+ ["___ your hands.",["Clap","Claps","Clapping"],"ปรบมือ","ประโยคคำสั่งขึ้นต้นด้วยกริยาช่องที่ 1"],
+ ["",["She has long black hair.","She has black long hair.","She have long black hair."],"เธอมีผมยาวสีดำ","ขนาดมาก่อนสี และ She ใช้ has"]]},
+{id:"g3",n:3,en:"It is sunny.",th:"สภาพอากาศ · ฤดูกาล · like",icon:"🌦️",c:"#5ab4ff",unit:"Weather and Seasons",
+ r:[["What is the weather like today? → It is + adj.","It is sunny and hot."],["คำนาม + y = คำบอกอากาศ","sun → sunny, rain → rainy, wind → windy"],["It is + adj + in + ฤดู","It is warm in spring."],["My favorite season is ...","My favorite season is winter."],["like + V-ing / like to + V1","I like flying a kite. / I like to go to the beach."]],
+ q:[["It is ___ today. (☀️)",["sunny","sun","suns"],"วันนี้แดดจ้า","sun + ny = sunny"],
+ ["It is ___. Take an umbrella.",["rainy","rain","rains"],"ฝนตก เอาร่มไปด้วย","rain + y = rainy"],
+ ["It is ___ in winter.",["cold","hot","warm"],"อากาศหนาวในฤดูหนาว","ฤดูหนาวอากาศ cold"],
+ ["It is hot ___ summer.",["in","on","at"],"อากาศร้อนในฤดูร้อน","หน้าฤดูใช้ in"],
+ ["What is the weather ___ today?",["like","likes","liking"],"วันนี้อากาศเป็นอย่างไร","ถามอากาศใช้ What is the weather like?"],
+ ["I like ___ a kite.",["flying","fly","flies"],"ฉันชอบเล่นว่าว","like + V-ing"],
+ ["I like to ___ to the beach.",["go","going","goes"],"ฉันชอบไปชายหาด","like to + V1"],
+ ["My favorite season ___ summer.",["is","are","am"],"ฤดูที่ฉันชอบคือฤดูร้อน","season เป็นเอกพจน์ ใช้ is"],
+ ["___ I like making a snowman.",["Because","But","And"],"เพราะฉันชอบปั้นตุ๊กตาหิมะ","บอกเหตุผลใช้ Because"],
+ ["There is a lot of ___ in winter.",["snow","snowy","snows"],"มีหิมะมากในฤดูหนาว","หลัง a lot of ใช้คำนาม snow"],
+ ["",["It is windy and cold.","It windy and cold.","It are windy and cold."],"ลมแรงและหนาว","It is + คำบอกอากาศ"],
+ ["",["I like planting flowers.","I like to planting flowers.","I like plant flowers."],"ฉันชอบปลูกดอกไม้","ใช้ like + V-ing หรือ like to + V1"]]},
+{id:"g4",n:4,en:"is wearing",th:"การแต่งกาย · สี · ขนาด",icon:"👕",c:"#b394ff",unit:"Clothes",
+ r:[["I am / He, She is / They are + wearing ...","She is wearing a blue dress."],["a / an + สี + เสื้อผ้า","a yellow T-shirt, an orange sweater"],["เสื้อผ้าพหูพจน์ไม่ใช้ a","pants, shorts, shoes, socks, sunglasses"],["What color is the ...? → It is ... / What color are the ...? → They are ...","What color are the shoes? They are white."],["What size would you like?","Medium, please."]],
+ q:[["I ___ wearing a red T-shirt.",["am","is","are"],"ฉันใส่เสื้อยืดสีแดง","ประธาน I ใช้ am"],
+ ["She ___ wearing a blue dress.",["is","am","are"],"เธอใส่ชุดกระโปรงสีน้ำเงิน","ประธาน She ใช้ is"],
+ ["They ___ wearing sunglasses.",["are","is","am"],"พวกเขาใส่แว่นกันแดด","ประธาน They ใช้ are"],
+ ["He is ___ brown pants.",["wearing","wear","wears"],"เขาใส่กางเกงขายาวสีน้ำตาล","is + V-ing"],
+ ["She is wearing ___ pink skirt.",["a","an"],"เธอใส่กระโปรงสีชมพู","pink ขึ้นต้นด้วยพยัญชนะ ใช้ a"],
+ ["He is wearing ___ orange sweater.",["an","a"],"เขาใส่เสื้อไหมพรมสีส้ม","orange ขึ้นต้นด้วยเสียงสระ ใช้ an"],
+ ["What color ___ the shoes?",["are","is"],"รองเท้าสีอะไร","shoes เป็นพหูพจน์ ใช้ are"],
+ ["What color is the skirt? — ___ is red.",["It","They"],"กระโปรงสีอะไร สีแดง","skirt เป็นเอกพจน์ ตอบด้วย It"],
+ ["What color are the socks? — ___ are white.",["They","It"],"ถุงเท้าสีอะไร สีขาว","socks เป็นพหูพจน์ ตอบด้วย They"],
+ ["What ___ would you like? — Medium, please.",["size","color","time"],"คุณต้องการขนาดไหน ขนาดกลาง","ถามขนาดใช้ What size"],
+ ["",["He is wearing blue shorts.","He is wearing a blue shorts.","He wearing blue shorts."],"เขาใส่กางเกงขาสั้นสีฟ้า","shorts เป็นพหูพจน์เสมอ ไม่ใช้ a"],
+ ["",["She is wearing a yellow T-shirt.","She is wearing a T-shirt yellow.","She is wear a yellow T-shirt."],"เธอใส่เสื้อยืดสีเหลือง","สีวางหน้าคำนาม และใช้ is wearing"]]},
+{id:"g5",n:5,en:"Present Simple",th:"กิจวัตร · บอกเวลา · Do / Does",icon:"⏰",c:"#3ccf8e",unit:"Daily Activities",
+ r:[["What time is it? → It's + ชั่วโมง o'clock / ชั่วโมง-นาที","It's six o'clock. / It's two-fifteen."],["I, You, We, They + V1 + at + เวลา","I get up at six o'clock."],["He, She + V-s / V-es (study → studies)","She brushes her teeth. He studies Math."],["Do / Does + S + V1? → Yes, I do. / No, she doesn't.","Does she study Art? No, she doesn't."],["It's time for + คำนาม","It's time for lunch."]],
+ q:[["It's two-___. (2:15)",["fifteen","fifty","five"],"ตอนนี้สองนาฬิกาสิบห้านาที","15 = fifteen"],
+ ["It's seven ___. (7:00)",["o'clock","clock","hours"],"ตอนนี้เจ็ดโมงตรง","เวลาตรงใช้ o'clock"],
+ ["I get up ___ six o'clock.",["at","in","on"],"ฉันตื่นนอนตอนหกโมง","หน้าเวลาใช้ at"],
+ ["She ___ breakfast at seven o'clock.",["has","have","having"],"เธอกินอาหารเช้าตอนเจ็ดโมง","She ใช้ has"],
+ ["He ___ English every day.",["studies","study","studys"],"เขาเรียนภาษาอังกฤษทุกวัน","study → studies (y เปลี่ยนเป็น ies)"],
+ ["Bell ___ her teeth every morning.",["brushes","brush","brushs"],"เบลแปรงฟันทุกเช้า","ลงท้ายด้วย sh เติม es"],
+ ["They ___ home at four o'clock.",["go","goes","going"],"พวกเขากลับบ้านตอนสี่โมง","They ใช้กริยาไม่เติม s"],
+ ["___ you study Math? — Yes, I do.",["Do","Does","Are"],"เธอเรียนคณิตศาสตร์ไหม เรียน","you ใช้ Do"],
+ ["Does she study Art? — No, she ___.",["doesn't","don't","isn't"],"เธอเรียนศิลปะไหม ไม่เรียน","ถามด้วย Does ตอบด้วย doesn't"],
+ ["What time ___ you have lunch?",["do","does","are"],"เธอกินอาหารกลางวันกี่โมง","you ใช้ do"],
+ ["It's time ___ lunch.",["for","to","at"],"ถึงเวลาอาหารกลางวันแล้ว","It's time for + คำนาม"],
+ ["",["She goes to school at eight o'clock.","She go to school at eight o'clock.","She goes to school in eight o'clock."],"เธอไปโรงเรียนตอนแปดโมง","She + goes และหน้าเวลาใช้ at"]]},
+{id:"g6",n:6,en:"this / that / these / those",th:"คำชี้เฉพาะ · พหูพจน์ · กำลังทำ",icon:"🐮",c:"#f5c33b",unit:"Visiting the farm",
+ r:[["this (ใกล้) / that (ไกล) + เอกพจน์","This is a duck. That is a horse."],["these (ใกล้) / those (ไกล) + พหูพจน์","These are pigs. Those are cows."],["Is this / that ...? → Yes, it is. / No, it isn't.","Is this a pig? Yes, it is."],["Are these / those ...? → Yes, they are. / No, they aren't.","Are those bears? No, they aren't."],["S + is / are + V-ing (กำลังทำ)","Mike is riding a horse."]],
+ q:[["___ is a duck. (ใกล้ 1 ตัว)",["This","These","Those"],"นี่คือเป็ด","ใกล้ + เอกพจน์ ใช้ This"],
+ ["___ are horses. (ไกล หลายตัว)",["Those","That","This"],"นั่นคือม้าหลายตัว","ไกล + พหูพจน์ ใช้ Those"],
+ ["___ are pigs. (ใกล้ หลายตัว)",["These","This","That"],"เหล่านี้คือหมู","ใกล้ + พหูพจน์ ใช้ These"],
+ ["What is that? — ___ an elephant.",["It's","They're"],"นั่นคืออะไร ช้าง","เอกพจน์ตอบด้วย It's"],
+ ["What are these? — ___ goats.",["They're","It's"],"เหล่านี้คืออะไร แพะ","พหูพจน์ตอบด้วย They're"],
+ ["Is this a cow? — Yes, it ___.",["is","are","does"],"นี่คือวัวใช่ไหม ใช่","ถามด้วย Is ตอบด้วย it is"],
+ ["Are those bears? — No, they ___.",["aren't","isn't","don't"],"นั่นคือหมีใช่ไหม ไม่ใช่","ถามด้วย Are ตอบด้วย they aren't"],
+ ["I see three ___.",["sheep","sheeps","sheepes"],"ฉันเห็นแกะสามตัว","sheep พหูพจน์ไม่เปลี่ยนรูป"],
+ ["There are two ___.",["ostriches","ostrichs","ostrich"],"มีนกกระจอกเทศสองตัว","ลงท้ายด้วย ch เติม es"],
+ ["Mike is ___ a horse.",["riding","ride","rides"],"ไมค์กำลังขี่ม้า","is + V-ing (ride ตัด e เติม ing)"],
+ ["They ___ feeding the hens.",["are","is","am"],"พวกเขากำลังให้อาหารแม่ไก่","They ใช้ are"],
+ ["",["These are zebras.","These is zebras.","These are zebra."],"เหล่านี้คือม้าลาย","These + are + คำนามพหูพจน์"]]},
+{id:"g7",n:7,en:"What does he do?",th:"อาชีพ · ที่ทำงาน · want to be",icon:"👩‍⚕️",c:"#2fd0bd",unit:"People around me",
+ r:[["What does he / she do? → He / She is a + อาชีพ","She is a farmer."],["Where do you work? → I work in / at ...","I work in a hospital."],["He / She + works","He works in a post office."],["in + อาคาร / at + สถานที่กว้าง","in a school / at the sea"],["I want to be a + อาชีพ","I want to be a nurse."],["man → men","policeman → policemen"]],
+ q:[["What does she do? — She is ___ teacher.",["a","an"],"เธอทำงานอะไร เธอเป็นครู","teacher ขึ้นต้นด้วยพยัญชนะ ใช้ a"],
+ ["He works in ___ office.",["an","a"],"เขาทำงานที่สำนักงาน","office ขึ้นต้นด้วยเสียงสระ ใช้ an"],
+ ["A florist ___ flowers.",["sells","sell","selling"],"คนขายดอกไม้ขายดอกไม้","ประธานเอกพจน์ กริยาเติม s"],
+ ["Where ___ you work? — I work in a hospital.",["do","does","are"],"คุณทำงานที่ไหน","you ใช้ do"],
+ ["Where does he ___? — He works in a bakery.",["work","works","working"],"เขาทำงานที่ไหน","หลัง does ใช้กริยาไม่เติม s"],
+ ["She ___ in a restaurant.",["works","work","working"],"เธอทำงานที่ร้านอาหาร","She + works"],
+ ["A fisherman works ___ the sea.",["at","in","on"],"ชาวประมงทำงานที่ทะเล","สถานที่กว้างใช้ at"],
+ ["They are ___.",["policemen","policemans","policeman"],"พวกเขาเป็นตำรวจ","man เปลี่ยนเป็น men"],
+ ["I want ___ a nurse.",["to be","be","being"],"ฉันอยากเป็นพยาบาล","want to be + อาชีพ"],
+ ["Is he a barber? — No, he ___.",["isn't","doesn't","aren't"],"เขาเป็นช่างตัดผมใช่ไหม ไม่ใช่","ถามด้วย Is ตอบด้วย isn't"],
+ ["Are they nurses? — Yes, they ___.",["are","is","do"],"พวกเขาเป็นพยาบาลใช่ไหม ใช่","ถามด้วย Are ตอบด้วย are"],
+ ["",["They are cooks.","They are cook.","They is cooks."],"พวกเขาเป็นพ่อครัว","They + are + อาชีพพหูพจน์"]]},
+{id:"g8",n:8,en:"How much / How many",th:"ราคา · จำนวน · ภาชนะบอกปริมาณ",icon:"🛒",c:"#ff6b6b",unit:"How much are they?",
+ r:[["How many + นามพหูพจน์ + are there?","How many apples are there?"],["How much is + ของ 1 อย่าง? → It is ... baht.","How much is a piece of cake? It is 80 baht."],["How much are + พหูพจน์? → They are ... baht.","How much are durians? They are 200 baht a kilo."],["a + ภาชนะ + of + คำนาม","a glass of milk, a loaf of bread"],["May I have ...? → Yes, here you are.","May I have a bowl of soup?"]],
+ q:[["How ___ apples are there?",["many","much"],"มีแอปเปิลกี่ลูก","นับจำนวนใช้ How many"],
+ ["How ___ is a bowl of soup?",["much","many"],"ซุปหนึ่งชามราคาเท่าไร","ถามราคาใช้ How much"],
+ ["How much ___ the mangoes?",["are","is"],"มะม่วงราคาเท่าไร","mangoes เป็นพหูพจน์ ใช้ are"],
+ ["How much ___ a piece of cake?",["is","are"],"เค้กหนึ่งชิ้นราคาเท่าไร","a piece เป็นเอกพจน์ ใช้ is"],
+ ["I want a ___ of bread.",["loaf","glass","bowl"],"ฉันต้องการขนมปังหนึ่งแถว","ขนมปังใช้ a loaf of"],
+ ["May I have a ___ of milk?",["glass","loaf","piece"],"ขอนมหนึ่งแก้วได้ไหม","เครื่องดื่มใส่แก้วใช้ a glass of"],
+ ["I want a ___ of soda.",["can","piece","loaf"],"ฉันต้องการน้ำอัดลมหนึ่งกระป๋อง","น้ำอัดลมใช้ a can of"],
+ ["I want three ___ of bread.",["loaves","loafs","loaf"],"ฉันต้องการขนมปังสามแถว","loaf พหูพจน์คือ loaves"],
+ ["May I have two ___ of water?",["glasses","glass","glasss"],"ขอน้ำสองแก้วได้ไหม","ลงท้ายด้วย ss เติม es"],
+ ["There are six ___.",["strawberries","strawberrys","strawberry"],"มีสตรอว์เบอร์รีหกลูก","y หลังพยัญชนะ เปลี่ยนเป็น ies"],
+ ["May I ___ a cup of tea? — Yes, here you are.",["have","has","having"],"ขอชาหนึ่งถ้วยได้ไหม","May I have ...?"],
+ ["",["I want a dozen eggs.","I want a dozen of eggs.","I want a dozens eggs."],"ฉันต้องการไข่หนึ่งโหล","หลัง a dozen ไม่ใช้ of"]]}
+];
+GRAMMAR.forEach(g=>{g.grammar=true;g.words=[];g.qs=g.q.map(([p,o,th,x])=>{
+  const full=p?p.replace("___",o[0]).replace(/\s*\([^)]*\)\s*$/,""):o[0];
+  return {p,o,th,x,full}})});
+
+// ---------- data prep ----------
+UNITS.forEach(u=>{u.words=u.w.map((a,i)=>{
+  const target=(a[4].match(/\*(.+?)\*/)||[,a[0]])[1];
+  return {id:u.id+":"+i,unit:u.id,w:a[0],r:a[1],m:a[2],e:a[3],s:a[4],st:a[5],target,
+    html:esc(a[4]).replace(/\*(.+?)\*/,"<mark>$1</mark>"),
+    plain:a[4].replace(/\*/g,""),
+    say:a[0].replace(/\s*\(.*?\)/g,"").replace(/…/g,"").replace(/\s*\/\s*/g,", ").trim()};
+});});
+const BOSS={id:"all",n:"★",en:"Boss Challenge",th:"ท้าทายทุกด่าน",icon:"🏆",c:"#ffd84d",words:UNITS.flatMap(u=>u.words)};
+const byId=id=>id==="all"?BOSS:(UNITS.find(u=>u.id===id)||GRAMMAR.find(g=>g.id===id));
+const MAXSTARS=(UNITS.length+GRAMMAR.length+1)*3;
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+
+// ---------- storage ----------
+const KEY="p4-word-quest-v1";
+let store={stars:{},known:{},sfx:true,slow:false,auto:true,player:{name:"",cls:"",no:""}};
+try{const raw=localStorage.getItem(KEY);if(raw)store=Object.assign(store,JSON.parse(raw))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
+// shared score store (teacher's view); CAP.write = this viewer can save scores for the teacher
+const CAP={db:null,user:null,write:false,downloads:null};
+
+// ---------- audio ----------
+let voices=[];
+function loadVoices(){try{voices=speechSynthesis.getVoices()}catch(e){}}
+if("speechSynthesis" in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+function pickVoice(){
+  const en=voices.filter(v=>/^en[-_]/i.test(v.lang));
+  return en.find(v=>/en[-_]US/i.test(v.lang)&&/Google|Samantha|Aria|Jenny|Natural|Ava/i.test(v.name))||en.find(v=>/en[-_]US/i.test(v.lang))||en.find(v=>/en[-_]GB/i.test(v.lang))||en[0];
+}
+let warned=false;
+function speak(text){
+  if(!("speechSynthesis" in window)){if(!warned){toast("อุปกรณ์นี้ไม่รองรับเสียงอ่าน ลองเปิดด้วย Chrome หรือ Safari");warned=true}return}
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const v=pickVoice();if(v)u.voice=v;u.lang=v?v.lang:"en-US";u.rate=store.slow?0.6:0.9;u.pitch=1.05;speechSynthesis.speak(u)}catch(e){}
+}
+let ac;
+function tone(freqs,dur=.13,type="sine",gap=.09,vol=.16){
+  if(!store.sfx)return;
+  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();
+    freqs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*gap;
+      o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+      o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur+.03)})}catch(e){}
+}
+const sfx={ok:()=>tone([660,990],.16),bad:()=>tone([240,180],.2,"square",.13,.06),flip:()=>tone([540],.07,"triangle",0,.1),win:()=>tone([523,659,784,1047],.22,"sine",.12),click:()=>tone([420],.05,"triangle",0,.07)};
+
+// ---------- confetti ----------
+const fx=document.getElementById("fx"),ctx=fx.getContext("2d");let parts=[],raf=0;
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  fx.width=innerWidth;fx.height=innerHeight;
+  const cols=["#ff9a4d","#ff7aa2","#5ab4ff","#b394ff","#3ccf8e","#f5c33b","#2fd0bd","#ff6b6b"];
+  for(let i=0;i<160;i++)parts.push({x:fx.width/2+(Math.random()-.5)*160,y:fx.height*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,s:6+Math.random()*7,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[i%cols.length],life:0});
+  if(!raf)loop();
+}
+function loop(){
+  ctx.clearRect(0,0,fx.width,fx.height);
+  parts.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life++;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66);ctx.restore()});
+  parts=parts.filter(p=>p.y<fx.height+30&&p.life<260);
+  raf=parts.length?requestAnimationFrame(loop):(ctx.clearRect(0,0,fx.width,fx.height),0);
+}
+
+// ---------- ui helpers ----------
+const app=document.getElementById("app");
+let tt;function toast(m){const t=document.getElementById("toast");t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2600)}
+function starsHTML(n){let s="";for(let i=0;i<3;i++)s+=i<n?"★":'<span class="off">★</span>';return `<span class="stars" aria-label="${n} ดาว">${s}</span>`}
+function totalStars(){return Object.values(store.stars).reduce((a,b)=>a+b,0)}
+function refreshTop(){document.getElementById("total-stars").textContent=totalStars()+"/"+MAXSTARS;
+  document.getElementById("sfx-btn").setAttribute("aria-pressed",store.sfx);document.getElementById("sfx-btn").textContent=store.sfx?"🔔":"🔕";
+  document.getElementById("slow-btn").setAttribute("aria-pressed",store.slow);
+  document.getElementById("teacher-btn").hidden=!CAP.write}
+document.getElementById("sfx-btn").onclick=()=>{store.sfx=!store.sfx;save();refreshTop();sfx.click()};
+document.getElementById("slow-btn").onclick=()=>{store.slow=!store.slow;save();refreshTop();toast(store.slow?"🐢 อ่านช้าลง":"🐇 อ่านความเร็วปกติ");speak("Hello!")};
+document.getElementById("home-btn").onclick=()=>go("home");
+document.getElementById("teacher-btn").onclick=()=>go("teacher");
+
+// ---------- state & routing ----------
+let S={view:"home",unit:null,tab:"cards",idx:0,flipped:false,order:null,quiz:null};
+function go(view,unitId,tab){
+  try{speechSynthesis.cancel()}catch(e){}
+  S.view=view;if(unitId){S.unit=byId(unitId);S.idx=0;S.flipped=false;S.order=S.unit.words.map((_,i)=>i);S.quiz=null}
+  if(tab){S.tab=tab;S.quiz=null}
+  const h=view==="home"?"":view==="teacher"?"#teacher":"#"+S.unit.id+"-"+S.tab;
+  if(location.hash!==h){try{history.replaceState(null,"",h||location.pathname)}catch(e){}}
+  render();window.scrollTo({top:0,behavior:"smooth"});
+}
+function render(){refreshTop();if(S.view==="home")renderHome();else if(S.view==="teacher")renderTeacher();else renderUnit()}
+
+// ---------- home ----------
+function renderHome(){
+  const lvl=u=>{const k=u.words.filter(w=>store.known[w.id]).length,st=store.stars[u.id]||0;
+    return `<button class="chunk level" style="--c:${u.c}" data-u="${u.id}">
+      <span class="num">ด่าน ${u.n}</span><span class="icon">${u.icon}</span>
+      <h3 class="en">${esc(u.en)}</h3><div class="th">${u.th}</div>
+      <div class="meta"><span>${u.words.length} คำ · จำได้ ${k}</span>${starsHTML(st)}</div>
+      <div class="meter"><i style="width:${Math.round(k/u.words.length*100)}%"></i></div></button>`};
+  app.innerHTML=`
+  <section class="chunk hero"><div><p class="kicker en">English P.4 · Express</p><h1>ผจญภัยคำศัพท์</h1>
+  <p>เลือกด่าน ฝึกกับบัตรคำ ฟังเสียงอ่าน แล้วเล่นเกมเก็บดาวให้ครบทุกด่าน!</p></div><div class="mascot" aria-hidden="true">🦉</div></section>
+  <div class="sem">ภาคเรียนที่ 1</div><div class="levels">${UNITS.filter(u=>u.sem===1).map(lvl).join("")}</div>
+  <div class="sem">ภาคเรียนที่ 2</div><div class="levels">${UNITS.filter(u=>u.sem===2).map(lvl).join("")}</div>
+  <button class="chunk boss" data-u="all"><span class="icon">🏆</span><div><h3 class="en">Boss Challenge</h3><p>ท้าทาย 15 ข้อ สุ่มจากทุกด่าน (${BOSS.words.length} คำ)</p></div>${starsHTML(store.stars.all||0)}</button>
+  <div class="sem">📘 ด่านไวยากรณ์</div><div class="levels">${GRAMMAR.map(g=>`<button class="chunk level" style="--c:${g.c}" data-u="${g.id}">
+      <span class="num">ไวยากรณ์ ${g.n}</span><span class="icon">${g.icon}</span>
+      <h3 class="en">${esc(g.en)}</h3><div class="th">${g.th}</div>
+      <div class="meta"><span class="en">${esc(g.unit)} · ${g.qs.length} ข้อ</span>${starsHTML(store.stars[g.id]||0)}</div></button>`).join("")}</div>`;
+  app.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{sfx.click();const id=b.dataset.u;go("unit",id,id==="all"?"quiz":id[0]==="g"?"rules":"cards")});
+}
+
+// ---------- unit shell ----------
+function renderUnit(){
+  const u=S.unit;
+  app.innerHTML=`<div style="--c:${u.c}">
+   <div class="ubar"><button class="btn" id="back">← ด่านทั้งหมด</button>
+    <div><h2 class="en">${u.icon} ${esc(u.en)}</h2><div class="th">${u.grammar?`ไวยากรณ์ ${u.n} · <span class="en">${esc(u.unit)}</span> · ${u.qs.length} ข้อ`:`${u.th} · ${u.words.length} คำ`}</div></div>
+    <div class="tabs" role="tablist">${u.grammar?`<button role="tab" aria-selected="${S.tab==="rules"}" data-t="rules">📘 สรุปกฎ</button>`:`<button role="tab" aria-selected="${S.tab==="cards"}" data-t="cards">📇 บัตรคำ</button>`}<button role="tab" aria-selected="${S.tab==="quiz"}" data-t="quiz">🎮 เกมทดสอบ</button></div></div>
+   <div id="stage"></div></div>`;
+  document.getElementById("back").onclick=()=>go("home");
+  app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{if(S.tab!==b.dataset.t){sfx.click();go("unit",null,b.dataset.t)}});
+  S.tab==="cards"?renderCards():S.tab==="rules"?renderRules():renderQuiz();
+}
+function renderRules(){
+  const u=S.unit,stage=document.getElementById("stage");
+  stage.innerHTML=`<div class="qwrap"><div class="chunk rules"><h3>📘 สรุปกฎ <span class="en">${esc(u.en)}</span></h3>
+    ${u.r.map(([rule,ex],i)=>`<div class="rule"><div class="rf en">${esc(rule)}</div><div class="rx"><span class="en">${esc(ex)}</span><button class="say" data-ex="${i}" aria-label="ฟังตัวอย่าง">🔊</button></div></div>`).join("")}
+    <div class="row-btns"><button class="btn primary" id="toquiz">🎮 ไปเล่นเกมไวยากรณ์</button></div></div></div>`;
+  stage.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>speak(u.r[+b.dataset.ex][1]));
+  document.getElementById("toquiz").onclick=()=>go("unit",null,"quiz");
+}
+
+// ---------- flashcards ----------
+function curWord(){return S.unit.words[S.order[S.idx]]}
+function renderCards(){
+  const u=S.unit,w=curWord(),known=!!store.known[w.id],stage=document.getElementById("stage");
+  stage.innerHTML=`<div class="deck">
+   <button class="card${S.flipped?" flipped":""}" id="card" aria-label="บัตรคำ ${esc(w.w)} แตะเพื่อพลิก">
+    <div class="inner">
+     <div class="face front chunk"><div class="emo" aria-hidden="true">${w.e}</div><div class="word">${esc(w.w)}</div>
+       <span class="say big" data-say="word" role="button" aria-label="ฟังเสียงคำศัพท์">🔊</span><div class="hint">แตะบัตรเพื่อดูความหมาย</div></div>
+     <div class="face back chunk"><div class="word">${esc(w.w)}</div><div class="read">${esc(w.r)}</div><div class="mean">${esc(w.m)}</div>
+       <div class="sent"><div class="e">${w.html}</div><div class="t">${esc(w.st)}</div><span class="say" data-say="sent" role="button" aria-label="ฟังเสียงประโยค">🔊</span></div></div>
+    </div></button>
+   <div class="nav"><button class="btn round" id="prev" aria-label="คำก่อนหน้า">◀</button><span class="count">${S.idx+1} / ${u.words.length}</span><button class="btn round" id="next" aria-label="คำถัดไป">▶</button></div>
+   <div class="nav"><button class="btn known" id="known" aria-pressed="${known}">${known?"✓ จำได้แล้ว":"☆ กดเมื่อจำได้"}</button><button class="btn" id="shuf">🔀 สลับบัตร</button><button class="btn primary" id="toquiz">🎮 ไปเล่นเกม</button></div>
+   <div class="opts-row"><label><input type="checkbox" id="auto" ${store.auto?"checked":""}> อ่านออกเสียงอัตโนมัติ</label><span>แป้นพิมพ์: ← → เปลี่ยนบัตร · Space พลิก</span></div>
+   <div class="chips">${S.order.map((oi,i)=>{const x=u.words[oi];return `<button class="chip en${i===S.idx?" on":""}${store.known[x.id]?" k":""}" data-i="${i}">${esc(x.w)}</button>`}).join("")}</div></div>`;
+  const card=document.getElementById("card");
+  card.onclick=e=>{const s=e.target.closest("[data-say]");if(s){e.stopPropagation();speak(s.dataset.say==="word"?w.say:w.plain);return}flip()};
+  document.getElementById("prev").onclick=()=>move(-1);document.getElementById("next").onclick=()=>move(1);
+  document.getElementById("known").onclick=()=>{store.known[w.id]=!store.known[w.id];if(!store.known[w.id])delete store.known[w.id];save();if(store.known[w.id])sfx.ok();renderCards()};
+  document.getElementById("shuf").onclick=()=>{shuffle(S.order);S.idx=0;S.flipped=false;sfx.flip();renderCards();autoSay()};
+  document.getElementById("toquiz").onclick=()=>go("unit",null,"quiz");
+  document.getElementById("auto").onchange=e=>{store.auto=e.target.checked;save()};
+  stage.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{S.idx=+c.dataset.i;S.flipped=false;sfx.flip();renderCards();autoSay()});
+}
+function flip(){S.flipped=!S.flipped;sfx.flip();document.getElementById("card").classList.toggle("flipped",S.flipped);if(S.flipped&&store.auto)speak(curWord().plain)}
+function move(d){const n=S.unit.words.length;S.idx=(S.idx+d+n)%n;S.flipped=false;sfx.flip();renderCards();autoSay()}
+function autoSay(){if(store.auto)speak(curWord().say)}
+
+// ---------- quiz ----------
+const TYPES={
+  listen:{ask:"🎧 ฟังแล้วเลือกคำที่ได้ยิน",key:w=>w.w,en:true},
+  en2th:{ask:"🤔 คำนี้แปลว่าอะไร?",key:w=>w.m,en:false},
+  th2en:{ask:"🔍 คำภาษาอังกฤษของคำนี้คือ?",key:w=>w.w,en:true},
+  blank:{ask:"✍️ เติมคำในช่องว่างให้ถูกต้อง",key:w=>w.target,en:true},
+  gram:{ask:"✍️ เลือกคำที่ถูกต้องเติมในช่องว่าง",key:o=>o,en:true}
+};
+const isRight=(it,o)=>it.t==="gram"?o===it.ans:o===it.w;
+const PRAISE=["เก่งมาก! 🎉","ยอดเยี่ยม! 🌟","ถูกต้อง! 👍","สุดยอด! 🚀","Great job! 💯","Excellent! ✨"];
+const CHEER=["ไม่เป็นไรนะ สู้ๆ! 💪","เกือบแล้ว! ลองจำไว้นะ 🙂","ไม่เป็นไร ข้อหน้าเอาใหม่! 🌈"];
+function buildQuiz(u){
+  if(u.grammar)return shuffle(u.qs.slice()).slice(0,10).map(g=>({t:"gram",g,ans:g.o[0],opts:shuffle(g.o.slice()),
+    w:{w:g.full,e:"📘",r:"",m:g.x,say:g.full}}));
+  const n=u.id==="all"?15:10,picks=shuffle(u.words.slice()).slice(0,n);
+  const types=shuffle(Array.from({length:picks.length},(_,i)=>["listen","en2th","th2en","blank"][i%4]));
+  return picks.map((w,i)=>{const t=types[i],key=TYPES[t].key,pool=byId(w.unit).words,seen=new Set([key(w)]),opts=[w];
+    for(const x of shuffle(pool.slice())){if(opts.length>=4)break;const k=key(x);if(!seen.has(k)){seen.add(k);opts.push(x)}}
+    return {w,t,opts:shuffle(opts)}});
+}
+function renderQuiz(){
+  const u=S.unit,stage=document.getElementById("stage"),best=store.stars[u.id]||0,q=S.quiz;
+  if(!q){stage.innerHTML=`<div class="qwrap"><div class="chunk intro"><div class="emo">${u.id==="all"?"🏆":"🎮"}</div>
+    <h3>${u.id==="all"?"บอสใหญ่ 15 ข้อ":"เกมทดสอบ 10 ข้อ"}</h3>
+    <ul>${u.grammar?`<li>เลือกคำเติมในช่องว่าง และเลือกประโยคที่ถูกต้อง</li><li>ทบทวนกฎในแท็บ 📘 สรุปกฎ ก่อนเล่นได้</li>`:`<li>มี 4 แบบ: ฟังเสียง · แปลความหมาย · หาคำอังกฤษ · เติมประโยค</li>`}<li>ตอบถูกติดกันได้คะแนนโบนัส 🔥</li><li>ถูก 9 ข้อขึ้นไป ได้ 3 ดาว</li></ul>
+    <div>สถิติดีที่สุด ${starsHTML(best)}</div>
+    <div class="who"><label for="p-name">ชื่อ / ชื่อเล่น<input class="field" id="p-name" maxlength="40" autocomplete="off" value="${esc(store.player.name)}"></label>
+      <label for="p-cls">ชั้น<input class="field" id="p-cls" maxlength="12" placeholder="ป.4/1" autocomplete="off" value="${esc(store.player.cls)}"></label>
+      <label for="p-no">เลขที่<input class="field" id="p-no" maxlength="3" inputmode="numeric" autocomplete="off" value="${esc(store.player.no)}"></label></div>
+    <p class="note">${CAP.write?"✅ เครื่องนี้บันทึกคะแนนให้ครูอัตโนมัติ (ถ้าไม่ใช่ชื่อเรา แก้ชื่อก่อนเริ่มนะ)":"📮 เล่นจบแล้วจะได้ใบคะแนนและรหัสไว้ส่งครู"}</p>
+    <button class="btn primary" id="start" style="font-size:20px;padding:12px 28px">▶ เริ่มเลย!</button></div></div>`;
+    document.getElementById("start").onclick=()=>{
+      const p={name:document.getElementById("p-name").value.trim(),cls:document.getElementById("p-cls").value.trim(),no:document.getElementById("p-no").value.trim()};
+      if(!p.name){toast("พิมพ์ชื่อก่อนเริ่มเล่นนะ");document.getElementById("p-name").focus();return}
+      if(!p.no){toast("ใส่เลขที่ก่อนเริ่มเล่นนะ");document.getElementById("p-no").focus();return}
+      store.player=p;save();
+      S.quiz={items:buildQuiz(u),i:0,score:0,combo:0,right:0,wrong:[],answered:false,player:p};sfx.click();renderQuiz()};return}
+  if(q.i>=q.items.length)return renderResult();
+  const it=q.items[q.i],T=TYPES[it.t],w=it.w;
+  let prompt="";
+  if(it.t==="listen")prompt=`<button class="say big" id="replay" aria-label="ฟังอีกครั้ง">🔊</button><div class="qhint" style="color:var(--muted);font-size:14px">กดปุ่มเพื่อฟังอีกครั้ง</div>`;
+  if(it.t==="en2th")prompt=`<div class="emo">${w.e}</div><div class="big">${esc(w.w)}</div><button class="say" id="replay" aria-label="ฟังเสียง">🔊</button>`;
+  if(it.t==="th2en")prompt=`<div class="emo">${w.e}</div><div class="thbig">${esc(w.m)}</div>`;
+  if(it.t==="blank")prompt=`<div class="sentq">${esc(w.s).replace(/\*(.+?)\*/,'<span class="blank">&nbsp;</span>')}</div><div class="thhint">💡 ${esc(w.st)}</div>`;
+  if(it.t==="gram")prompt=it.g.p?`<div class="sentq">${esc(it.g.p).replace("___",'<span class="blank">&nbsp;</span>')}</div><div class="thhint">💡 ${esc(it.g.th)}</div>`
+    :`<div class="thbig">${esc(it.g.th)}</div>`;
+  const ask=it.t==="gram"&&!it.g.p?"✅ เลือกประโยคภาษาอังกฤษที่ถูกต้อง":T.ask,long=it.t==="gram"&&!it.g.p;
+  stage.innerHTML=`<div class="qwrap">
+   <div class="qhead"><div class="bar"><i style="width:${q.i/q.items.length*100}%"></i></div>
+   <div class="player">👤 ${esc(q.player.name)}${q.player.cls?" · "+esc(q.player.cls):""} · เลขที่ ${esc(q.player.no)}</div>
+   <div class="qstats"><span>ข้อ ${q.i+1}/${q.items.length}</span><span class="combo" id="combo">${q.combo>1?"🔥 x"+q.combo:""}</span><span>⭐ ${q.score}</span></div></div>
+   <div class="chunk qcard"><div class="ask">${ask}</div>${prompt}</div>
+   <div class="opts${long?" one":""}">${it.opts.map((o,j)=>`<button class="opt${T.en?" enword":""}" data-j="${j}"><span class="k">${j+1}</span><span>${esc(T.key(o))}</span></button>`).join("")}</div>
+   <div class="fb" id="fb" aria-live="polite"></div></div>`;
+  const rp=document.getElementById("replay");if(rp)rp.onclick=()=>speak(w.say);
+  if(it.t==="listen")setTimeout(()=>speak(w.say),250);
+  stage.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.j));
+}
+function answer(j){
+  const q=S.quiz;if(!q||q.answered)return;q.answered=true;
+  const it=q.items[q.i],ok=isRight(it,it.opts[j]),btns=[...document.querySelectorAll(".opt")],fb=document.getElementById("fb");
+  btns.forEach((b,k)=>{b.disabled=true;if(isRight(it,it.opts[k]))b.classList.add("right")});
+  if(it.t==="gram"){
+    if(ok){q.combo++;q.right++;const bonus=q.combo>1?Math.min(q.combo-1,5)*2:0;q.score+=10+bonus;sfx.ok();
+      const c=document.getElementById("combo");if(c&&q.combo>1){c.textContent="🔥 x"+q.combo;c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop")}}
+    else{q.combo=0;q.wrong.push(it.w);btns[j].classList.add("wrong");sfx.bad();const c=document.getElementById("combo");if(c)c.textContent=""}
+    fb.className="fb "+(ok?"ok":"no");
+    fb.innerHTML=`<div><div class="msg">${ok?PRAISE[Math.random()*PRAISE.length|0]:CHEER[Math.random()*CHEER.length|0]}</div><div class="sub"><b class="en">${esc(it.g.full)}</b><br>💡 ${esc(it.g.x)}</div></div><button class="btn primary" id="nextq">ข้อต่อไป ▶</button>`;
+    setTimeout(()=>speak(it.g.full),ok?350:500);
+    document.getElementById("nextq").onclick=nextQ;document.getElementById("nextq").focus({preventScroll:true});return}
+  if(ok){q.combo++;q.right++;const bonus=q.combo>1?Math.min(q.combo-1,5)*2:0;q.score+=10+bonus;sfx.ok();
+    fb.className="fb ok";fb.innerHTML=`<div><div class="msg">${PRAISE[Math.random()*PRAISE.length|0]}${bonus?` +${10+bonus}`:" +10"}</div><div class="sub"><b class="en">${esc(it.w.w)}</b> = ${esc(it.w.m)}</div></div><button class="btn primary" id="nextq">ข้อต่อไป ▶</button>`;
+    setTimeout(()=>speak(it.t==="blank"?it.w.plain:it.w.say),350);
+    const c=document.getElementById("combo");if(c&&q.combo>1){c.textContent="🔥 x"+q.combo;c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop")}
+  }else{q.combo=0;q.wrong.push(it.w);btns[j].classList.add("wrong");sfx.bad();
+    fb.className="fb no";fb.innerHTML=`<div><div class="msg">${CHEER[Math.random()*CHEER.length|0]}</div><div class="sub">คำตอบคือ <b class="en">${esc(it.w.w)}</b> (${esc(it.w.r)}) = ${esc(it.w.m)}</div></div><button class="btn primary" id="nextq">ข้อต่อไป ▶</button>`;
+    setTimeout(()=>speak(it.w.say),500);
+    const c=document.getElementById("combo");if(c)c.textContent="";}
+  document.getElementById("nextq").onclick=nextQ;document.getElementById("nextq").focus({preventScroll:true});
+}
+function nextQ(){const q=S.quiz;q.i++;q.answered=false;renderQuiz()}
+function renderResult(){
+  const u=S.unit,q=S.quiz,n=q.items.length,r=q.right/n,st=r>=.9?3:r>=.7?2:r>=.5?1:0,prev=store.stars[u.id]||0;
+  if(st>prev){store.stars[u.id]=st;save();refreshTop()}
+  const title=st===3?"สุดยอดไปเลย!":st===2?"เก่งมาก!":st===1?"ดีแล้ว! ฝึกอีกนิดนะ":"ลองใหม่อีกครั้งนะ!";
+  let s="";for(let i=0;i<3;i++)s+=`<span style="color:${i<st?"var(--gold)":"var(--dots)"}">★</span>`;
+  document.getElementById("stage").innerHTML=`<div class="qwrap"><div class="chunk result">
+   <div class="bigstars">${s}</div><h3>${title}</h3>
+   <div class="score">ตอบถูก ${q.right}/${n} ข้อ · ได้ ⭐ ${q.score} คะแนน${st>prev?" · 🎖️ สถิติใหม่!":""}</div>
+   ${q.wrong.length?`<div class="review"><div style="font-weight:700">คำที่ควรทบทวน</div>${q.wrong.map((w,i)=>`<div class="row"><button class="say" data-w="${i}" aria-label="ฟังเสียง">🔊</button><span style="font-size:26px">${w.e}</span><div><div class="w">${esc(w.w)} <span class="m">${esc(w.r)}</span></div><div class="m">${esc(w.m)}</div></div></div>`).join("")}</div>`:`<div>ตอบถูกทุกข้อ ไม่มีคำที่ต้องทบทวน 🎯</div>`}
+   <div class="savebox" id="savebox"></div>
+   <div class="row-btns"><button class="btn primary" id="again">🔁 เล่นอีกครั้ง</button>${u.id!=="all"?`<button class="btn" id="cards">${u.grammar?"📘 ทบทวนกฎ":"📇 ทบทวนบัตรคำ"}</button>`:""}<button class="btn" id="home2">🗺️ เลือกด่านอื่น</button></div></div></div>`;
+  document.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>speak(q.wrong[+b.dataset.w].say));
+  if(!q.saved){q.saved=true;q.rec={n:q.player.name,c:q.player.cls,o:q.player.no,u:u.id,r:q.right,t:n,s:q.score,st,w:q.wrong.slice(0,10).map(w=>w.w),a:Date.now()}}
+  showSave(q);
+  document.getElementById("again").onclick=()=>{S.quiz={items:buildQuiz(u),i:0,score:0,combo:0,right:0,wrong:[],answered:false,player:q.player};renderQuiz()};
+  const cb=document.getElementById("cards");if(cb)cb.onclick=()=>go("unit",null,u.grammar?"rules":"cards");
+  document.getElementById("home2").onclick=()=>go("home");
+  if(st>=2){sfx.win();confetti()}else if(st===1)sfx.ok();
+}
+
+// ---------- score codes (for devices that cannot save) ----------
+function b64e(str){const b=new TextEncoder().encode(str);let s="";b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function b64d(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";const bin=atob(s);return new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)))}
+function chk(s){let h=0x811c9dc5;for(const ch of "wq-p4|"+s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36)}
+function encodeRec(r){const p=b64e(JSON.stringify(r));return "WQ1."+p+"."+chk(p)}
+function decodeCodes(text){const out=[],bad=[];
+  (text.match(/WQ1\.[A-Za-z0-9_-]+\.[a-z0-9]+/g)||[]).forEach(c=>{const parts=c.split(".");
+    try{if(chk(parts[1])!==parts[2])throw 0;const r=JSON.parse(b64d(parts[1]));
+      if(!r.n||!byId(r.u)||typeof r.r!=="number"||typeof r.t!=="number"||typeof r.a!=="number")throw 0;out.push({r,k:parts[2]})}catch(e){bad.push(c)}});
+  return {out,bad}}
+function toDoc(r,src){return {name:String(r.n).slice(0,40),cls:String(r.c||"").slice(0,12),no:String(r.o||"").slice(0,3),unit:String(r.u),right:+r.r||0,total:+r.t||0,score:+r.s||0,stars:+r.st||0,wrong:(Array.isArray(r.w)?r.w:[]).slice(0,10).map(String),at:+r.a||Date.now(),src}}
+const fmtTime=t=>{try{return new Date(t).toLocaleString("th-TH",{dateStyle:"short",timeStyle:"short"})}catch(e){return ""}};
+const unitLabel=id=>{const u=byId(id);return u?(u.id==="all"?"Boss":u.grammar?"ไวยากรณ์ "+u.n:"ด่าน "+u.n):id};
+
+function showSave(q){
+  const box=document.getElementById("savebox");if(!box)return;const r=q.rec,u=byId(r.u);
+  if(CAP.write&&q.saveState!=="fail"){
+    if(q.saveState==="ok"){box.className="savebox ok";box.innerHTML=`<h4>✅ บันทึกคะแนนให้ครูแล้ว</h4><div class="note">${esc(r.n)}${r.c?" · "+esc(r.c):""} · เลขที่ ${esc(r.o)}</div>`;return}
+    box.className="savebox";box.innerHTML=`<h4>⏳ กำลังบันทึกคะแนน...</h4>`;
+    if(!q.saving){q.saving=true;q.docId=q.docId||"d-"+r.a+"-"+Math.random().toString(36).slice(2,8);
+      const attempt=n=>CAP.db.doc("scores/"+q.docId).set(toDoc(r,"device")).then(()=>{q.saveState="ok";showSave(q)})
+        .catch(e=>{if(n===0&&e&&e.code==="unavailable")setTimeout(()=>attempt(1),800+Math.random()*700);else{q.saveState="fail";showSave(q)}});
+      attempt(0)}
+    return}
+  const code=encodeRec(r);
+  box.className="savebox";box.innerHTML=`<h4>${q.saveState==="fail"?"⚠️ บันทึกอัตโนมัติไม่สำเร็จ ส่งรหัสนี้ให้ครูแทนนะ":"📮 ใบคะแนน ส่งให้ครู"}</h4>
+   <dl class="slip"><dt>ชื่อ</dt><dd>${esc(r.n)}</dd><dt>ชั้น / เลขที่</dt><dd>${esc(r.c||"-")} / ${esc(r.o)}</dd><dt>ด่าน</dt><dd>${unitLabel(r.u)} · ${esc(u.en)}</dd>
+   <dt>ผลคะแนน</dt><dd>ถูก ${r.r}/${r.t} ข้อ · ${"★".repeat(r.st)||"ยังไม่ได้ดาว"}</dd><dt>เวลา</dt><dd>${fmtTime(r.a)}</dd></dl>
+   <div class="note">กดคัดลอกรหัสแล้ววางส่งครูทาง LINE หรือถ่ายภาพหน้าจอนี้ส่งครู</div>
+   <div class="code" id="code">${code}</div><div><button class="btn" id="copy">📋 คัดลอกรหัส</button></div>`;
+  document.getElementById("copy").onclick=()=>{
+    const fallback=()=>{try{const rg=document.createRange();rg.selectNodeContents(document.getElementById("code"));const sel=getSelection();sel.removeAllRanges();sel.addRange(rg)}catch(e){}toast("เลือกรหัสให้แล้ว กดคัดลอกจากเมนูของเครื่องได้เลย")};
+    try{navigator.clipboard.writeText(code).then(()=>{toast("คัดลอกรหัสแล้ว ✓");sfx.ok()},fallback)}catch(e){fallback()}};
+}
+
+// ---------- teacher dashboard ----------
+let ROWS=[],ROWS_STATE="idle",unsub=null;const T={cls:"",unit:"",q:"",armed:null};
+function subscribeScores(){
+  if(unsub||!CAP.write)return;ROWS_STATE="loading";
+  const timer=setTimeout(()=>{if(ROWS_STATE==="loading"){ROWS_STATE="slow";if(S.view==="teacher")renderTeacherBody()}},10000);
+  unsub=CAP.db.collection("scores").orderBy("at","desc").limit(1000).onSnapshot(s=>{
+    ROWS=s.docs.map(d=>Object.assign({id:d.id},d.data()));
+    if(!s.metadata.fromCache){clearTimeout(timer);ROWS_STATE="ok"}else if(ROWS_STATE==="loading")ROWS_STATE="cache";
+    if(S.view==="teacher")renderTeacherBody()},
+    e=>{clearTimeout(timer);ROWS_STATE="error";if(S.view==="teacher")renderTeacherBody()});
+}
+const pctOf=r=>r.total?Math.round(r.right/r.total*100):0;
+const pctCls=p=>p>=90?"p3":p>=70?"p2":p>=50?"p1":"p0";
+function filtered(useUnit=true){const q=T.q.toLowerCase();return ROWS.filter(r=>(!T.cls||r.cls===T.cls)&&(!useUnit||!T.unit||r.unit===T.unit)&&(!q||String(r.name).toLowerCase().includes(q)))}
+function renderTeacher(){
+  if(!CAP.write){app.innerHTML=`<div class="qwrap"><div class="chunk intro"><div class="emo">🔒</div><h3>หน้านี้สำหรับครู</h3><p class="note">เปิดได้เฉพาะเจ้าของเกมที่ลงชื่อเข้าใช้ Claude</p><button class="btn" id="back">← กลับหน้าแรก</button></div></div>`;
+    document.getElementById("back").onclick=()=>go("home");return}
+  subscribeScores();
+  app.innerHTML=`<div class="ubar"><button class="btn" id="back">← กลับหน้าเกม</button><div><h2>📊 คะแนนนักเรียน</h2><div class="th">อัปเดตทันทีเมื่อนักเรียนเล่นจบบนเครื่องที่บันทึกได้ หรือเมื่อครูนำเข้ารหัส</div></div></div>
+   <div class="t-sum" id="t-sum"></div>
+   <div class="t-bar"><label for="f-cls">ชั้น<select class="field" id="f-cls"></select></label>
+    <label for="f-unit">ด่าน<select class="field" id="f-unit"><option value="">ทุกด่าน</option>${[...UNITS,BOSS].map(u=>`<option value="${u.id}">${unitLabel(u.id)} · ${esc(u.en)}</option>`).join("")}</select></label>
+    <label for="f-q">ค้นหาชื่อ<input class="field" id="f-q" placeholder="พิมพ์ชื่อ" autocomplete="off"></label>
+    <button class="btn" id="exp" hidden>⬇️ ดาวน์โหลด CSV</button><button class="btn" id="cpy">📋 คัดลอกไปวางใน Excel</button></div>
+   <section class="chunk t-panel"><h3>สรุปรายคน · คะแนนดีที่สุดของแต่ละด่าน (%)</h3><div class="tscroll" id="t-matrix"></div></section>
+   <section class="chunk t-panel"><h3>คำและประโยคที่นักเรียนตอบผิดบ่อย</h3><div id="t-words"></div></section>
+   <section class="chunk t-panel"><h3>ประวัติการเล่นทั้งหมด</h3><div class="tscroll" id="t-log"></div></section>
+   <section class="chunk t-panel"><h3>📮 นำเข้ารหัสคะแนนจากนักเรียน</h3><p class="note">วางรหัสที่นักเรียนส่งมา (ขึ้นต้นด้วย WQ1.) วางหลายรหัสพร้อมกันได้ รหัสที่เคยนำเข้าแล้วจะไม่บันทึกซ้ำ</p>
+    <textarea class="field" id="imp" placeholder="WQ1.xxxxx.xxxx"></textarea><div style="margin-top:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn primary" id="impbtn" style="--c:#ffd84d">นำเข้าคะแนน</button><span class="note" id="impmsg"></span></div></section>`;
+  document.getElementById("back").onclick=()=>go("home");
+  const fc=document.getElementById("f-cls"),fu=document.getElementById("f-unit"),fq=document.getElementById("f-q");
+  fu.value=T.unit;fq.value=T.q;
+  fc.onchange=()=>{T.cls=fc.value;renderTeacherBody()};fu.onchange=()=>{T.unit=fu.value;renderTeacherBody()};fq.oninput=()=>{T.q=fq.value.trim();renderTeacherBody()};
+  if(CAP.downloads){const ex=document.getElementById("exp");ex.hidden=false;ex.onclick=exportCSV}
+  document.getElementById("cpy").onclick=()=>{const tsv=tableRows().map(r=>r.join("\t")).join("\n");
+    try{navigator.clipboard.writeText(tsv).then(()=>toast("คัดลอกแล้ว วางใน Excel หรือ Google Sheets ได้เลย"),()=>toast("คัดลอกไม่ได้ในอุปกรณ์นี้ ลองดาวน์โหลด CSV แทน"))}catch(e){toast("คัดลอกไม่ได้ในอุปกรณ์นี้")}};
+  document.getElementById("impbtn").onclick=importCodes;
+  renderTeacherBody();
+}
+function renderTeacherBody(){
+  const sum=document.getElementById("t-sum");if(!sum)return;
+  const fc=document.getElementById("f-cls"),classes=[...new Set(ROWS.map(r=>r.cls).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"th"));
+  if(T.cls&&!classes.includes(T.cls))classes.push(T.cls);
+  fc.innerHTML=`<option value="">ทุกห้อง</option>`+classes.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");fc.value=T.cls;
+  const note=ROWS_STATE==="loading"?"กำลังโหลดคะแนน...":ROWS_STATE==="slow"?"ยังเชื่อมต่อฐานข้อมูลไม่ได้ ข้อมูลอาจยังไม่ครบ":ROWS_STATE==="error"?"โหลดคะแนนไม่สำเร็จ ลองเปิดหน้านี้ใหม่อีกครั้ง":"";
+  const rows=filtered(),mrows=filtered(false),stud=new Set(rows.map(r=>r.cls+"|"+r.no+"|"+r.name)),today=new Date().toDateString();
+  const avg=rows.length?Math.round(rows.reduce((a,r)=>a+pctOf(r),0)/rows.length):0;
+  sum.innerHTML=`<div class="chunk"><b>${rows.length}</b><span>ครั้งที่เล่น</span></div><div class="chunk"><b>${stud.size}</b><span>นักเรียน</span></div>
+   <div class="chunk"><b>${avg}%</b><span>ตอบถูกเฉลี่ย</span></div><div class="chunk"><b>${rows.filter(r=>new Date(r.at).toDateString()===today).length}</b><span>เล่นวันนี้</span></div>`;
+  // matrix
+  const cols=[...UNITS,BOSS,...GRAMMAR],people={};
+  mrows.forEach(r=>{const k=r.cls+"|"+r.no+"|"+r.name;const p=people[k]||(people[k]={name:r.name,cls:r.cls,no:r.no,best:{},n:0});p.n++;const v=pctOf(r);if(!(r.unit in p.best)||v>p.best[r.unit])p.best[r.unit]=v});
+  const plist=Object.values(people).sort((a,b)=>String(a.cls).localeCompare(String(b.cls),"th")||(parseInt(a.no)||0)-(parseInt(b.no)||0)||String(a.name).localeCompare(String(b.name),"th"));
+  document.getElementById("t-matrix").innerHTML=plist.length?`<table class="t"><thead><tr><th>ชั้น</th><th class="num">เลขที่</th><th>ชื่อ</th>${cols.map(u=>`<th class="num" title="${esc(u.en)}">${u.icon} ${u.id==="all"?"Boss":u.n}</th>`).join("")}<th class="num">เล่น</th></tr></thead><tbody>
+   ${plist.map(p=>`<tr><td>${esc(p.cls||"-")}</td><td class="num">${esc(p.no)}</td><td>${esc(p.name)}</td>${cols.map(u=>u.id in p.best?`<td class="num"><span class="pct ${pctCls(p.best[u.id])}">${p.best[u.id]}</span></td>`:`<td class="num" style="color:var(--muted)">·</td>`).join("")}<td class="num">${p.n}</td></tr>`).join("")}</tbody></table>`
+   :`<div class="empty">${note||"ยังไม่มีคะแนน เมื่อนักเรียนเล่นเกมทดสอบจบ คะแนนจะขึ้นที่นี่"}</div>`;
+  // words
+  const cnt={};rows.forEach(r=>(r.wrong||[]).forEach(w=>cnt[w]=(cnt[w]||0)+1));
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,15);
+  document.getElementById("t-words").innerHTML=top.length?`<div class="wordrank">${top.map(([w,n])=>`<span>${esc(w)}<b>×${n}</b></span>`).join("")}</div>`:`<div class="empty">${rows.length?"ยังไม่มีคำที่ตอบผิด":"ยังไม่มีข้อมูล"}</div>`;
+  // log
+  const shown=rows.slice(0,300);
+  document.getElementById("t-log").innerHTML=shown.length?`<table class="t"><thead><tr><th>เวลา</th><th>ชื่อ</th><th>ชั้น</th><th class="num">เลขที่</th><th>ด่าน</th><th class="num">ถูก</th><th class="num">%</th><th class="num">ดาว</th><th>ที่มา</th><th></th></tr></thead><tbody>
+   ${shown.map(r=>`<tr><td>${fmtTime(r.at)}</td><td>${esc(r.name)}</td><td>${esc(r.cls||"-")}</td><td class="num">${esc(r.no)}</td><td>${unitLabel(r.unit)}</td><td class="num">${r.right}/${r.total}</td><td class="num"><span class="pct ${pctCls(pctOf(r))}">${pctOf(r)}</span></td><td class="num" style="color:var(--gold)">${"★".repeat(r.stars||0)||"–"}</td><td><span class="tag">${r.src==="code"?"รหัส":"เครื่อง"}</span></td><td><button class="del${T.armed===r.id?" arm":""}" data-del="${esc(r.id)}">${T.armed===r.id?"ยืนยันลบ":"ลบ"}</button></td></tr>`).join("")}</tbody></table>${rows.length>300?`<div class="note" style="margin-top:6px">แสดง 300 รายการล่าสุด ดาวน์โหลดหรือคัดลอกเพื่อดูทั้งหมด</div>`:""}`
+   :`<div class="empty">${note||"ไม่มีรายการที่ตรงกับตัวกรอง"}</div>`;
+  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const id=b.dataset.del;
+    if(T.armed!==id){T.armed=id;renderTeacherBody();setTimeout(()=>{if(T.armed===id){T.armed=null;renderTeacherBody()}},3000);return}
+    T.armed=null;b.disabled=true;CAP.db.doc("scores/"+id).delete().then(()=>toast("ลบรายการแล้ว"),()=>{toast("ลบไม่สำเร็จ ลองใหม่อีกครั้ง");renderTeacherBody()})});
+}
+function tableRows(){
+  const head=["วันที่เวลา","ชื่อ","ชั้น","เลขที่","ด่าน","ชื่อด่าน","ถูก","ทั้งหมด","ร้อยละ","ดาว","คะแนนเกม","คำที่ตอบผิด","ที่มา"];
+  return [head,...filtered().map(r=>[fmtTime(r.at),r.name,r.cls,r.no,unitLabel(r.unit),(byId(r.unit)||{}).en||"",r.right,r.total,pctOf(r),r.stars,r.score,(r.wrong||[]).join(", "),r.src==="code"?"รหัส":"เครื่อง"].map(v=>String(v??"").replace(/[\t\n\r]/g," ")))];
+}
+function exportCSV(){
+  const csv="﻿"+tableRows().map(r=>r.map(v=>/[",]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v).join(",")).join("\r\n");
+  const d=new Date(),name=`คะแนนคำศัพท์-ป4-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}.csv`;
+  CAP.downloads.save({filename:name,data:csv}).catch(e=>{if(e&&e.code!=="declined")toast("ดาวน์โหลดไม่ได้ในอุปกรณ์นี้ ลองปุ่มคัดลอกแทน")});
+}
+async function importCodes(){
+  const ta=document.getElementById("imp"),msg=document.getElementById("impmsg"),btn=document.getElementById("impbtn");
+  const {out,bad}=decodeCodes(ta.value);
+  if(!out.length&&!bad.length){msg.textContent="ไม่พบรหัสคะแนน ตรวจว่าวางรหัสที่ขึ้นต้นด้วย WQ1. ครบทั้งรหัส";return}
+  btn.disabled=true;let added=0,dup=0,fail=0;const have=new Set(ROWS.map(r=>r.id));
+  for(const {r,k} of out){const id="c-"+k+"-"+r.a;if(have.has(id)){dup++;continue}
+    try{await CAP.db.doc("scores/"+id).set(toDoc(r,"code"));have.add(id);added++}catch(e){fail++}}
+  btn.disabled=false;
+  msg.textContent=`นำเข้าแล้ว ${added} รายการ`+(dup?` · ซ้ำ ${dup}`:"")+(bad.length?` · รหัสไม่ถูกต้อง ${bad.length}`:"")+(fail?` · บันทึกไม่สำเร็จ ${fail}`:"");
+  if(added&&!bad.length&&!fail)ta.value="";if(added)sfx.ok();
+}
+
+// ---------- keyboard ----------
+addEventListener("keydown",e=>{
+  if(S.view!=="unit"||e.target.matches("input"))return;
+  if(S.tab==="cards"){if(e.key==="ArrowRight"){move(1);e.preventDefault()}else if(e.key==="ArrowLeft"){move(-1);e.preventDefault()}else if(e.key===" "&&!e.target.closest(".btn,.chip")){flip();e.preventDefault()}}
+  else if(S.quiz){const q=S.quiz;if(!q.answered&&/^[1-4]$/.test(e.key)&&q.i<q.items.length)answer(+e.key-1);else if(q.answered&&e.key==="Enter"&&!e.target.closest("button"))nextQ()}
+});
+
+// ---------- boot ----------
+function fromHash(){if(location.hash==="#teacher"){S.view="teacher";render();return}
+  const m=location.hash.match(/^#(u[1-8]|g[1-8]|all)-(cards|quiz|rules)$/);if(m&&(m[1]==="all"||(m[1][0]==="g"?m[2]!=="cards":m[2]!=="rules"))){S.view="unit";S.unit=byId(m[1]);S.tab=m[1]==="all"?"quiz":m[2];S.idx=0;S.order=S.unit.words.map((_,i)=>i);S.quiz=null}else S.view="home";render()}
+addEventListener("hashchange",fromHash);
+fromHash();
+(async()=>{
+  const use=n=>window.claude&&window.claude.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+  try{const [db,user,dl]=await Promise.all([use("db"),use("user"),use("downloads")]);
+    CAP.db=db;CAP.user=user;CAP.downloads=dl;CAP.write=!!(db&&user&&await user.canEdit());}catch(e){}
+  refreshTop();
+  if(CAP.write)subscribeScores();
+  if(S.view==="teacher")render();
+  else if(S.view==="unit"&&S.tab==="quiz"&&!S.quiz)renderQuiz();
+  else if(S.view==="unit"&&S.tab==="quiz"&&S.quiz&&S.quiz.i>=S.quiz.items.length&&S.quiz.saveState!=="ok")showSave(S.quiz);
+})();
+</script>
+
+</body></html>
