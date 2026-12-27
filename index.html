@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>คลังเกม ป.4</title>
+<meta name="claude:search" content="หน้ารวมเกมการศึกษาสำหรับนักเรียน ป.4 เลือกเกมจากภาพปกแล้วกดเล่นได้ทันที ดูได้ว่าแต่ละเกมสอนเรื่องอะไร มีคำแนะนำสำหรับนักเรียนและครู ภาพทะเลบัวยามเย็นแบบ 3 มิติ A game library page for Thai grade 4 students, like a small classroom arcade.">
+<meta name="description" content="รวมเกมการศึกษาสำหรับนักเรียน ป.4 กดเล่นได้เลยในเบราว์เซอร์">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Mali;font-weight:500;font-display:swap;src:url(fonts/mali-latin-500.woff2) format("woff2")}
+@font-face{font-family:Mali;font-weight:700;font-display:swap;src:url(fonts/mali-latin-700.woff2) format("woff2")}
+@font-face{font-family:Mali;font-weight:500;font-display:swap;src:url(fonts/mali-thai-500.woff2) format("woff2");unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Mali;font-weight:700;font-display:swap;src:url(fonts/mali-thai-700.woff2) format("woff2");unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+:root{color-scheme:light;--ink:#12363a;--deep:#0b3f45;--sea:#4da5b8;--sand:#ffe6c4;--gold:#ffc93c;--gold2:#d9930b}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--deep)}
+body{margin:0;background:var(--sand);color:var(--ink);font:500 18px/1.6 Mali,"Leelawadee UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h1,h2,h3{line-height:1.3;text-wrap:balance}
+p{text-wrap:pretty}
+img{display:block;max-width:100%}
+.in{max-width:1180px;margin:auto}
+header,section,footer{padding-inline:max(5vw,16px)}
+
+header{--w:max(100vw,1100px);background:linear-gradient(transparent calc(var(--w)*.36),var(--sea) calc(var(--w)*.53)),var(--sea) url(images/sea.jpg) 50% 0/var(--w) auto no-repeat;padding-block:clamp(20px,2.6vw,44px) clamp(36px,5vw,72px)}
+h1{font-size:clamp(44px,7vw,76px);line-height:1.15;color:var(--deep);text-align:center}
+header .sub{text-align:center;font-weight:700;font-size:clamp(18px,2.2vw,23px);margin-bottom:clamp(18px,2vw,28px)}
+#subjects{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:22px}
+#subjects button{font:inherit;font-weight:700;color:var(--ink);min-height:46px;padding:6px 20px;border:0;border-radius:14px;background:#fff;box-shadow:0 4px 0 #2d7f92;cursor:pointer}
+#subjects button[aria-pressed=true]{background:var(--deep);color:#fff}
+
+#games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none}
+#games li{border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 8px 0 rgba(11,63,69,.5);display:flex;flex-direction:column}
+#games img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.txt{padding:18px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1;align-items:start}
+.txt h2{font-size:26px}
+.txt .play{margin-top:auto}
+.subj{background:var(--deep);color:#fff;font-weight:700;font-size:15px;border-radius:10px;padding:2px 12px}
+.facts{display:flex;flex-wrap:wrap;gap:2px 18px;font-weight:700;font-size:16px;color:#0f5a5c}
+.prog{width:100%;font-size:16px;font-weight:700}
+.prog i{display:block;height:12px;border-radius:9px;background:#d5e9e7;overflow:hidden;margin-top:4px}
+.prog b{display:block;height:100%;background:#d9930b}
+.play{display:inline-block;background:var(--gold);color:var(--ink);font-weight:700;font-size:21px;text-decoration:none;padding:9px 34px;border-radius:16px;box-shadow:0 5px 0 var(--gold2)}
+.play:active{transform:translateY(3px);box-shadow:0 2px 0 var(--gold2)}
+a:focus-visible,button:focus-visible{outline:4px solid #c2366a;outline-offset:3px}
+#games .big{grid-column:span 2}
+.big h2{font-size:clamp(30px,4vw,42px)}
+#games .big img{aspect-ratio:2.1;object-position:50% 80%}
+.big .play{font-size:24px;padding:11px 44px}
+#games .next{background:#1d6675;box-shadow:none;border:4px dashed #fff;color:#fff;justify-content:center;align-items:center;text-align:center;padding:30px 24px;gap:8px}
+.next svg{width:min(190px,60%);height:auto}
+.next h2{font-size:25px}
+.next p{color:#fff;text-wrap:balance;font-weight:700}
+
+section{padding-block:clamp(36px,5vw,68px)}
+section h2{font-size:clamp(27px,3.6vw,38px);margin-bottom:20px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(24px,4vw,56px)}
+.learn h4{margin:0 0 4px;font-size:18px;color:#8f3f18}
+.learn ul{list-style:none}
+.learn li{padding:11px 0;border-top:2px solid #ecc48f}
+.learn li b{display:block;font-size:20px;line-height:1.4}
+.learn+.learn{margin-top:36px}
+.learn>h3{font-size:24px;margin-bottom:12px}
+.tips{background:var(--deep);color:#fff}
+.tips h3{color:var(--gold);font-size:21px;margin-bottom:2px}
+.tips .cols>div>div+div{margin-top:18px}
+footer{background:var(--deep);color:#d5e9e7;padding-block:0 32px;font-size:16px}
+@media(min-width:601px){.big .txt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;padding-top:14px}.big .txt>*{grid-column:1;justify-self:start}.big .txt>.prog{justify-self:stretch}.big .txt>.play{grid-column:2;grid-row:1/span 5;align-self:center;margin:0}}
+@media(max-width:860px){#games{grid-template-columns:repeat(2,minmax(0,1fr))}#games .next{grid-column:1/-1}}
+@media(max-width:600px){#games .big img{aspect-ratio:16/10}#games,.cols{grid-template-columns:minmax(0,1fr)}#games .big{grid-column:auto}.play,.big .play{align-self:stretch;text-align:center}}
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <h1>คลังเกม ป.4</h1>
+    <p class="sub">เลือกเกมที่ชอบ แล้วไปเรียนรู้ด้วยกัน</p>
+    <div id="subjects" role="group" aria-label="เลือกวิชา" hidden></div>
+    <ul id="games"></ul>
+    <noscript>หน้านี้ต้องเปิดใช้ JavaScript จึงจะเห็นรายชื่อเกม</noscript>
+  </div>
+</header>
+<main>
+  <section>
+    <div class="in"><h2>แต่ละเกมได้เรียนเรื่องอะไร</h2><div id="learn"></div></div>
+  </section>
+  <section class="tips">
+    <div class="in cols">
+      <div>
+        <h2>นักเรียนรู้ไว้ก่อนเล่น</h2>
+        <div><h3>เล่นเครื่องเดิมทุกครั้ง</h3><p>เกมจำได้ว่าเล่นถึงไหน แต่จำเฉพาะในเครื่องและเบราว์เซอร์ที่ใช้เล่นเท่านั้น</p></div>
+        <div><h3>ใช้ชื่อเล่นก็พอ</h3><p>ถ้าเกมถามชื่อ ไม่ต้องใส่นามสกุล ชื่อโรงเรียน หรือเบอร์โทรศัพท์</p></div>
+        <div><h3>กลับมาเลือกเกมใหม่</h3><p>กดปุ่มย้อนกลับของเบราว์เซอร์ แล้วจะกลับมาที่หน้านี้</p></div>
+      </div>
+      <div>
+        <h2>สำหรับครู</h2>
+        <div><h3>เปิดบทให้ตรงกับคาบเรียน</h3><p>ในนักสืบสุโขทัย กด “เมนู” แล้วเลือก “เลือกคดี (สำหรับครู)”</p></div>
+        <div><h3>ดูผลของนักเรียน</h3><p>กด “เมนู” แล้วเลือก “ผลการเรียนรู้” ต้องดูที่เครื่องของนักเรียนแต่ละคน เพราะคะแนนไม่ได้ส่งออกจากเครื่อง</p></div>
+        <div><h3>ใช้เครื่องร่วมกันหลายคน</h3><p>คนถัดไปจะเห็นความคืบหน้าของคนก่อน จดคะแนนให้เรียบร้อย แล้วกด “เมนู” และ “เริ่มเกมใหม่” ก่อนเปลี่ยนคน</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="in">เล่นได้ในเบราว์เซอร์ ไม่ต้องสมัครสมาชิก</div></footer>
+<script src="games.js"></script>
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const subjects = [...new Set(GAMES.map(g => g.subject))];
+  let pick = '';
+
+  // อ่านความคืบหน้าที่เกมเก็บไว้ในเครื่องนี้
+  const progress = g => {
+    try { return g.done ? Object.keys(JSON.parse(localStorage.getItem(g.done.key))[g.done.field]).length : 0; } catch (e) { return 0; }
+  };
+  const card = (g, i) => {
+    const n = progress(g), d = g.done;
+    return `<li class="${i ? '' : 'big'}"><img src="${esc(g.image)}" alt="${esc(g.alt || '')}"><div class="txt">
+      <span class="subj">${esc(g.subject)}</span><h2>${esc(g.name)}</h2><p>${esc(g.about)}</p>
+      <div class="facts">${(g.facts || []).map(f => `<span>${esc(f)}</span>`).join('')}</div>
+      ${n ? `<div class="prog">ผ่านแล้ว ${n} จาก ${d.all} ${esc(d.unit)}<i><b style="width:${Math.min(100, n / d.all * 100)}%"></b></i></div>` : ''}
+      <a class="play" href="${esc(g.link)}" aria-label="${n ? 'เล่นต่อ' : 'เล่นเลย'} ${esc(g.name)}">${n ? 'เล่นต่อ' : 'เล่นเลย'}</a></div></li>`;
+  };
+  const next = `<li class="next"><svg viewBox="0 0 190 120" aria-hidden="true"><ellipse cx="95" cy="98" rx="88" ry="17" fill="#7cc6d2"/><path d="M22 96q30-34 73-34t73 34q-73 24-146 0" fill="#ffdfae"/><path d="M95 62q43 0 73 34-36 12-73 12 20-20 0-46" fill="#eebf82"/><path d="M92 76V14" stroke="#8a4a26" stroke-width="6" stroke-linecap="round"/><path d="M95 14q24-10 50 4-14 8-10 24-20-10-40 0z" fill="#ffc93c"/><path d="M95 32q20-8 40 0v10q-20-10-40 0z" fill="#d9930b"/></svg><h2>เกาะนี้ยังว่าง</h2><p>เกมใหม่จะมาอยู่ตรงนี้ แวะมาดูอีกนะ</p></li>`;
+
+  const draw = () => {
+    const list = GAMES.filter(g => !pick || g.subject === pick);
+    $('#games').innerHTML = list.map(card).join('') + (pick ? '' : next);
+    $('#learn').innerHTML = list.filter(g => g.learn).map(g => `<div class="learn"><h3>${esc(g.name)}</h3><div class="cols">${g.learn.map(u => `<div><h4>${esc(u.title)}</h4><ul>${u.items.map(([a, b]) => `<li><b>${esc(b)}</b>${esc(a)}</li>`).join('')}</ul></div>`).join('')}</div></div>`).join('');
+    $('#subjects').innerHTML = ['', ...subjects].map(s => `<button type="button" data-s="${esc(s)}" aria-pressed="${s === pick}">${esc(s || 'ทุกวิชา')}</button>`).join('');
+  };
+  $('#subjects').hidden = subjects.length < 2;
+  $('#subjects').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pick = b.dataset.s; draw(); [...$('#subjects').children].find(x => x.dataset.s === pick).focus(); });
+  // กลับมาจากเกมแล้วให้ความคืบหน้าเป็นปัจจุบัน
+  addEventListener('pageshow', draw);
+  draw();
+}
+</script>
+</body>
+</html>
