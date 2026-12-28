@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>คลังเกม ป.4</title>
-<meta name="claude:search" content="หน้ารวมเกมการศึกษาสำหรับนักเรียน ป.4 แบ่งเกมตามวิชา เลือกจากภาพปกแล้วกดเล่นได้ทันที ดูได้ว่าแต่ละเกมสอนเรื่องอะไร มีคำแนะนำสำหรับนักเรียนและครู ภาพทะเลบัวยามเย็นแบบ 3 มิติ A game library page for Thai grade 4 students, like a small classroom arcade.">
+<meta name="claude:search" content="หน้ารวมเกมการศึกษาสำหรับนักเรียน ป.4 แบ่งเกมตามวิชา เลือกจากภาพปกแล้วกดเล่นได้ทันที ดูได้ว่าแต่ละเกมสอนเรื่องอะไร ภาพทะเลบัวยามเย็นแบบ 3 มิติ A game library page for Thai grade 4 students, like a small classroom arcade.">
 <meta name="description" content="รวมเกมการศึกษาสำหรับนักเรียน ป.4 กดเล่นได้เลยในเบราว์เซอร์">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -61,10 +61,10 @@ section h2{font-size:clamp(27px,3.6vw,38px);margin-bottom:20px}
 .learn li b{display:block;font-size:20px;line-height:1.4}
 .learn+.learn{margin-top:36px}
 .learn>h3{font-size:24px;margin-bottom:12px}
-.tips{background:var(--deep);color:#fff}
-.tips h3{color:var(--gold);font-size:21px;margin-bottom:2px}
-.tips .cols>div>div+div,#teach>div+div{margin-top:18px}
-footer{background:var(--deep);color:#d5e9e7;padding-block:0 32px;font-size:16px}
+footer{background:var(--deep);color:#fff;padding-block:clamp(28px,4vw,48px) 32px;text-align:center}
+footer p{text-wrap:balance}
+footer p+p{margin-top:12px}
+footer .small{color:#d5e9e7;font-size:16px}
 @media(max-width:600px){.group ul,.cols{grid-template-columns:minmax(0,1fr)}.play{align-self:stretch;text-align:center}}
 </style>
 </head>
@@ -82,23 +82,14 @@ footer{background:var(--deep);color:#d5e9e7;padding-block:0 32px;font-size:16px}
   <section>
     <div class="in"><h2>แต่ละเกมได้เรียนเรื่องอะไร</h2><div id="learn"></div></div>
   </section>
-  <section class="tips">
-    <div class="in cols">
-      <div>
-        <h2>นักเรียนรู้ไว้ก่อนเล่น</h2>
-        <div><h3>เล่นเครื่องเดิมทุกครั้ง</h3><p>เกมจำได้ว่าเล่นถึงไหน แต่จำเฉพาะในเครื่องและเบราว์เซอร์ที่ใช้เล่นเท่านั้น</p></div>
-        <div><h3>ใช้ชื่อเล่นก็พอ</h3><p>ถ้าเกมถามชื่อ ไม่ต้องใส่นามสกุล ชื่อโรงเรียน หรือเบอร์โทรศัพท์</p></div>
-        <div><h3>กลับมาเลือกเกมใหม่</h3><p>กดปุ่มย้อนกลับของเบราว์เซอร์ แล้วจะกลับมาที่หน้านี้</p></div>
-      </div>
-      <div>
-        <h2>สำหรับครู</h2>
-        <div><h3>คะแนนอยู่ในเครื่องที่เล่น</h3><p>คะแนนไม่ได้ส่งออกจากเครื่อง ต้องดูที่เครื่องของนักเรียนแต่ละคน ถ้าใช้เครื่องร่วมกัน ให้จดคะแนนก่อนเริ่มเกมใหม่</p></div>
-        <div id="teach"></div>
-      </div>
-    </div>
-  </section>
 </main>
-<footer><div class="in">เล่นได้ในเบราว์เซอร์ ไม่ต้องสมัครสมาชิก</div></footer>
+<footer>
+  <div class="in">
+    <p>ผู้จัดทำ <b class="keep">ครูอารยา ทองนาค</b> <span class="keep">โรงเรียนบ้านคลองขุด</span> สำนักงานเขตพื้นที่การศึกษาประถมศึกษากำแพงเพชร <span class="keep">เขต 2</span></p>
+    <p>องค์ประกอบของสื่อการเรียนรู้สร้างขึ้นด้วย AI และผ่านการคัดกรอง<span class="keep">โดยผู้เผยแพร่แล้ว</span></p>
+    <p class="small">เล่นได้ในเบราว์เซอร์ ไม่ต้องสมัครสมาชิก</p>
+  </div>
+</footer>
 <script src="games.js"></script>
 <script>
 {
@@ -128,7 +119,6 @@ footer{background:var(--deep);color:#d5e9e7;padding-block:0 32px;font-size:16px}
     const list = subjects.filter(s => !pick || s === pick), games = list.flatMap(s => GAMES.filter(g => g.subject === s));
     $('#games').innerHTML = list.map(group).join('') + (pick ? '' : next);
     $('#learn').innerHTML = games.filter(g => g.learn).map(g => `<div class="learn"><h3>${keep(g.name)}</h3><div class="cols">${g.learn.map(u => `<div><h4>${esc(u.title)}</h4><ul>${u.items.map(([a, b]) => `<li><b>${esc(b)}</b>${esc(a)}</li>`).join('')}</ul></div>`).join('')}</div></div>`).join('');
-    $('#teach').innerHTML = games.filter(g => g.teacher).map(g => `<div><h3>${keep(g.name)}</h3><p>${esc(g.teacher)}</p></div>`).join('');
     $('#subjects').innerHTML = ['', ...subjects].map(s => `<button type="button" data-s="${esc(s)}" aria-pressed="${s === pick}">${esc(s || 'ทุกวิชา')}</button>`).join('');
   };
   $('#subjects').hidden = subjects.length < 2;
