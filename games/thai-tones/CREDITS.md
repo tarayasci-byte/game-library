@@ -20,5 +20,5 @@
 
 ## ส่วนประกอบอื่น
 
-- three.js, Copyright 2010-2024 Three.js Authors, สัญญาอนุญาต MIT https://github.com/mrdoob/three.js/blob/dev/LICENSE
 - ฟอนต์ Mali และ Noto Sans Thai Looped, SIL Open Font License 1.1 https://openfontlicense.org/
+- ภาพและแอนิเมชันทั้งหมดในฉบับนี้วาดขึ้นใหม่ด้วยโค้ดใน `index.html`
